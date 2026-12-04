@@ -45,6 +45,8 @@ export class DateFieldComponent implements FormValueControl<Date | null> {
 
   public readonly iconClass: InputSignal<string | null> = input<string | null>(null);
 
+  public readonly isCompact: InputSignal<boolean> = input<boolean>(false);
+
   public readonly inputPlaceholder: InputSignal<string | null> = input<string | null>(null);
 
   public readonly rawValue: TransformedValueSignal<string> = transformedValue(this.value, {

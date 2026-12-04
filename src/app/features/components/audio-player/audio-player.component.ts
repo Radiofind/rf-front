@@ -10,11 +10,18 @@ import { TooltipDirective } from '../../../shared/directives/tooltip/tooltip.dir
 import { AudioPlayerActions } from '../../../store/ui/audio-player.actions';
 import { playerFeature } from '../../../store/player/player.feature';
 import { settingsFeature } from '../../../store/settings/settings.feature';
+import { ModalSizeEnum } from '../../../core/enums/modal-size.enum';
+import { TrackActionEnum } from '../../../core/enums/track-action.enum';
+import { ModalService } from '../../../shared/services/modal-service/modal.service';
+import { TRACK_ACTION_OPTIONS } from '../../constants/my-uploads.constant';
+import { TrackDetailsSourceEnum } from '../../enums/track-details-source.enum';
+import { TrackDetailsModalComponent } from '../../dialogs/track-details-modal/track-details-modal.component';
 
 import type { Signal, WritableSignal } from '@angular/core';
 import type { IPlayerTrack } from '../../../core/models/player.model';
 import type { IGeneralSettings } from '../../../core/models/settings.model';
 import type { TranslationKey } from '../../../core/types/translation.type';
+import type { ITrackDetailsDialogData } from '../../models/track-dialog.model';
 
 @Component({
   selector: 'app-audio-player',
@@ -26,6 +33,11 @@ export class AudioPlayerComponent {
   private readonly store: Store = inject(Store);
 
   private readonly audioPlayerService: AudioPlayerService = inject(AudioPlayerService);
+
+  private readonly modalService: ModalService = inject(ModalService);
+
+  protected readonly detailsLabel: TranslationKey =
+    TRACK_ACTION_OPTIONS[TrackActionEnum.DETAILS].label;
 
   private readonly settings: Signal<IGeneralSettings> = this.store.selectSignal(
     settingsFeature.selectSettings,
@@ -166,5 +178,23 @@ export class AudioPlayerComponent {
 
   public onCoverError(coverUrl: string): void {
     this.brokenCovers.update((covers: ReadonlySet<string>) => new Set([...covers, coverUrl]));
+  }
+
+  public onDetails(): void {
+    const track: IPlayerTrack | null = this.track();
+
+    if (!track) {
+      return;
+    }
+
+    this.modalService.open<boolean, ITrackDetailsDialogData, TrackDetailsModalComponent>(
+      TrackDetailsModalComponent,
+      {
+        title: TRACK_ACTION_OPTIONS[TrackActionEnum.DETAILS].label,
+        iconClass: TRACK_ACTION_OPTIONS[TrackActionEnum.DETAILS].iconClass,
+        size: ModalSizeEnum.LARGE,
+        data: { trackId: track.id, isEditing: false, source: TrackDetailsSourceEnum.PLAYER },
+      },
+    );
   }
 }

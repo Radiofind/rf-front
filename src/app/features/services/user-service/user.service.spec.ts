@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { UserService } from './user.service';
 import { ApiService } from '../../../core/services/api/api.service';
+import { TwoFactorMethodEnum } from '../../../core/enums/two-factor-method.enum';
 
 import type { Observable } from 'rxjs';
 
@@ -76,6 +77,49 @@ describe('UserService', () => {
       'markAllNotificationsAsRead',
       [],
       (service: UserService) => service.markAllNotificationsAsRead(),
+    ],
+    [
+      'the notification settings',
+      'getNotificationSettings',
+      [],
+      (service: UserService) => service.getNotificationSettings(),
+    ],
+    [
+      'a notification settings save',
+      'updateNotificationSettings',
+      [{ likes: false }],
+      (service: UserService) => service.updateNotificationSettings({ likes: false } as never),
+    ],
+    [
+      'the security overview',
+      'getSecurityOverview',
+      [],
+      (service: UserService) => service.getSecurityOverview(),
+    ],
+    [
+      'the start of a two-factor change',
+      'startTwoFactorEnrollment',
+      [{ method: 'AUTHENTICATOR', password: 'Passw0rd!' }],
+      (service: UserService) =>
+        service.startTwoFactorEnrollment(TwoFactorMethodEnum.AUTHENTICATOR, 'Passw0rd!'),
+    ],
+    [
+      'the confirmation of a two-factor change',
+      'confirmTwoFactorEnrollment',
+      [{ code: '123456' }],
+      (service: UserService) => service.confirmTwoFactorEnrollment('123456'),
+    ],
+    [
+      'new backup codes',
+      'regenerateBackupCodes',
+      [{ password: 'Passw0rd!' }],
+      (service: UserService) => service.regenerateBackupCodes('Passw0rd!'),
+    ],
+    [
+      'the account deletion',
+      'deleteAccount',
+      [{ password: 'Passw0rd!' }],
+      (service: UserService) => service.deleteAccount('Passw0rd!'),
     ],
   ])(
     'passes %s through to the api untouched',

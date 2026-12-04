@@ -29,6 +29,7 @@ describe('AuthService', () => {
       register: vi.fn().mockReturnValue(authResponse$),
       login: vi.fn().mockReturnValue(authResponse$),
       twoFactorAuth: vi.fn().mockReturnValue(authResponse$),
+      verifyBackupCode: vi.fn().mockReturnValue(authResponse$),
       resendTwoFactorAuth: vi.fn().mockReturnValue(authResponse$),
       forgetPassword: vi.fn().mockReturnValue(of({})),
       resetTokenValidation: vi.fn().mockReturnValue(of({ valid: true })),
@@ -67,6 +68,14 @@ describe('AuthService', () => {
     service.twoFactorAuth(twoFactorData).subscribe();
 
     expect(apiMock['twoFactorAuth']).toHaveBeenCalledWith(twoFactorData);
+  });
+
+  it('delegates the backup code verification to the api service', () => {
+    const backupCodeData = { challengeId: 'challenge', code: 'abcde-fghjk' };
+
+    service.verifyBackupCode(backupCodeData).subscribe();
+
+    expect(apiMock['verifyBackupCode']).toHaveBeenCalledWith(backupCodeData);
   });
 
   it('delegates resending the two-factor code to the api service', () => {

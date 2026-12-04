@@ -11,4 +11,8 @@ export const NOTIFICATION_MESSAGES: Readonly<Record<NotificationType, Translatio
   [NotificationTypeEnum.TRACK_DELETED]: 'notifications.trackDeleted',
   [NotificationTypeEnum.TRACK_REPORTED]: 'notifications.trackReported',
   [NotificationTypeEnum.TRACK_LIKED]: 'notifications.trackLiked',
+  [NotificationTypeEnum.TRACK_APPROVED]: 'notifications.trackApproved',
+  [NotificationTypeEnum.TRACK_REJECTED]: 'notifications.trackRejected',
+  [NotificationTypeEnum.REPORT_DISMISSED]: 'notifications.reportDismissed',
+  [NotificationTypeEnum.REPORT_RESOLVED]: 'notifications.reportResolved',
 };

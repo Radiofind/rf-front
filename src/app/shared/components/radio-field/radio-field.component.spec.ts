@@ -100,4 +100,13 @@ describe('RadioFieldComponent', () => {
 
     expect(fixture.nativeElement.querySelector('.radio-field--compact')).not.toBeNull();
   });
+
+  it('takes the option chosen with the radio button', async () => {
+    const fixture: ComponentFixture<RadioFieldComponent<ArtistType>> = await createFixture();
+    await fixture.whenStable();
+
+    fixture.nativeElement.querySelectorAll('input')[1].dispatchEvent(new Event('change'));
+
+    expect(fixture.componentInstance.value()).toBe('Band');
+  });
 });

@@ -30,41 +30,45 @@
       </div>
 
       <div class="header-actions">
-        <div class="header-premium">
-          <app-button
-            additionalClass="button--premium"
-            [contentText]="'header.upgrade' | translate"
-            contentIconClass="bxf bx-star"
-            (clickAction)="onUpgrade()"
-          />
-        </div>
-
-        <app-popover
-          #messagesPopover="appPopover"
-          [popoverTitle]="'header.messages' | translate"
-          (opened)="onMessages()"
-        >
-          <button
-            class="header-action"
-            type="button"
-            [attr.aria-label]="'header.messages' | translate"
-            aria-haspopup="dialog"
-            [attr.aria-expanded]="messagesPopover.isOpen()"
-          >
-            <i class="bx bx-envelope-alt"></i>
-            @if (hasUnreadMessages()) {
-              <span class="header-action-badge"></span>
-            }
-          </button>
-
-          <ng-template appPopoverContent>
-            <app-empty-state
-              emptyIconClass="bx bx-inbox"
-              [emptyTitle]="'header.noMessagesTitle' | translate"
-              [emptyDescription]="'header.noMessagesDescription' | translate"
+        @if (!isModerator()) {
+          <div class="header-premium">
+            <app-button
+              additionalClass="button--premium"
+              [contentText]="'header.upgrade' | translate"
+              contentIconClass="bxf bx-star"
+              (clickAction)="onUpgrade()"
             />
-          </ng-template>
-        </app-popover>
+          </div>
+        }
+
+        @if (!isModerator()) {
+          <app-popover
+            #messagesPopover="appPopover"
+            [popoverTitle]="'header.messages' | translate"
+            (opened)="onMessages()"
+          >
+            <button
+              class="header-action"
+              type="button"
+              [attr.aria-label]="'header.messages' | translate"
+              aria-haspopup="dialog"
+              [attr.aria-expanded]="messagesPopover.isOpen()"
+            >
+              <i class="bx bx-envelope-alt"></i>
+              @if (hasUnreadMessages()) {
+                <span class="header-action-badge"></span>
+              }
+            </button>
+
+            <ng-template appPopoverContent>
+              <app-empty-state
+                emptyIconClass="bx bx-inbox"
+                [emptyTitle]="'header.noMessagesTitle' | translate"
+                [emptyDescription]="'header.noMessagesDescription' | translate"
+              />
+            </ng-template>
+          </app-popover>
+        }
 
         <app-popover
           #notificationsPopover="appPopover"
@@ -134,7 +138,7 @@
               role="menu"
               [attr.aria-label]="'header.accountMenu' | translate"
             >
-              @for (item of profileMenuItems; track item.id) {
+              @for (item of profileMenuItems(); track item.id) {
                 <li [class]="item.visibilityClass">
                   <button
                     class="header-menu-item {{ item.additionalClass }}"

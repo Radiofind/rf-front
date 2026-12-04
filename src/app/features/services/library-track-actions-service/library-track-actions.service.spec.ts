@@ -12,6 +12,8 @@ import { TrackDetailsModalComponent } from '../../dialogs/track-details-modal/tr
 import { ReportTrackModalComponent } from '../../dialogs/report-track-modal/report-track-modal.component';
 import { TrackDownloadService } from '../track-download-service/track-download.service';
 
+import { TrackDetailsSourceEnum } from '../../enums/track-details-source.enum';
+
 import type { ITrack } from '../../../core/models/track.model';
 
 describe('LibraryTrackActionsService', () => {
@@ -67,7 +69,9 @@ describe('LibraryTrackActionsService', () => {
 
     expect(open).toHaveBeenCalledWith(
       TrackDetailsModalComponent,
-      expect.objectContaining({ data: { trackId: 42, isEditing: false, isLibrary: true } }),
+      expect.objectContaining({
+        data: { trackId: 42, isEditing: false, source: TrackDetailsSourceEnum.LIBRARY },
+      }),
     );
   });
 

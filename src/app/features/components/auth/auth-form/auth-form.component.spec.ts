@@ -120,6 +120,27 @@ describe('AuthFormComponent', () => {
       expect(navigate).toHaveBeenCalledWith([Links.REGISTER_URL]);
     });
 
+    it('shows the password when its eye is pressed', async () => {
+      (fixture.nativeElement as HTMLElement)
+        .querySelector<HTMLButtonElement>('.action-icon')!
+        .click();
+      await fixture.whenStable();
+
+      expect(
+        (fixture.nativeElement as HTMLElement).querySelector<HTMLInputElement>(
+          'input[type="text"][placeholder="Enter your password"]',
+        ),
+      ).not.toBeNull();
+    });
+
+    it('leads to the registration from the sign up link', () => {
+      (fixture.nativeElement as HTMLElement)
+        .querySelector<HTMLButtonElement>('.form-content__sign-up button')!
+        .click();
+
+      expect(navigate).toHaveBeenCalledWith([Links.REGISTER_URL]);
+    });
+
     it('opens the forget-password modal', () => {
       component.onForgetPassword();
 
@@ -207,6 +228,32 @@ describe('AuthFormComponent', () => {
       await fixture.whenStable();
 
       expect(fixture.nativeElement.querySelector('app-radio-field')).not.toBeNull();
+    });
+
+    it('shows each password when its own eye is pressed', async () => {
+      const eyes: NodeListOf<HTMLButtonElement> = (
+        fixture.nativeElement as HTMLElement
+      ).querySelectorAll('.action-icon');
+
+      eyes[1]!.click();
+      await fixture.whenStable();
+      const onlyConfirmation: [boolean, boolean] = [
+        component.showPassword(),
+        component.showConfirmPassword(),
+      ];
+      eyes[0]!.click();
+      await fixture.whenStable();
+
+      expect(onlyConfirmation).toEqual([false, true]);
+      expect(component.showPassword()).toBe(true);
+    });
+
+    it('leads to the login from the sign in link', () => {
+      (fixture.nativeElement as HTMLElement)
+        .querySelector<HTMLButtonElement>('.form-content__sign-in button')!
+        .click();
+
+      expect(navigate).toHaveBeenCalledWith([Links.LOGIN_URL]);
     });
 
     it('navigates to the login page when switching', () => {

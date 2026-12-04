@@ -104,4 +104,16 @@ describe('ModalContainerComponent', () => {
 
     expect(closed).toBe(true);
   });
+
+  it('closes a headless dialog from its floating close button', () => {
+    const container: HTMLElement = openModal({ hasHeader: false });
+    let closed: boolean = false;
+    modalRef?.closed.subscribe(() => {
+      closed = true;
+    });
+
+    container.querySelector<HTMLButtonElement>('.modal__close--floating')!.click();
+
+    expect(closed).toBe(true);
+  });
 });

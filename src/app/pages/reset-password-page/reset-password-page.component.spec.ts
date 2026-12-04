@@ -163,4 +163,27 @@ describe('ResetPasswordPageComponent', () => {
       expect(navigate).toHaveBeenCalledWith([Links.NOT_FOUND_URL]);
     });
   });
+
+  describe('password eyes', () => {
+    beforeEach(async () => {
+      await createFixture({ [Constants.TOKEN]: 'reset-token' });
+    });
+
+    it('shows each password when its own eye is pressed', async () => {
+      const eyes: NodeListOf<HTMLButtonElement> =
+        fixture.nativeElement.querySelectorAll('.action-icon');
+
+      eyes[1]!.click();
+      await fixture.whenStable();
+      const onlyConfirmation: [boolean, boolean] = [
+        component.showPassword(),
+        component.showConfirmPassword(),
+      ];
+      eyes[0]!.click();
+      await fixture.whenStable();
+
+      expect(onlyConfirmation).toEqual([false, true]);
+      expect(component.showPassword()).toBe(true);
+    });
+  });
 });

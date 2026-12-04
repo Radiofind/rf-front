@@ -1,10 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { TestBed } from '@angular/core/testing';
 import { InputFieldComponent } from './input-field.component';
 import { InputTypeEnum } from '../../../core/enums/input-type.enum';
 
 import type { ComponentFixture } from '@angular/core/testing';
 import type { ValidationError } from '@angular/forms/signals';
+import type { Mock } from 'vitest';
 
 describe('InputFieldComponent', () => {
   const errors: readonly ValidationError.WithOptionalFieldTree[] = [
@@ -256,5 +257,19 @@ describe('InputFieldComponent', () => {
     expect(
       fixture.nativeElement.querySelector('.label').textContent.replace(/\s+/g, ' ').trim(),
     ).toBe('Artist / Band (from your account information)');
+  });
+
+  it('emits additionalFieldAction from the keyboard on the secondary label', async () => {
+    const fixture: ComponentFixture<InputFieldComponent> = await createFixture();
+    fixture.componentRef.setInput('additionalFieldLabel', 'Forgot password?');
+    await fixture.whenStable();
+    const action: Mock<() => void> = vi.fn();
+    fixture.componentInstance.additionalFieldAction.subscribe(action);
+
+    fixture.nativeElement
+      .querySelector('.label-color')
+      .dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+
+    expect(action).toHaveBeenCalledTimes(1);
   });
 });

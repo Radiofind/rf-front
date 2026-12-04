@@ -1,0 +1,149 @@
+@use '../track-list-page';
+@use '../../../shared/styles/segmented-tabs';
+
+:host {
+  display: block;
+}
+
+.moderation {
+  @include track-list-page.layout;
+
+  &__tabs {
+    @include segmented-tabs.group;
+  }
+
+  &__tab {
+    @include segmented-tabs.tab;
+
+    &--active {
+      @include segmented-tabs.active-tab;
+    }
+  }
+
+  &__tab-count {
+    margin-left: 6px;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.8;
+  }
+
+  &__filters {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 12px;
+
+    app-tracks-search {
+      flex: 1 1 320px;
+    }
+  }
+
+  &__genre {
+    flex: 0 0 220px;
+  }
+
+  &__kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    list-style: none;
+  }
+
+  &__kpi {
+    --kpi-color: var(--second-gradient-color);
+
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 14px;
+    align-items: center;
+    padding: 16px 20px;
+    border: 1px solid color-mix(in srgb, var(--kpi-color) 70%, transparent);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--kpi-color) 12%, transparent);
+
+    &--neutral {
+      --kpi-color: var(--header-element-border);
+    }
+
+    &--approved {
+      --kpi-color: var(--online-color);
+    }
+
+    &--rejected {
+      --kpi-color: var(--error-color);
+    }
+  }
+
+  &__kpi-icon {
+    grid-row: span 2;
+    font-size: 36px;
+    color: color-mix(in srgb, var(--kpi-color) 70%, var(--text-color));
+  }
+
+  &__kpi-label {
+    font-size: 14px;
+    color: var(--soft-text-color);
+  }
+
+  &__kpi-value {
+    font-size: 30px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-color);
+  }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+    flex: 1;
+
+    &--reviewing {
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 380px);
+    }
+  }
+
+  &__card {
+    min-height: 100%;
+  }
+
+  &__panel {
+    position: sticky;
+    top: 0;
+  }
+
+  &__state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 40px 16px;
+  }
+
+  @media (max-width: 768px) {
+    &__filters {
+      flex-wrap: wrap;
+
+      app-tracks-search,
+      .moderation__genre {
+        flex: 1 1 100%;
+      }
+    }
+  }
+
+  @media (max-width: 1280px) {
+    &__kpis {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    &__layout--reviewing {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    &__panel {
+      position: static;
+      order: -1;
+    }
+  }
+}

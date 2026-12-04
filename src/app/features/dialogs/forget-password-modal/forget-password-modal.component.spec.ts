@@ -75,4 +75,14 @@ describe('ForgetPasswordModalComponent', () => {
     expect(forgetPassword).toHaveBeenCalledWith({ email: 'ada@example.com' });
     expect(success).toHaveBeenCalledWith(Constants.EMAIL_SENT_SUCCESSFULLY);
   });
+
+  it('sends the reset link from the button', async () => {
+    component.forgetPasswordForm.email().value.set('ada@example.com');
+    await fixture.whenStable();
+
+    submitButton().click();
+    await fixture.whenStable();
+
+    expect(forgetPassword).toHaveBeenCalledWith({ email: 'ada@example.com' });
+  });
 });

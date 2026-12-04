@@ -1,0 +1,153 @@
+<table
+  class="moderation-table"
+  [class.moderation-table--loading]="isLoading()"
+  [attr.aria-busy]="isLoading()"
+>
+  <thead>
+    <tr>
+      <th
+        class="moderation-table__head moderation-table__head--track"
+        scope="col"
+        [attr.aria-sort]="ariaSort(sorts.TITLE)"
+      >
+        <ng-container
+          *ngTemplateOutlet="
+            sortButton;
+            context: { $implicit: sorts.TITLE, label: 'moderation.columns.track' }
+          "
+        />
+      </th>
+      <th
+        class="moderation-table__head moderation-table__head--artist"
+        scope="col"
+        [attr.aria-sort]="ariaSort(sorts.ARTIST)"
+      >
+        <ng-container
+          *ngTemplateOutlet="
+            sortButton;
+            context: { $implicit: sorts.ARTIST, label: 'moderation.columns.artist' }
+          "
+        />
+      </th>
+      <th
+        class="moderation-table__head moderation-table__head--date"
+        scope="col"
+        [attr.aria-sort]="ariaSort(sorts.UPLOADED)"
+      >
+        <ng-container
+          *ngTemplateOutlet="
+            sortButton;
+            context: { $implicit: sorts.UPLOADED, label: 'moderation.columns.uploaded' }
+          "
+        />
+      </th>
+      <th
+        class="moderation-table__head moderation-table__head--duration"
+        scope="col"
+        [attr.aria-sort]="ariaSort(sorts.DURATION)"
+      >
+        <ng-container
+          *ngTemplateOutlet="
+            sortButton;
+            context: { $implicit: sorts.DURATION, label: 'moderation.columns.duration' }
+          "
+        />
+      </th>
+      <th class="moderation-table__head moderation-table__head--genre" scope="col">
+        {{ 'moderation.columns.genre' | translate }}
+      </th>
+      <th class="moderation-table__head moderation-table__head--status" scope="col">
+        {{ 'moderation.columns.status' | translate }}
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (track of tracks(); track track.id) {
+      @let isSelected = track.id === selectedTrackId();
+
+      <tr
+        class="moderation-table__row"
+        [class.moderation-table__row--selected]="isSelected"
+        (click)="trackSelected.emit(track.id)"
+      >
+        <td class="moderation-table__cell">
+          <div class="moderation-table__track">
+            <span class="moderation-table__cover">
+              @if (track.coverUrl && !brokenCovers().has(track.coverUrl)) {
+                <img
+                  class="moderation-table__image"
+                  [src]="track.coverUrl"
+                  alt=""
+                  (error)="onCoverError(track.coverUrl)"
+                />
+              } @else {
+                <span
+                  class="moderation-table__image moderation-table__image--placeholder"
+                  aria-hidden="true"
+                >
+                  <i class="bx bx-music"></i>
+                </span>
+              }
+            </span>
+
+            <button
+              type="button"
+              class="moderation-table__open"
+              [attr.aria-pressed]="isSelected"
+              [title]="'moderation.reviewTrack' | translate: { title: track.title }"
+              (click)="$event.stopPropagation(); trackSelected.emit(track.id)"
+            >
+              {{ track.title }}
+            </button>
+          </div>
+        </td>
+
+        <td class="moderation-table__cell moderation-table__cell--text" [title]="track.artistName">
+          {{ track.artistName }}
+        </td>
+
+        <td class="moderation-table__cell moderation-table__cell--muted">
+          {{ track.createdAt | dateTime }}
+        </td>
+
+        <td
+          class="moderation-table__cell moderation-table__cell--muted moderation-table__cell--number"
+        >
+          {{ durationLabel(track.durationSeconds) }}
+        </td>
+
+        <td class="moderation-table__cell moderation-table__cell--genre">
+          @for (genre of track.genres; track genre; let first = $first) {
+            @if (first) {
+              @let genreKey = genreLabel(genre);
+              {{ genreKey ? (genreKey | translate) : genre }}
+            }
+          }
+        </td>
+
+        <td class="moderation-table__cell">
+          <span
+            class="moderation-table__status"
+            [class]="'moderation-table__status--' + track.status"
+          >
+            {{ statusLabel(track.status) | translate }}
+          </span>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<ng-template #sortButton let-sort let-label="label">
+  <button
+    type="button"
+    class="moderation-table__sort"
+    [class.moderation-table__sort--active]="sort === activeSort()"
+    [title]="'myUploads.sortBy' | translate: { column: (label | translate) }"
+    (click)="sortSelected.emit(sort)"
+  >
+    <span>{{ label | translate }}</span>
+    <i class="moderation-table__sort-icon" [class]="sortIconClass(sort)" aria-hidden="true"></i>
+  </button>
+</ng-template>

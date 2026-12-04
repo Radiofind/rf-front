@@ -1,0 +1,85 @@
+<table
+  class="reports-table"
+  [class.reports-table--loading]="isLoading()"
+  [attr.aria-busy]="isLoading()"
+>
+  <thead>
+    <tr>
+      <th class="reports-table__head reports-table__head--track" scope="col">
+        {{ 'moderationReports.columns.track' | translate }}
+      </th>
+      <th class="reports-table__head" scope="col">
+        {{ 'moderationReports.columns.reason' | translate }}
+      </th>
+      <th class="reports-table__head reports-table__head--reporter" scope="col">
+        {{ 'moderationReports.columns.reporter' | translate }}
+      </th>
+      <th class="reports-table__head reports-table__head--date" scope="col">
+        {{ 'moderationReports.columns.reported' | translate }}
+      </th>
+      <th class="reports-table__head reports-table__head--actions" scope="col">
+        {{ 'moderationReports.columns.actions' | translate }}
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (report of reports(); track report.id) {
+      <tr class="reports-table__row">
+        <td class="reports-table__cell">
+          <span class="reports-table__title">{{ report.track.title }}</span>
+          <span class="reports-table__subtle">{{ report.track.artistName }}</span>
+        </td>
+
+        <td class="reports-table__cell">
+          <span class="reports-table__reason">{{ reasonLabel(report.reason) | translate }}</span>
+          @if (report.comment) {
+            <span class="reports-table__comment">{{ report.comment }}</span>
+          }
+        </td>
+
+        <td class="reports-table__cell">
+          <a class="reports-table__link" [routerLink]="reporterLink(report)">{{
+            report.reporterName
+          }}</a>
+        </td>
+
+        <td class="reports-table__cell reports-table__cell--date">
+          {{ report.createdAt | dateTime }}
+          @if (report.closedAt) {
+            <span class="reports-table__subtle">
+              {{ 'moderationReports.closedAt' | translate: { date: (report.closedAt | dateTime) } }}
+            </span>
+          }
+        </td>
+
+        <td class="reports-table__cell reports-table__cell--actions">
+          <div class="reports-table__actions">
+            <a
+              class="reports-table__action"
+              [routerLink]="trackManagementLink"
+              [queryParams]="reviewParams(report)"
+              [title]="'moderationReports.reviewTrack' | translate: { title: report.track.title }"
+            >
+              <i class="bx bx-eye" aria-hidden="true"></i>
+              {{ 'moderationReports.actions.review' | translate }}
+            </a>
+            @if (report.status === openStatus) {
+              <button
+                type="button"
+                class="reports-table__action reports-table__action--muted"
+                [title]="
+                  'moderationReports.dismissReport' | translate: { title: report.track.title }
+                "
+                (click)="dismissClicked.emit(report)"
+              >
+                <i class="bx bx-x-circle" aria-hidden="true"></i>
+                {{ 'moderationReports.actions.dismiss' | translate }}
+              </button>
+            }
+          </div>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

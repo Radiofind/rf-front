@@ -6,10 +6,13 @@ import { SpinnerComponent } from '../../../shared/components/spinner/spinner.com
 import { TranslatePipe } from '../../../shared/pipes/translate/translate.pipe';
 import { DateTimePipe } from '../../../shared/pipes/date-time/date-time.pipe';
 import { TrackService } from '../../services/track-service/track.service';
+import { REJECTION_REASON_LABELS } from '../../constants/moderation.constant';
 
 import type { ResourceRef } from '@angular/core';
 import type { IRejectionReason } from '../../../core/models/track.model';
 import type { ITrackDialogData } from '../../models/track-dialog.model';
+import type { RejectionReasonEnum } from '../../../core/enums/rejection-reason.enum';
+import type { TranslationKey } from '../../../core/types/translation.type';
 
 @Component({
   selector: 'app-rejection-reason-modal',
@@ -26,4 +29,8 @@ export class RejectionReasonModalComponent {
     params: () => this.data.trackId,
     stream: ({ params }: { params: number }) => this.trackService.getRejectionReason(params),
   });
+
+  protected reasonLabel(reason: RejectionReasonEnum): TranslationKey {
+    return REJECTION_REASON_LABELS[reason];
+  }
 }

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TestBed } from '@angular/core/testing';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { HttpErrorResponse } from '@angular/common/http';
-import { of, throwError } from 'rxjs';
+import { of, Subject, throwError } from 'rxjs';
 import { MockStore, provideMockStore } from '@ngrx/store/testing';
 import { TwoFactorModalComponent } from './two-factor-modal.component';
 import { AuthService } from '../../services/auth-service/auth.service';
@@ -10,6 +10,7 @@ import { Constants } from '../../../core/constants/constants';
 import { AuthValidationMessages } from '../../constants/auth-error-messages.constant';
 import { TwoFactorModalActions } from '../../../store/ui/two-factor-modal.actions';
 import { TwoFactorMethodEnum } from '../../../core/enums/two-factor-method.enum';
+import { TWO_FACTOR_MODAL_OPTIONS } from '../../constants/auth-content.constant';
 
 import { translate } from '../../../../test-translate';
 import type { ComponentFixture } from '@angular/core/testing';
@@ -397,5 +398,91 @@ describe('TwoFactorModalComponent', () => {
     expect(fixture.nativeElement.querySelector('.two-factor__description').textContent).toContain(
       'recovery email',
     );
+  });
+
+  it('opens with the focus target on the first cell of the code', () => {
+    const firstCell: Element | null = fixture.nativeElement.querySelector(
+      TWO_FACTOR_MODAL_OPTIONS.autoFocus,
+    );
+
+    expect(firstCell).toBe(fixture.nativeElement.querySelector('.code-field__cell'));
+  });
+
+  it('sends a complete code when the form is submitted with Enter', async () => {
+    component.onCodeChange('123456');
+    await fixture.whenStable();
+
+    fixture.nativeElement
+      .querySelector('form')
+      .dispatchEvent(new Event('submit', { cancelable: true }));
+    await fixture.whenStable();
+
+    expect(twoFactorAuth).toHaveBeenCalledExactlyOnceWith({
+      challengeId: 'challenge',
+      code: '123456',
+    });
+  });
+
+  it('does not send an incomplete code on Enter', async () => {
+    component.onCodeChange('123');
+    await fixture.whenStable();
+
+    fixture.nativeElement
+      .querySelector('form')
+      .dispatchEvent(new Event('submit', { cancelable: true }));
+
+    expect(twoFactorAuth).not.toHaveBeenCalled();
+  });
+
+  it('sends the code only once while it is being verified', async () => {
+    twoFactorAuth.mockReturnValue(new Subject());
+    component.onCodeChange('123456');
+    await fixture.whenStable();
+    const form: HTMLFormElement = fixture.nativeElement.querySelector('form');
+
+    form.dispatchEvent(new Event('submit', { cancelable: true }));
+    form.dispatchEvent(new Event('submit', { cancelable: true }));
+
+    expect(twoFactorAuth).toHaveBeenCalledTimes(1);
+  });
+
+  it('moves the focus into the backup code field when switching to it', async () => {
+    component.onToggleBackupCodeMode();
+    await fixture.whenStable();
+
+    expect(document.activeElement).toBe(
+      fixture.nativeElement.querySelector('.two-factor__code input'),
+    );
+  });
+
+  it('takes the digits typed into the code cells', () => {
+    const firstCell: HTMLInputElement = fixture.nativeElement.querySelector('.code-field__cell');
+    firstCell.value = '123456';
+
+    firstCell.dispatchEvent(new Event('input'));
+
+    expect(component.code()).toBe('123456');
+  });
+
+  it('switches to a backup code from the link and takes what is typed there', async () => {
+    fixture.nativeElement.querySelector('.two-factor__switch').click();
+    await fixture.whenStable();
+    const backup: HTMLInputElement = fixture.nativeElement.querySelector(
+      'input[name="two-factor-backup-code"]',
+    );
+    backup.value = 'abcde-fghjk';
+
+    backup.dispatchEvent(new Event('input'));
+
+    expect(component.backupCode()).toBe('abcde-fghjk');
+  });
+
+  it('resends the code from the link once the countdown is over', async () => {
+    vi.advanceTimersByTime(Constants.RESEND_TIMEOUT_SECONDS * 1000);
+    await fixture.whenStable();
+
+    fixture.nativeElement.querySelector('.two-factor__resend-action').click();
+
+    expect(resendTwoFactorAuth).toHaveBeenCalledExactlyOnceWith({ challengeId: 'challenge' });
   });
 });

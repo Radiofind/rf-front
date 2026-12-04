@@ -9,6 +9,9 @@ import { settingsFeature } from '../../../store/settings/settings.feature';
 import { AudioPlayerActions } from '../../../store/ui/audio-player.actions';
 import { DEFAULT_GENERAL_SETTINGS } from '../../constants/settings.constant';
 import { RepeatModeEnum } from '../../../core/enums/repeat-mode.enum';
+import { ModalService } from '../../../shared/services/modal-service/modal.service';
+import { TrackDetailsModalComponent } from '../../dialogs/track-details-modal/track-details-modal.component';
+import { TrackDetailsSourceEnum } from '../../enums/track-details-source.enum';
 
 import type { ComponentFixture } from '@angular/core/testing';
 import type { WritableSignal } from '@angular/core';
@@ -30,6 +33,7 @@ describe('AudioPlayerComponent', () => {
   let dispatch: ReturnType<typeof vi.spyOn>;
   let seek: ReturnType<typeof vi.fn>;
   let currentTime: WritableSignal<number>;
+  let openModal: ReturnType<typeof vi.fn>;
 
   const element = (): HTMLElement => fixture.nativeElement as HTMLElement;
 
@@ -44,6 +48,7 @@ describe('AudioPlayerComponent', () => {
     TestBed.resetTestingModule();
     seek = vi.fn();
     currentTime = signal<number>(0);
+    openModal = vi.fn();
 
     await TestBed.configureTestingModule({
       imports: [AudioPlayerComponent],
@@ -64,6 +69,7 @@ describe('AudioPlayerComponent', () => {
             { selector: playerFeature.selectCanLikeCurrentTrack, value: true },
           ],
         }),
+        { provide: ModalService, useValue: { open: openModal } },
         {
           provide: AudioPlayerService,
           useValue: { currentTime: currentTime, duration: signal<number>(272), seek: seek },
@@ -189,5 +195,42 @@ describe('AudioPlayerComponent', () => {
     expect(like.getAttribute('aria-disabled')).toBe('true');
     expect(description?.textContent).toBe('Likes open once the track passes the quality review');
     expect(dispatch).not.toHaveBeenCalled();
+  });
+
+  it('opens the details of the track that is playing', () => {
+    button('Track Details').click();
+
+    expect(openModal).toHaveBeenCalledExactlyOnceWith(
+      TrackDetailsModalComponent,
+      expect.objectContaining({
+        data: { trackId: 1, isEditing: false, source: TrackDetailsSourceEnum.PLAYER },
+      }),
+    );
+  });
+
+  it('offers no details while nothing is playing', async () => {
+    store.overrideSelector(playerFeature.selectCurrentTrack, null);
+    store.refreshState();
+    await fixture.whenStable();
+
+    expect(button('Track Details').disabled).toBe(true);
+  });
+
+  it('opens no details while nothing is playing', async () => {
+    store.overrideSelector(playerFeature.selectCurrentTrack, null);
+    store.refreshState();
+    await fixture.whenStable();
+
+    fixture.componentInstance.onDetails();
+
+    expect(openModal).not.toHaveBeenCalled();
+  });
+
+  it('marks the repeat button while one track repeats', async () => {
+    store.overrideSelector(playerFeature.selectRepeatMode, RepeatModeEnum.ONE);
+    store.refreshState();
+    await fixture.whenStable();
+
+    expect(element().querySelector('.player__repeat-badge')?.textContent.trim()).toBe('1');
   });
 });

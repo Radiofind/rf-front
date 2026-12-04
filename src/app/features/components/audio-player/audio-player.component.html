@@ -138,9 +138,10 @@
     <button
       type="button"
       class="player__action"
-      disabled
-      [attr.aria-label]="'player.moreOptions' | translate"
-      [title]="'player.moreOptions' | translate"
+      [disabled]="!track()"
+      [attr.aria-label]="detailsLabel | translate"
+      [title]="detailsLabel | translate"
+      (click)="onDetails()"
     >
       <i class="bx bx-dots-horizontal-rounded" aria-hidden="true"></i>
     </button>

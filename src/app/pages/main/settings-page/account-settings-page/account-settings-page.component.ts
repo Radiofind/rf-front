@@ -14,6 +14,7 @@ import { ToggleSwitchComponent } from '../../../../shared/components/toggle-swit
 import { TranslatePipe } from '../../../../shared/pipes/translate/translate.pipe';
 import { ModalService } from '../../../../shared/services/modal-service/modal.service';
 import { accountSettingsFeature } from '../../../../store/account-settings/account-settings.feature';
+import { authFeature } from '../../../../store/auth/auth.feature';
 import { AccountSettingsPageActions } from '../../../../store/ui/account-settings-page.actions';
 
 import type { OnInit, Signal } from '@angular/core';
@@ -44,6 +45,10 @@ export class AccountSettingsPageComponent implements OnInit {
   private readonly userService: UserService = inject(UserService);
 
   private readonly destroyRef: DestroyRef = inject(DestroyRef);
+
+  protected readonly isModerator: Signal<boolean> = this.store.selectSignal(
+    authFeature.selectIsAdmin,
+  );
 
   protected readonly notifications: Signal<INotificationSettings> = this.store.selectSignal(
     accountSettingsFeature.selectNotifications,

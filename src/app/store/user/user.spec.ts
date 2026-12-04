@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { PLATFORM_ID } from '@angular/core';
 import { provideStore, provideState, Store } from '@ngrx/store';
 import { provideEffects } from '@ngrx/effects';
-import { of, Subject } from 'rxjs';
+import { of, Subject, throwError } from 'rxjs';
 import { userFeature } from './user.feature';
 import * as userEffects from './user.effects';
 import { UserService } from '../../features/services/user-service/user.service';
@@ -95,5 +95,14 @@ describe('user state', () => {
     user$.next(currentUser);
 
     expect(store.selectSignal(userFeature.selectCurrentUser)()).toBeNull();
+  });
+
+  it('keeps the user unknown when it cannot be loaded', () => {
+    getCurrentUserData.mockReturnValue(throwError(() => new Error('offline')));
+    const store: Store = configure('browser');
+
+    store.dispatch(MainLayoutActions.opened());
+
+    expect(store.selectSignal(userFeature.selectEmail)()).toBe('');
   });
 });

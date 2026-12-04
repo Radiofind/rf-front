@@ -58,6 +58,17 @@ import type { IPage } from '../../models/page.model';
 import type { IPublicProfile } from '../../models/public-profile.model';
 import type { IStatistics, IStatisticsQuery } from '../../models/statistics.model';
 import type { ISupportEndpoints, ISupportMessage } from '../../models/support.model';
+import type {
+  IAdminEndpoints,
+  IApproveTrackData,
+  IModerationOverview,
+  IModerationReport,
+  IModerationTrack,
+  IModerationTrackDetails,
+  IModerationTrackQuery,
+  IRejectTrackData,
+} from '../../models/moderation.model';
+import type { TrackReportStatusEnum } from '../../enums/track-report-status.enum';
 
 @Service()
 export class ApiService {
@@ -96,6 +107,12 @@ export class ApiService {
   private readonly supportEndpoints: ISupportEndpoints = EndpointConstants.SUPPORT_ENDPOINTS;
 
   private readonly supportMessagesApi: string = `${environment.apiUrl}${this.supportEndpoints.support}${this.supportEndpoints.messages}`;
+
+  private readonly adminEndpoints: IAdminEndpoints = EndpointConstants.ADMIN_ENDPOINTS;
+
+  private readonly adminTracksApi: string = `${environment.apiUrl}${this.adminEndpoints.admin}${this.adminEndpoints.tracks}`;
+
+  private readonly adminReportsApi: string = `${environment.apiUrl}${this.adminEndpoints.admin}${this.adminEndpoints.reports}`;
 
   private readonly http: HttpClient = inject(HttpClient);
 
@@ -318,6 +335,13 @@ export class ApiService {
     });
   }
 
+  public getListenerTrackDetails(trackId: number): Observable<ITrackDetails> {
+    return this.http.get<ITrackDetails>(
+      `${this.tracksApi}/${String(trackId)}${this.trackEndpoints.details}`,
+      { context: skipGlobalLoader() },
+    );
+  }
+
   public reportTrack(trackId: number, data: ITrackReportData): Observable<void> {
     // eslint-disable-next-line @typescript-eslint/no-invalid-void-type
     return this.http.post<void>(
@@ -489,6 +513,77 @@ export class ApiService {
     return this.http.delete<void>(`${this.publicUserApi(publicId)}${this.userEndpoints.follow}`, {
       context: skipGlobalLoader(),
     });
+  }
+
+  public getModerationTracks(query: IModerationTrackQuery): Observable<IPage<IModerationTrack>> {
+    let params: HttpParams = this.pageParams(query.page, query.size)
+      .set(Constants.SORT_QUERY_PARAM, query.sort)
+      .set(Constants.DIRECTION_QUERY_PARAM, query.direction);
+
+    if (query.status) {
+      params = params.set(Constants.STATUS_QUERY_PARAM, query.status);
+    }
+
+    if (query.search) {
+      params = params.set(Constants.SEARCH_QUERY_PARAM, query.search);
+    }
+
+    if (query.genre) {
+      params = params.set(Constants.GENRE_QUERY_PARAM, query.genre);
+    }
+
+    return this.http.get<IPage<IModerationTrack>>(this.adminTracksApi, {
+      params: params,
+      context: skipGlobalLoader(),
+    });
+  }
+
+  public getModerationOverview(): Observable<IModerationOverview> {
+    return this.http.get<IModerationOverview>(
+      `${this.adminTracksApi}${this.adminEndpoints.overview}`,
+      { context: skipGlobalLoader() },
+    );
+  }
+
+  public getModerationTrackDetails(trackId: number): Observable<IModerationTrackDetails> {
+    return this.http.get<IModerationTrackDetails>(`${this.adminTracksApi}/${String(trackId)}`, {
+      context: skipGlobalLoader(),
+    });
+  }
+
+  public approveTrack(trackId: number, data: IApproveTrackData): Observable<void> {
+    // eslint-disable-next-line @typescript-eslint/no-invalid-void-type
+    return this.http.post<void>(
+      `${this.adminTracksApi}/${String(trackId)}${this.adminEndpoints.approve}`,
+      data,
+    );
+  }
+
+  public rejectTrack(trackId: number, data: IRejectTrackData): Observable<void> {
+    // eslint-disable-next-line @typescript-eslint/no-invalid-void-type
+    return this.http.post<void>(
+      `${this.adminTracksApi}/${String(trackId)}${this.adminEndpoints.reject}`,
+      data,
+    );
+  }
+
+  public getModerationReports(
+    status: TrackReportStatusEnum,
+    page: number,
+    size: number,
+  ): Observable<IPage<IModerationReport>> {
+    return this.http.get<IPage<IModerationReport>>(this.adminReportsApi, {
+      params: this.pageParams(page, size).set(Constants.STATUS_QUERY_PARAM, status),
+      context: skipGlobalLoader(),
+    });
+  }
+
+  public dismissReport(reportId: number): Observable<void> {
+    // eslint-disable-next-line @typescript-eslint/no-invalid-void-type
+    return this.http.post<void>(
+      `${this.adminReportsApi}/${String(reportId)}${this.adminEndpoints.dismiss}`,
+      null,
+    );
   }
 
   private publicUserApi(publicId: string): string {

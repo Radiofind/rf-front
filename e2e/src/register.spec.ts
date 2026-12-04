@@ -150,7 +150,7 @@ test.describe('registration', () => {
       await expect(registerPage.artistTypeInputs).toHaveCount(0);
       await expect(registerPage.artistNameField.control).toBeHidden();
 
-      await registerPage.addInformationToggle.click();
+      await registerPage.toggleArtistDetails();
 
       await expect(registerPage.artistTypeInputs).toHaveCount(2);
       await expect(registerPage.artistNameField.control).toBeVisible();
@@ -158,7 +158,7 @@ test.describe('registration', () => {
     });
 
     test('relabel the name field when the band type is picked', async () => {
-      await registerPage.addInformationToggle.click();
+      await registerPage.toggleArtistDetails();
       await expect(registerPage.artistNameField.control).toBeVisible();
 
       await registerPage.artistTypeOptions.nth(1).click();
@@ -168,7 +168,7 @@ test.describe('registration', () => {
     });
 
     test('reject non-english artist details', async () => {
-      await registerPage.addInformationToggle.click();
+      await registerPage.toggleArtistDetails();
       await registerPage.artistNameField.fill('Артист');
       await registerPage.artistNameField.control.blur();
 
@@ -178,7 +178,7 @@ test.describe('registration', () => {
     });
 
     test('accept spaces and punctuation', async () => {
-      await registerPage.addInformationToggle.click();
+      await registerPage.toggleArtistDetails();
       await registerPage.artistNameField.fill('The Band (Live!)');
       await registerPage.artistNameField.control.blur();
 

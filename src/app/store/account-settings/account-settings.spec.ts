@@ -4,7 +4,7 @@ import { PLATFORM_ID } from '@angular/core';
 import { provideState, provideStore, Store } from '@ngrx/store';
 import { provideEffects } from '@ngrx/effects';
 import { of, throwError } from 'rxjs';
-import { accountSettingsFeature } from './account-settings.feature';
+import { accountSettingsFeature, initialAccountSettingsState } from './account-settings.feature';
 import * as accountSettingsEffects from './account-settings.effects';
 import { UserService } from '../../features/services/user-service/user.service';
 import { SnackbarService } from '../../shared/services/snackbar-service/snackbar.service';
@@ -148,5 +148,17 @@ describe('account settings state', () => {
     store.dispatch(AccountSettingsPageActions.accountDeleted());
 
     expect(success).toHaveBeenCalledWith(Constants.ACCOUNT_DELETED);
+  });
+
+  it('forgets the account settings when the layout closes', () => {
+    const store: Store = configure();
+    store.dispatch(MainLayoutActions.opened());
+    store.dispatch(AccountSettingsPageActions.opened());
+
+    store.dispatch(MainLayoutActions.closed());
+
+    expect(store.selectSignal(accountSettingsFeature.selectAccountSettingsState)()).toEqual(
+      initialAccountSettingsState,
+    );
   });
 });

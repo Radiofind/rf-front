@@ -1,4 +1,4 @@
-import { Component, inject, input, model, output } from '@angular/core';
+import { Component, computed, inject, input, model, output } from '@angular/core';
 import { Router } from '@angular/router';
 import { ButtonComponent } from '../button/button.component';
 import { EmptyStateComponent } from '../empty-state/empty-state.component';
@@ -8,14 +8,17 @@ import { PopoverContentDirective } from '../../directives/popover-content/popove
 import { Constants } from '../../../core/constants/constants';
 import { PopoverPositionEnum } from '../../../core/enums/popover-position.enum';
 import { ProfileMenuItemEnum } from '../../../core/enums/profile-menu-item.enum';
-import { PROFILE_MENU_ITEMS } from '../../constants/profile-menu.constant';
+import {
+  ARTIST_ONLY_PROFILE_MENU_ITEMS,
+  PROFILE_MENU_ITEMS,
+} from '../../constants/profile-menu.constant';
 import { Store } from '@ngrx/store';
 import { Links } from '../../../core/constants/links';
 import { TranslatePipe } from '../../pipes/translate/translate.pipe';
 import { NotificationListComponent } from '../notification-list/notification-list.component';
 import { HeaderActions } from '../../../store/ui/header.actions';
 
-import type { InputSignal, ModelSignal, OutputEmitterRef } from '@angular/core';
+import type { InputSignal, ModelSignal, OutputEmitterRef, Signal } from '@angular/core';
 import type { IProfileMenuItem } from '../../models/profile-menu-item.model';
 import type { PopoverPosition } from '../../../core/types/popover-position.type';
 import type { ProfileMenuItemType } from '../../../core/types/profile-menu-item.type';
@@ -54,6 +57,8 @@ export class HeaderComponent {
 
   public readonly isUserOnline: InputSignal<boolean> = input<boolean>(false);
 
+  public readonly isModerator: InputSignal<boolean> = input<boolean>(false);
+
   public readonly userAvatarUrl: InputSignal<string | null> = input<string | null>(null);
 
   public readonly upgradeAction: OutputEmitterRef<void> = output();
@@ -68,7 +73,15 @@ export class HeaderComponent {
 
   public readonly profileMenuPosition: PopoverPosition = PopoverPositionEnum.BOTTOM_START;
 
-  public readonly profileMenuItems: readonly IProfileMenuItem[] = PROFILE_MENU_ITEMS;
+  public readonly profileMenuItems: Signal<readonly IProfileMenuItem[]> = computed<
+    readonly IProfileMenuItem[]
+  >(() =>
+    this.isModerator()
+      ? PROFILE_MENU_ITEMS.filter(
+          (item: IProfileMenuItem) => !ARTIST_ONLY_PROFILE_MENU_ITEMS.has(item.id),
+        )
+      : PROFILE_MENU_ITEMS,
+  );
 
   private readonly profileMenuActions: Readonly<Record<ProfileMenuItemType, () => void>> = {
     [ProfileMenuItemEnum.ACCOUNT]: (): void => {

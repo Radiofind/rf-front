@@ -252,4 +252,50 @@ describe('media library state', () => {
 
     expect(store.selectSignal(mediaLibraryFeature.selectTracks)()).toBeNull();
   });
+
+  it('clears the search and loads the first page again', () => {
+    vi.useFakeTimers();
+    const store: Store = configure();
+    store.dispatch(MediaLibraryPageActions.searchChanged({ search: 'neon' }));
+    vi.advanceTimersByTime(300);
+    vi.useRealTimers();
+
+    store.dispatch(MediaLibraryPageActions.searchReset());
+
+    expect(getLibrary).toHaveBeenLastCalledWith(expect.objectContaining({ search: '', page: 0 }));
+  });
+
+  it('turns the sort around again on a third choice of the same column', () => {
+    const store: Store = configure();
+    store.dispatch(MediaLibraryPageActions.sortSelected({ sort: LibrarySortEnum.TITLE }));
+    store.dispatch(MediaLibraryPageActions.sortSelected({ sort: LibrarySortEnum.TITLE }));
+
+    store.dispatch(MediaLibraryPageActions.sortSelected({ sort: LibrarySortEnum.TITLE }));
+
+    expect(getLibrary).toHaveBeenLastCalledWith(
+      expect.objectContaining({ sort: 'TITLE', direction: 'ASC' }),
+    );
+  });
+
+  it('describes which liked tracks of the total are shown on the current page', () => {
+    getLibrary.mockReturnValue(of(pageOf([track], 1, 25)));
+    const store: Store = configure();
+
+    store.dispatch(MediaLibraryPageActions.pageSelected({ page: 1 }));
+
+    expect(store.selectSignal(mediaLibraryFeature.selectRangeStart)()).toBe(11);
+    expect(store.selectSignal(mediaLibraryFeature.selectRangeEnd)()).toBe(11);
+    expect(store.selectSignal(mediaLibraryFeature.selectTotalPages)()).toBe(3);
+    expect(store.selectSignal(mediaLibraryFeature.selectVisiblePages)()).toEqual([0, 1, 2]);
+    expect(store.selectSignal(mediaLibraryFeature.selectEmptyState)()).toBeNull();
+  });
+
+  it('shows no range, no queue and no empty state before anything is loaded', () => {
+    const store: Store = configure();
+
+    expect(store.selectSignal(mediaLibraryFeature.selectRangeStart)()).toBe(0);
+    expect(store.selectSignal(mediaLibraryFeature.selectRangeEnd)()).toBe(0);
+    expect(store.selectSignal(mediaLibraryFeature.selectPlayerQueue)()).toEqual([]);
+    expect(store.selectSignal(mediaLibraryFeature.selectEmptyState)()).toBeNull();
+  });
 });

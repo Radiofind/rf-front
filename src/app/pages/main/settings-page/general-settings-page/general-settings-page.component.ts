@@ -13,6 +13,7 @@ import {
 } from '../../../../features/constants/settings.constant';
 import { GeneralSettingsPageActions } from '../../../../store/ui/general-settings-page.actions';
 import { settingsFeature } from '../../../../store/settings/settings.feature';
+import { authFeature } from '../../../../store/auth/auth.feature';
 
 import type { OnInit, Signal } from '@angular/core';
 import type { IGeneralSettings } from '../../../../core/models/settings.model';
@@ -44,6 +45,10 @@ export class GeneralSettingsPageComponent implements OnInit {
 
   private readonly isLoaded: Signal<boolean> = this.store.selectSignal(
     settingsFeature.selectIsLoaded,
+  );
+
+  protected readonly isModerator: Signal<boolean> = this.store.selectSignal(
+    authFeature.selectIsAdmin,
   );
 
   protected readonly isDisabled: Signal<boolean> = computed<boolean>(() => !this.isLoaded());

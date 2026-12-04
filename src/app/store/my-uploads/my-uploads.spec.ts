@@ -15,6 +15,7 @@ import { UploadsEmptyStateEnum } from '../../features/enums/uploads-empty-state.
 import { TrackStatusEnum } from '../../core/enums/track-status.enum';
 import { OwnTracksSortEnum } from '../../core/enums/own-tracks-sort.enum';
 import { PlayerApiActions } from '../player/player.actions';
+import type { Action } from '@ngrx/store';
 
 import type { IPage } from '../../core/models/page.model';
 import type { ITrack } from '../../core/models/track.model';
@@ -392,5 +393,92 @@ describe('my uploads state', () => {
 
     expect(getOwnTracks).toHaveBeenCalledOnce();
     expect(snackbar['success']).toHaveBeenCalledExactlyOnceWith('messages.trackUpdated');
+  });
+
+  it.each([
+    [
+      'cancel the submission',
+      'cancelSubmission',
+      MyUploadsPageActions.submissionCancelConfirmed({ trackId: 42 }),
+    ],
+    [
+      'submit the track',
+      'submitForReview',
+      MyUploadsPageActions.submitConfirmed({ trackId: 42, isResubmission: false }),
+    ],
+  ])('tells the user when the request to %s fails', (_: string, method: string, action: Action) => {
+    trackActions[method]?.mockReturnValue(throwError(() => new Error('offline')));
+    const store: Store = configure();
+
+    store.dispatch(action);
+
+    expect(snackbar['error']).toHaveBeenCalledExactlyOnceWith('messages.trackActionFailed');
+  });
+
+  it('confirms a sent schedule change request', () => {
+    const store: Store = configure();
+
+    store.dispatch(MyUploadsPageActions.scheduleChangeRequested());
+
+    expect(snackbar['success']).toHaveBeenCalledExactlyOnceWith('messages.scheduleChangeRequested');
+  });
+
+  it('turns the sort around again on a third choice of the same column', () => {
+    const store: Store = configure();
+    store.dispatch(MyUploadsPageActions.sortSelected({ sort: OwnTracksSortEnum.DURATION }));
+    store.dispatch(MyUploadsPageActions.sortSelected({ sort: OwnTracksSortEnum.DURATION }));
+
+    store.dispatch(MyUploadsPageActions.sortSelected({ sort: OwnTracksSortEnum.DURATION }));
+
+    expect(getOwnTracks).toHaveBeenLastCalledWith(
+      expect.objectContaining({ sort: OwnTracksSortEnum.DURATION, direction: 'DESC' }),
+    );
+  });
+
+  it('counts a like taken back in the player but never below zero', () => {
+    getOwnTracks.mockReturnValue(of(pageOf([{ ...track, liked: true, likesCount: 0 }], 0, 1)));
+    const store: Store = configure();
+    store.dispatch(MyUploadsPageActions.opened({ pageSize: null }));
+
+    store.dispatch(PlayerApiActions.likeSaved({ trackId: 42, liked: false }));
+
+    expect(store.selectSignal(myUploadsFeature.selectTracks)()?.[0]).toMatchObject({
+      liked: false,
+      likesCount: 0,
+    });
+  });
+
+  it('leaves the uploads alone when a like of another track or an unchanged like is saved', () => {
+    getOwnTracks.mockReturnValue(of(pageOf([{ ...track, liked: true, likesCount: 4 }], 0, 1)));
+    const store: Store = configure();
+    store.dispatch(MyUploadsPageActions.opened({ pageSize: null }));
+
+    store.dispatch(PlayerApiActions.likeSaved({ trackId: 7, liked: false }));
+    store.dispatch(PlayerApiActions.likeSaved({ trackId: 42, liked: true }));
+
+    expect(store.selectSignal(myUploadsFeature.selectTracks)()?.[0]).toMatchObject({
+      liked: true,
+      likesCount: 4,
+    });
+  });
+
+  it('ignores a like saved before any upload was loaded', () => {
+    const store: Store = configure();
+
+    store.dispatch(PlayerApiActions.likeSaved({ trackId: 42, liked: true }));
+
+    expect(store.selectSignal(myUploadsFeature.selectTracks)()).toBeNull();
+    expect(store.selectSignal(myUploadsFeature.selectPlayerQueue)()).toEqual([]);
+    expect(store.selectSignal(myUploadsFeature.selectRangeStart)()).toBe(0);
+    expect(store.selectSignal(myUploadsFeature.selectRangeEnd)()).toBe(0);
+  });
+
+  it('lists the pages around the current one', () => {
+    getOwnTracks.mockReturnValue(of(pageOf([track], 1, 25)));
+    const store: Store = configure();
+
+    store.dispatch(MyUploadsPageActions.pageSelected({ page: 1 }));
+
+    expect(store.selectSignal(myUploadsFeature.selectVisiblePages)()).toEqual([0, 1, 2]);
   });
 });

@@ -1,3 +1,4 @@
+import type { RejectionReasonEnum } from '../enums/rejection-reason.enum';
 import type { LibrarySortEnum } from '../enums/library-sort.enum';
 import type { OwnTracksSortEnum } from '../enums/own-tracks-sort.enum';
 import type { SortDirectionEnum } from '../enums/sort-direction.enum';
@@ -16,6 +17,7 @@ export interface ITrackEndpoints {
   scheduleChangeRequests: string;
   rejection: string;
   reports: string;
+  details: string;
 }
 
 export interface IEditTrackData {
@@ -70,9 +72,8 @@ export interface IScheduleChangeData {
 }
 
 export interface IRejectionReason {
-  summary: string;
+  reason: RejectionReasonEnum;
   details: string;
-  reviewer: string;
   reviewedAt: string;
 }
 

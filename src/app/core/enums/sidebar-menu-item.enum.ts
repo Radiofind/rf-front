@@ -4,4 +4,6 @@ export enum SidebarMenuItemEnum {
   MY_UPLOADS = 'my-uploads',
   STATISTICS = 'statistics',
   SUPPORT = 'support',
+  TRACK_MANAGEMENT = 'track-management',
+  MODERATION_REPORTS = 'moderation-reports',
 }

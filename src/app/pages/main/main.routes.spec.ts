@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { provideMockStore } from '@ngrx/store/testing';
 import { MAIN_ROUTES } from './main.routes';
 import { Links } from '../../core/constants/links';
 import { unsavedChangesGuard } from '../../core/guards/unsaved-changes/unsaved-changes.guard';
+import { adminOnlyGuard, userOnlyGuard } from '../../core/guards/role/role.guard';
 import { ProfilePageComponent } from './profile-page/profile-page/profile-page.component';
 import { EditProfilePageComponent } from './profile-page/edit-profile-page/edit-profile-page.component';
 
@@ -20,11 +21,60 @@ describe('MAIN_ROUTES', () => {
     return route!;
   };
 
-  it('sends the empty path to the media library', () => {
-    const route: Route = routeFor(Links.DEFAULT_PATH);
+  const adminToken: string =
+    'eyJhbGciOiJub25lIn0.eyJleHAiOjQxMDI0NDQ4MDAsInJvbGUiOiJBRE1JTiJ9.signature';
 
-    expect(route.redirectTo).toBe(Links.MEDIA_LIBRARY_URL);
-    expect(route.pathMatch).toBe('full');
+  const userToken: string =
+    'eyJhbGciOiJub25lIn0.eyJleHAiOjQxMDI0NDQ4MDAsInJvbGUiOiJVU0VSIn0.signature';
+
+  it.each([
+    [userToken, `/${Links.MEDIA_LIBRARY_URL}`],
+    [adminToken, `/${Links.TRACK_MANAGEMENT_URL}`],
+  ])('sends the empty path to the home page of the signed-in role', async (token, home) => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([...MAIN_ROUTES.slice(0, 1), { path: '**', children: [] }]),
+        provideMockStore({ initialState: { auth: { token: token } } }),
+      ],
+    });
+    const harness: RouterTestingHarness = await RouterTestingHarness.create();
+
+    await harness.navigateByUrl('/');
+
+    expect(TestBed.inject(Router).url).toBe(home);
+  });
+
+  it.each([
+    Links.MEDIA_LIBRARY_URL,
+    Links.UPLOAD_TRACK_URL,
+    Links.MY_UPLOADS_URL,
+    Links.STATISTICS_URL,
+    Links.SUPPORT_URL,
+    Links.SUPPORT_FAQ_URL,
+    Links.PROFILE_URL,
+    Links.EDIT_PROFILE_URL,
+  ])('keeps moderators out of the artist page %s', (path) => {
+    expect(routeFor(path).canActivate).toEqual([userOnlyGuard]);
+  });
+
+  it.each([Links.TRACK_MANAGEMENT_URL, Links.MODERATION_REPORTS_URL])(
+    'opens the moderation page %s to moderators only',
+    async (path) => {
+      const route: Route = routeFor(path);
+
+      expect(route.canActivate).toEqual([adminOnlyGuard]);
+      await expect(route.loadComponent?.()).resolves.toBeTypeOf('function');
+    },
+  );
+
+  it.each([Links.USER_PROFILE_PATH, Links.SETTINGS_URL])('opens %s to every role', (path) => {
+    expect(routeFor(path).canActivate).toBeUndefined();
+  });
+
+  it('lazy loads the public profile of another user', async () => {
+    await expect(routeFor(Links.USER_PROFILE_PATH).loadComponent?.()).resolves.toBeTypeOf(
+      'function',
+    );
   });
 
   it.each([
@@ -64,7 +114,10 @@ describe('MAIN_ROUTES', () => {
 
   it('opens the profile editor rather than the profile view for the edit url', async () => {
     TestBed.configureTestingModule({
-      providers: [provideRouter(MAIN_ROUTES), provideMockStore()],
+      providers: [
+        provideRouter(MAIN_ROUTES),
+        provideMockStore({ initialState: { auth: { token: userToken } } }),
+      ],
     });
 
     const harness: RouterTestingHarness = await RouterTestingHarness.create();

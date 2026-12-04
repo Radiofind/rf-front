@@ -25,7 +25,7 @@
       <div class="details__heading">
         <p class="details__title">{{ track.title }}</p>
         <p class="details__artist">{{ track.artistName }}</p>
-        @if (!data.isLibrary) {
+        @if (showsStatus) {
           <span class="details__status" [class]="'details__status--' + track.status">
             {{ statusLabel(track.status) | translate }}
           </span>

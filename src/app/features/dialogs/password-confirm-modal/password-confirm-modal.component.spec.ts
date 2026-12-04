@@ -88,4 +88,74 @@ describe('PasswordConfirmModalComponent', () => {
       'accountSettings.errors.requestFailed',
     );
   });
+
+  it('confirms the password typed into the field with Enter', async () => {
+    const fixture: ComponentFixture<PasswordConfirmModalComponent> = await createFixture();
+    const input: HTMLInputElement = (fixture.nativeElement as HTMLElement).querySelector(
+      'input[name="current-password"]',
+    )!;
+    input.value = 'secret';
+    input.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+
+    (fixture.nativeElement as HTMLElement)
+      .querySelector('form')!
+      .dispatchEvent(new Event('submit', { cancelable: true }));
+    await fixture.whenStable();
+
+    expect(submit).toHaveBeenCalledExactlyOnceWith('secret');
+  });
+
+  it('shows the typed password on request', async () => {
+    const fixture: ComponentFixture<PasswordConfirmModalComponent> = await createFixture();
+
+    (fixture.nativeElement as HTMLElement)
+      .querySelector<HTMLButtonElement>('.action-icon')!
+      .click();
+    await fixture.whenStable();
+
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector<HTMLInputElement>(
+        'input[name="current-password"]',
+      )!.type,
+    ).toBe('text');
+  });
+
+  it('closes without confirming when cancelled', async () => {
+    const fixture: ComponentFixture<PasswordConfirmModalComponent> = await createFixture();
+
+    (fixture.nativeElement as HTMLElement)
+      .querySelector<HTMLButtonElement>('.password-confirm__actions button')!
+      .click();
+
+    expect(close).toHaveBeenCalledExactlyOnceWith();
+    expect(submit).not.toHaveBeenCalled();
+  });
+
+  it('explains a dangerous action and marks its button', async () => {
+    await TestBed.configureTestingModule({
+      imports: [PasswordConfirmModalComponent],
+      providers: [
+        { provide: DialogRef, useValue: { close: close } },
+        {
+          provide: DIALOG_DATA,
+          useValue: {
+            message: 'accountSettings.deleteAccountMessage',
+            description: 'accountSettings.deleteAccountDescription',
+            confirmText: 'accountSettings.deleteAccount',
+            isDanger: true,
+            submit: submit,
+          },
+        },
+      ],
+    }).compileComponents();
+    const fixture: ComponentFixture<PasswordConfirmModalComponent> = TestBed.createComponent(
+      PasswordConfirmModalComponent,
+    );
+    await fixture.whenStable();
+    const element: HTMLElement = fixture.nativeElement as HTMLElement;
+
+    expect(element.querySelector('.password-confirm__description')).not.toBeNull();
+    expect(element.querySelector('button[type="submit"]')?.classList).toContain('button--danger');
+  });
 });

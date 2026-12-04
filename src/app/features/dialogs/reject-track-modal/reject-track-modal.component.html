@@ -1,0 +1,49 @@
+<form class="track-dialog reject" [formRoot]="rejectForm">
+  <p class="track-dialog__note">
+    <i class="bx bx-message-x" aria-hidden="true"></i>
+    {{
+      (data.isTakedown ? 'moderation.reject.takedownIntro' : 'moderation.reject.intro')
+        | translate: { title: data.title, artist: data.artistName }
+    }}
+  </p>
+
+  <div class="reject__reason">
+    <span class="reject__label" id="reject-track-reason">
+      {{ 'moderation.reject.reason' | translate }} *
+    </span>
+    <app-select-field
+      labelledBy="reject-track-reason"
+      [placeholder]="'moderation.reject.reasonPlaceholder' | translate"
+      [options]="reasonOptions()"
+      [formField]="rejectForm.reason"
+    />
+  </div>
+
+  <app-input-field
+    [fieldLabel]="('moderation.reject.comment' | translate) + ' *'"
+    [fieldHint]="'moderation.reject.commentHint' | translate"
+    [inputPlaceholder]="'moderation.reject.commentPlaceholder' | translate"
+    [isCompact]="true"
+    [isTextareaField]="true"
+    [textareaRows]="commentRows"
+    [characterLimit]="commentLimit"
+    [formField]="rejectForm.comment"
+  />
+
+  <footer class="track-dialog__actions">
+    <app-button
+      additionalClass="button--secondary button--compact"
+      [contentText]="'common.cancel' | translate"
+      (clickAction)="onCancel()"
+    />
+    <app-button
+      additionalClass="button--danger button--compact"
+      buttonType="submit"
+      contentIconClass="bx bx-x"
+      [contentText]="
+        (data.isTakedown ? 'moderation.actions.unpublish' : 'moderation.actions.reject') | translate
+      "
+      [disabled]="isConfirmDisabled()"
+    />
+  </footer>
+</form>

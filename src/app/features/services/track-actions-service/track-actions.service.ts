@@ -3,6 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Store } from '@ngrx/store';
 import { filter } from 'rxjs';
 import { ModalSizeEnum } from '../../../core/enums/modal-size.enum';
+import { TrackDetailsSourceEnum } from '../../enums/track-details-source.enum';
 import { TrackActionEnum } from '../../../core/enums/track-action.enum';
 import { ModalService } from '../../../shared/services/modal-service/modal.service';
 import { MyUploadsPageActions } from '../../../store/ui/my-uploads-page.actions';
@@ -118,7 +119,7 @@ export class TrackActionsService {
           title: TRACK_ACTION_OPTIONS[action].label,
           iconClass: TRACK_ACTION_OPTIONS[action].iconClass,
           size: ModalSizeEnum.LARGE,
-          data: { trackId: track.id, isEditing: isEditing, isLibrary: false },
+          data: { trackId: track.id, isEditing: isEditing, source: TrackDetailsSourceEnum.OWN },
         },
       )
       .closed.pipe(filter(Boolean), takeUntilDestroyed(this.destroyRef))

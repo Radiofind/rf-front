@@ -5,6 +5,7 @@ import { Store } from '@ngrx/store';
 import { filter } from 'rxjs';
 import { Links } from '../../../core/constants/links';
 import { ModalSizeEnum } from '../../../core/enums/modal-size.enum';
+import { TrackDetailsSourceEnum } from '../../enums/track-details-source.enum';
 import { TrackActionEnum } from '../../../core/enums/track-action.enum';
 import { ModalService } from '../../../shared/services/modal-service/modal.service';
 import { MediaLibraryPageActions } from '../../../store/ui/media-library-page.actions';
@@ -60,7 +61,7 @@ export class LibraryTrackActionsService {
         title: TRACK_ACTION_OPTIONS[TrackActionEnum.DETAILS].label,
         iconClass: TRACK_ACTION_OPTIONS[TrackActionEnum.DETAILS].iconClass,
         size: ModalSizeEnum.LARGE,
-        data: { trackId: track.id, isEditing: false, isLibrary: true },
+        data: { trackId: track.id, isEditing: false, source: TrackDetailsSourceEnum.LIBRARY },
       },
     );
   }

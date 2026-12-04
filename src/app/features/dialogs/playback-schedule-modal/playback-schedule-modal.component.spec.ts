@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { TestBed } from '@angular/core/testing';
 import { DIALOG_DATA } from '@angular/cdk/dialog';
-import { of } from 'rxjs';
+import { of, Subject, throwError } from 'rxjs';
 import { PlaybackScheduleModalComponent } from './playback-schedule-modal.component';
 import { TrackService } from '../../services/track-service/track.service';
 
@@ -56,5 +56,50 @@ describe('PlaybackScheduleModalComponent', () => {
     expect(
       (fixture.nativeElement as HTMLElement).querySelector('[role="status"]')?.textContent.trim(),
     ).toBe('Your request to move it to Nov 20, 2026 • 18:00 is under review');
+  });
+
+  it('shows a spinner while it loads', async () => {
+    await TestBed.configureTestingModule({
+      imports: [PlaybackScheduleModalComponent],
+      providers: [
+        { provide: DIALOG_DATA, useValue: { trackId: 42 } },
+        { provide: TrackService, useValue: { getSchedule: () => new Subject() } },
+      ],
+    }).compileComponents();
+    const fixture: ComponentFixture<PlaybackScheduleModalComponent> = TestBed.createComponent(
+      PlaybackScheduleModalComponent,
+    );
+
+    fixture.detectChanges();
+
+    expect((fixture.nativeElement as HTMLElement).querySelector('app-spinner')).not.toBeNull();
+  });
+
+  it('loads again when the first attempt failed', async () => {
+    const load: ReturnType<typeof vi.fn> = vi
+      .fn()
+      .mockReturnValueOnce(throwError(() => new Error('offline')))
+      .mockReturnValue(
+        of({ airsAt: '2026-11-11T20:00:00Z', durationSeconds: 214, pendingChange: null }),
+      );
+    await TestBed.configureTestingModule({
+      imports: [PlaybackScheduleModalComponent],
+      providers: [
+        { provide: DIALOG_DATA, useValue: { trackId: 42 } },
+        { provide: TrackService, useValue: { getSchedule: load } },
+      ],
+    }).compileComponents();
+    const fixture: ComponentFixture<PlaybackScheduleModalComponent> = TestBed.createComponent(
+      PlaybackScheduleModalComponent,
+    );
+    await fixture.whenStable();
+
+    (fixture.nativeElement as HTMLElement)
+      .querySelector<HTMLButtonElement>('[role="alert"] button')!
+      .click();
+    await fixture.whenStable();
+
+    expect(load).toHaveBeenCalledTimes(2);
+    expect((fixture.nativeElement as HTMLElement).querySelector('.airing__time')).not.toBeNull();
   });
 });

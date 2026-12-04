@@ -351,4 +351,60 @@ describe('player state', () => {
 
     expect(store.selectSignal(playerFeature.selectCurrentTrack)()).toBe(first);
   });
+
+  it('stays on the first track when previous is clicked without repeat', () => {
+    store.dispatch(PlayerActions.queueStarted({ queue: [first, second], startIndex: 0 }));
+
+    store.dispatch(AudioPlayerActions.previousClicked());
+
+    expect(store.selectSignal(playerFeature.selectCurrentTrack)()).toBe(first);
+    expect(store.selectSignal(playerFeature.selectPlaybackId)()).toBe(1);
+    expect(store.selectSignal(playerFeature.selectHasPrevious)()).toBe(false);
+  });
+
+  it('wraps to the last track when previous is clicked at the start with repeat all', () => {
+    store.dispatch(PlayerActions.queueStarted({ queue: [first, second, third], startIndex: 0 }));
+    store.dispatch(AudioPlayerActions.repeatToggled());
+
+    store.dispatch(AudioPlayerActions.previousClicked());
+
+    expect(store.selectSignal(playerFeature.selectCurrentTrack)()).toBe(third);
+  });
+
+  it('offers both directions at the edges of a queue repeated as a whole', () => {
+    store.dispatch(PlayerActions.queueStarted({ queue: [first, second], startIndex: 0 }));
+
+    store.dispatch(AudioPlayerActions.repeatToggled());
+
+    expect(store.selectSignal(playerFeature.selectHasPrevious)()).toBe(true);
+    expect(store.selectSignal(playerFeature.selectHasNext)()).toBe(true);
+  });
+
+  it('offers no direction for a single track repeated as a whole', () => {
+    store.dispatch(PlayerActions.queueStarted({ queue: [first], startIndex: 0 }));
+
+    store.dispatch(AudioPlayerActions.repeatToggled());
+
+    expect(store.selectSignal(playerFeature.selectHasPrevious)()).toBe(false);
+    expect(store.selectSignal(playerFeature.selectHasNext)()).toBe(false);
+  });
+
+  it('ignores play toggles while nothing is queued', () => {
+    store.dispatch(AudioPlayerActions.playToggled());
+
+    expect(store.selectSignal(playerFeature.selectIsPlaying)()).toBe(false);
+  });
+
+  it('offers no like while nothing is playing', () => {
+    expect(store.selectSignal(playerFeature.selectCanLikeCurrentTrack)()).toBe(false);
+  });
+
+  it('remembers a like of a track that left the queue', () => {
+    store.dispatch(PlayerActions.queueStarted({ queue: [first], startIndex: 0 }));
+    store.dispatch(AudioPlayerActions.likeToggled());
+
+    store.dispatch(PlayerActions.queueStarted({ queue: [second], startIndex: 0 }));
+
+    expect(store.selectSignal(playerFeature.selectLikedTrackIds)()).toContain(1);
+  });
 });
