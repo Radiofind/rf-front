@@ -18,7 +18,7 @@ const FOLLOWERS_ONLY_TEXTS: IRestrictedTexts = {
 };
 
 const PRIVATE_TEXTS: IRestrictedTexts = {
-  iconClass: 'bx bx-hide',
+  iconClass: 'bx bx-eye-slash',
   title: 'publicProfile.hiddenTitle',
   description: 'publicProfile.hiddenDescription',
 };
