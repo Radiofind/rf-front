@@ -164,4 +164,57 @@ describe('FileDropzoneComponent', () => {
     expect(text('.dropzone__errors')).toBe('Only MP3, WAV and FLAC files are allowed');
     expect(element().querySelector('.dropzone--invalid')).not.toBeNull();
   });
+
+  it('highlights the area while a file is dragged over it', async () => {
+    await createFixture();
+    const area: HTMLElement = element().querySelector('.dropzone__area')!;
+
+    area.dispatchEvent(new Event('dragover', { cancelable: true }));
+    await fixture.whenStable();
+    const highlighted: boolean = element()
+      .querySelector('.dropzone')!
+      .classList.contains('dropzone--active');
+    area.dispatchEvent(new Event('dragleave'));
+    await fixture.whenStable();
+
+    expect(highlighted).toBe(true);
+    expect(element().querySelector('.dropzone')!.classList.contains('dropzone--active')).toBe(
+      false,
+    );
+  });
+
+  it('does not highlight a disabled area', async () => {
+    await createFixture({ disabled: true });
+
+    element()
+      .querySelector('.dropzone__area')!
+      .dispatchEvent(new Event('dragover', { cancelable: true }));
+    await fixture.whenStable();
+
+    expect(element().querySelector('.dropzone')!.classList.contains('dropzone--active')).toBe(
+      false,
+    );
+  });
+
+  it('keeps no file when the file dialog is closed without a choice', async () => {
+    await createFixture();
+    const input: HTMLInputElement = element().querySelector('.dropzone__input')!;
+    Object.defineProperty(input, 'files', { configurable: true, value: null });
+
+    input.dispatchEvent(new Event('change'));
+    await fixture.whenStable();
+
+    expect(fixture.componentInstance.value()).toBeNull();
+  });
+
+  it('keeps no file when something other than a file is dropped', async () => {
+    await createFixture();
+    const event: Event = new Event('drop', { cancelable: true });
+    Object.defineProperty(event, 'dataTransfer', { value: null });
+
+    element().querySelector('.dropzone__area')!.dispatchEvent(event);
+    await fixture.whenStable();
+
+    expect(fixture.componentInstance.value()).toBeNull();
+  });
 });

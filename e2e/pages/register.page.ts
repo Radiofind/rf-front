@@ -1,4 +1,4 @@
-import { Field, fillWhenHydrated } from './field';
+import { Field, fillWhenHydrated, waitForHydration } from './field';
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -63,6 +63,11 @@ export class RegisterPage {
   public async goto(): Promise<void> {
     await this.page.goto('/auth/register');
     await this.title.waitFor();
+  }
+
+  public async toggleArtistDetails(): Promise<void> {
+    await waitForHydration(this.page);
+    await this.addInformationToggle.click();
   }
 
   public async fillRequired(user: IRegisterInput): Promise<void> {

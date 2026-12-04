@@ -1,9 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TestBed } from '@angular/core/testing';
-import { Subject } from 'rxjs';
+import { firstValueFrom, of, Subject } from 'rxjs';
 import { MockStore, provideMockStore } from '@ngrx/store/testing';
 import { AccountSettingsPageComponent } from './account-settings-page.component';
 import { accountSettingsFeature } from '../../../../store/account-settings/account-settings.feature';
+import { authFeature } from '../../../../store/auth/auth.feature';
 import { AccountSettingsPageActions } from '../../../../store/ui/account-settings-page.actions';
 import { ModalService } from '../../../../shared/services/modal-service/modal.service';
 import { UserService } from '../../../../features/services/user-service/user.service';
@@ -12,6 +13,7 @@ import { BackupCodesModalComponent } from '../../../../features/dialogs/backup-c
 import { TwoFactorMethodEnum } from '../../../../core/enums/two-factor-method.enum';
 
 import type { ComponentFixture } from '@angular/core/testing';
+import type { Observable } from 'rxjs';
 import type {
   INotificationSettings,
   ISecurityOverview,
@@ -28,6 +30,8 @@ describe('AccountSettingsPageComponent', () => {
   let security: ISecurityOverview;
   let closed: Subject<unknown>;
   let open: ReturnType<typeof vi.fn>;
+  let regenerateBackupCodes: ReturnType<typeof vi.fn>;
+  let deleteAccount: ReturnType<typeof vi.fn>;
   let dispatch: ReturnType<typeof vi.spyOn>;
 
   const createFixture = async (): Promise<ComponentFixture<AccountSettingsPageComponent>> => {
@@ -42,7 +46,10 @@ describe('AccountSettingsPageComponent', () => {
           ],
         }),
         { provide: ModalService, useValue: { open: open } },
-        { provide: UserService, useValue: {} },
+        {
+          provide: UserService,
+          useValue: { regenerateBackupCodes: regenerateBackupCodes, deleteAccount: deleteAccount },
+        },
       ],
     }).compileComponents();
 
@@ -76,6 +83,8 @@ describe('AccountSettingsPageComponent', () => {
     };
     closed = new Subject<unknown>();
     open = vi.fn().mockReturnValue({ closed: closed });
+    regenerateBackupCodes = vi.fn().mockReturnValue(of({ codes: ['ABCDE-FGHJK'] }));
+    deleteAccount = vi.fn().mockReturnValue(of(undefined));
   });
 
   afterEach(() => {
@@ -171,5 +180,110 @@ describe('AccountSettingsPageComponent', () => {
     closed.next(true);
 
     expect(dispatch).toHaveBeenLastCalledWith(AccountSettingsPageActions.accountDeleted());
+  });
+
+  it('hides the artist notifications from moderators', async () => {
+    const fixture: ComponentFixture<AccountSettingsPageComponent> = await createFixture();
+    const store: MockStore = TestBed.inject(MockStore);
+    store.overrideSelector(authFeature.selectIsAdmin, true);
+    store.refreshState();
+    await fixture.whenStable();
+
+    const titles: string[] = Array.from<HTMLElement>(
+      fixture.nativeElement.querySelectorAll('h2'),
+    ).map((title) => title.textContent.trim());
+
+    expect(titles).toEqual(['Security', 'Danger Zone']);
+  });
+
+  it('generates the backup codes with the confirmed password', async () => {
+    const fixture: ComponentFixture<AccountSettingsPageComponent> = await createFixture();
+    button(fixture, 'settings-backup-codes').click();
+    const submit = (
+      open.mock.calls[0]?.[1] as IModalOptions<{
+        submit: (password: string) => Observable<unknown>;
+      }>
+    ).data!.submit;
+
+    const result: unknown = await firstValueFrom(submit('Passw0rd!'));
+
+    expect(regenerateBackupCodes).toHaveBeenCalledExactlyOnceWith('Passw0rd!');
+    expect(result).toEqual({ codes: ['ABCDE-FGHJK'] });
+  });
+
+  it('deletes the account with the confirmed password', async () => {
+    const fixture: ComponentFixture<AccountSettingsPageComponent> = await createFixture();
+    button(fixture, 'settings-delete-account').click();
+    const submit = (
+      open.mock.calls[0]?.[1] as IModalOptions<{
+        submit: (password: string) => Observable<unknown>;
+      }>
+    ).data!.submit;
+
+    const result: unknown = await firstValueFrom(submit('Passw0rd!'));
+
+    expect(deleteAccount).toHaveBeenCalledExactlyOnceWith('Passw0rd!');
+    expect(result).toBe(true);
+  });
+
+  it('counts the backup codes that are left and offers new ones', async () => {
+    security = { ...security, backupCodesRemaining: 3 };
+    const fixture: ComponentFixture<AccountSettingsPageComponent> = await createFixture();
+
+    expect(
+      row(fixture, 'settings-backup-codes')
+        .querySelector('.account-settings__hint')
+        ?.textContent.trim(),
+    ).toContain('3');
+    expect(button(fixture, 'settings-backup-codes').textContent.trim()).toBe('Regenerate');
+  });
+
+  it.each([
+    ['settings-track-updates', { trackUpdates: false }],
+    ['settings-likes', { likes: false }],
+  ])('saves the switched %s', async (id: string, changes: object) => {
+    const fixture: ComponentFixture<AccountSettingsPageComponent> = await createFixture();
+
+    row(fixture, id).querySelector<HTMLInputElement>('input[role="switch"]')!.click();
+    await fixture.whenStable();
+
+    expect(dispatch).toHaveBeenLastCalledWith(
+      AccountSettingsPageActions.notificationSettingChanged({ changes: changes }),
+    );
+  });
+
+  it('saves nothing when a notification keeps its value', async () => {
+    const fixture: ComponentFixture<AccountSettingsPageComponent> = await createFixture();
+    dispatch.mockClear();
+
+    fixture.componentInstance.onNotificationChange('likes', true);
+
+    expect(dispatch).not.toHaveBeenCalled();
+  });
+
+  it('opens no method dialog before the security state has loaded', async () => {
+    const fixture: ComponentFixture<AccountSettingsPageComponent> = await createFixture();
+    const store: MockStore = TestBed.inject(MockStore);
+    store.overrideSelector(accountSettingsFeature.selectSecurity, null);
+    store.refreshState();
+    await fixture.whenStable();
+
+    fixture.componentInstance.onManageTwoFactor();
+
+    expect(open).not.toHaveBeenCalled();
+  });
+
+  it('keeps no count of new backup codes before the security state has loaded', async () => {
+    const fixture: ComponentFixture<AccountSettingsPageComponent> = await createFixture();
+    const store: MockStore = TestBed.inject(MockStore);
+    store.overrideSelector(accountSettingsFeature.selectSecurity, null);
+    store.refreshState();
+    await fixture.whenStable();
+    fixture.componentInstance.onGenerateBackupCodes();
+    dispatch.mockClear();
+
+    closed.next({ codes: ['ABCDE-FGHJK'] });
+
+    expect(dispatch).not.toHaveBeenCalled();
   });
 });

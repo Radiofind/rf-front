@@ -7,6 +7,9 @@ import { UploadsPreferencesService } from '../../../features/services/uploads-pr
 import { LibraryTrackActionsService } from '../../../features/services/library-track-actions-service/library-track-actions.service';
 import { TrackStatusEnum } from '../../../core/enums/track-status.enum';
 import { TrackActionEnum } from '../../../core/enums/track-action.enum';
+import { LibrarySortEnum } from '../../../core/enums/library-sort.enum';
+import { By } from '@angular/platform-browser';
+import { TracksPaginationComponent } from '../../../features/components/tracks/tracks-pagination/tracks-pagination.component';
 import { LibraryEmptyStateEnum } from '../../../features/enums/library-empty-state.enum';
 import { DEFAULT_GENERAL_SETTINGS } from '../../../features/constants/settings.constant';
 import { MediaLibraryPageActions } from '../../../store/ui/media-library-page.actions';
@@ -72,6 +75,7 @@ describe('MediaLibraryPageComponent', () => {
     tracks: readonly ITrack[] | null;
     emptyState?: LibraryEmptyStateEnum | null;
     currentTrack?: IPlayerTrack | null;
+    radioMode?: boolean;
   }): Promise<ComponentFixture<MediaLibraryPageComponent>> => {
     run = vi.fn();
     await TestBed.configureTestingModule({
@@ -93,7 +97,7 @@ describe('MediaLibraryPageComponent', () => {
             { selector: playerFeature.selectIsPlaying, value: state.currentTrack != null },
             {
               selector: settingsFeature.selectSettings,
-              value: { ...DEFAULT_GENERAL_SETTINGS, radioMode: false },
+              value: { ...DEFAULT_GENERAL_SETTINGS, radioMode: state.radioMode ?? false },
             },
           ],
         }),
@@ -229,5 +233,87 @@ describe('MediaLibraryPageComponent', () => {
     element(fixture).querySelector<HTMLButtonElement>('.no-match__action')?.click();
 
     expect(dispatch).toHaveBeenCalledExactlyOnceWith(MediaLibraryPageActions.searchReset());
+  });
+
+  it('searches for what the listener types', async () => {
+    const fixture: ComponentFixture<MediaLibraryPageComponent> = await createFixture({
+      tracks: [midnight],
+    });
+    const dispatch = vi.spyOn(TestBed.inject(MockStore), 'dispatch');
+    const search: HTMLInputElement = element(fixture).querySelector('.tracks-search__input')!;
+    search.value = 'neon';
+
+    search.dispatchEvent(new Event('input'));
+
+    expect(dispatch).toHaveBeenCalledExactlyOnceWith(
+      MediaLibraryPageActions.searchChanged({ search: 'neon' }),
+    );
+  });
+
+  it('loads the library again after a failure', async () => {
+    const fixture: ComponentFixture<MediaLibraryPageComponent> = await createFixture({
+      tracks: null,
+      emptyState: LibraryEmptyStateEnum.LOAD_FAILED,
+    });
+    const dispatch = vi.spyOn(TestBed.inject(MockStore), 'dispatch');
+
+    element(fixture).querySelector<HTMLButtonElement>('.no-match__action')!.click();
+
+    expect(dispatch).toHaveBeenCalledExactlyOnceWith(MediaLibraryPageActions.retryClicked());
+  });
+
+  it('sorts by the chosen column', async () => {
+    const fixture: ComponentFixture<MediaLibraryPageComponent> = await createFixture({
+      tracks: [midnight],
+    });
+    const dispatch = vi.spyOn(TestBed.inject(MockStore), 'dispatch');
+
+    element(fixture).querySelector<HTMLButtonElement>('.tracks-table__sort')!.click();
+
+    expect(dispatch).toHaveBeenCalledExactlyOnceWith(
+      MediaLibraryPageActions.sortSelected({ sort: LibrarySortEnum.TITLE }),
+    );
+  });
+
+  it('opens the chosen page and page size', async () => {
+    const fixture: ComponentFixture<MediaLibraryPageComponent> = await createFixture({
+      tracks: [midnight],
+    });
+    const dispatch = vi.spyOn(TestBed.inject(MockStore), 'dispatch');
+    const pagination: TracksPaginationComponent = fixture.debugElement.query(
+      By.directive(TracksPaginationComponent),
+    ).componentInstance as TracksPaginationComponent;
+
+    pagination.pageSelected.emit(1);
+    pagination.pageSizeSelected.emit(50);
+
+    expect(dispatch.mock.calls.map(([action]) => action)).toEqual([
+      MediaLibraryPageActions.pageSelected({ page: 1 }),
+      MediaLibraryPageActions.pageSizeSelected({ size: 50 }),
+    ]);
+  });
+
+  it('explains that nothing plays while radio mode is on', async () => {
+    const fixture: ComponentFixture<MediaLibraryPageComponent> = await createFixture({
+      tracks: [midnight],
+      radioMode: true,
+    });
+    const dispatch = vi.spyOn(TestBed.inject(MockStore), 'dispatch');
+
+    fixture.componentInstance.onPlayToggle(midnight);
+
+    expect(element(fixture).querySelector('.media-library__radio-hint')).not.toBeNull();
+    expect(dispatch).not.toHaveBeenCalled();
+  });
+
+  it('plays nothing for a track without playable audio', async () => {
+    const fixture: ComponentFixture<MediaLibraryPageComponent> = await createFixture({
+      tracks: [midnight],
+    });
+    const dispatch = vi.spyOn(TestBed.inject(MockStore), 'dispatch');
+
+    fixture.componentInstance.onPlayToggle({ ...midnight, id: 99 });
+
+    expect(dispatch).not.toHaveBeenCalled();
   });
 });

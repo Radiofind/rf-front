@@ -117,4 +117,90 @@ describe('PlaysTimelineChartComponent', () => {
 
     expect(element(fixture).querySelectorAll('tbody tr')).toHaveLength(3);
   });
+
+  it('shows the day under the pointer', async () => {
+    const fixture: ComponentFixture<PlaysTimelineChartComponent> = await createFixture();
+    const plot: HTMLElement = element(fixture).querySelector('.timeline__plot')!;
+    plot.getBoundingClientRect = (): DOMRect => ({ left: 100, width: 300 }) as DOMRect;
+
+    plot.dispatchEvent(new MouseEvent('pointermove', { clientX: 400 }));
+    await fixture.whenStable();
+
+    expect(element(fixture).querySelector('.timeline__tooltip-date')?.textContent.trim()).toBe(
+      'Thu, November 19',
+    );
+  });
+
+  it('shows nothing while the plot has no width yet', async () => {
+    const fixture: ComponentFixture<PlaysTimelineChartComponent> = await createFixture();
+    const plot: HTMLElement = element(fixture).querySelector('.timeline__plot')!;
+    plot.getBoundingClientRect = (): DOMRect => ({ left: 0, width: 0 }) as DOMRect;
+
+    plot.dispatchEvent(new MouseEvent('pointermove', { clientX: 10 }));
+    await fixture.whenStable();
+
+    expect(element(fixture).querySelector('.timeline__tooltip')).toBeNull();
+  });
+
+  it('shows nothing under the pointer on an empty timeline', async () => {
+    const fixture: ComponentFixture<PlaysTimelineChartComponent> = await createFixture(
+      StatisticsGranularityEnum.DAY,
+      [],
+    );
+    const plot: HTMLElement = element(fixture).querySelector('.timeline__plot')!;
+    plot.getBoundingClientRect = (): DOMRect => ({ left: 0, width: 300 }) as DOMRect;
+
+    plot.dispatchEvent(new MouseEvent('pointermove', { clientX: 10 }));
+    await fixture.whenStable();
+
+    expect(element(fixture).querySelector('.timeline__tooltip')).toBeNull();
+  });
+
+  it('hides the details once the pointer leaves', async () => {
+    const fixture: ComponentFixture<PlaysTimelineChartComponent> = await createFixture();
+    await pressKey(fixture, 'ArrowRight');
+
+    element(fixture)
+      .querySelector('.timeline__plot')!
+      .dispatchEvent(new MouseEvent('pointerleave'));
+    await fixture.whenStable();
+
+    expect(element(fixture).querySelector('.timeline__tooltip')).toBeNull();
+  });
+
+  it('starts from the last day when moving left first', async () => {
+    const fixture: ComponentFixture<PlaysTimelineChartComponent> = await createFixture();
+
+    await pressKey(fixture, 'ArrowLeft');
+
+    expect(element(fixture).querySelector('.timeline__tooltip-date')?.textContent.trim()).toBe(
+      'Thu, November 19',
+    );
+  });
+
+  it('stays on the first and last day at the edges', async () => {
+    const fixture: ComponentFixture<PlaysTimelineChartComponent> = await createFixture();
+    await pressKey(fixture, 'ArrowRight');
+    await pressKey(fixture, 'ArrowLeft');
+    const first: string | undefined = element(fixture)
+      .querySelector('.timeline__tooltip-date')
+      ?.textContent.trim();
+    await pressKey(fixture, 'ArrowRight');
+    await pressKey(fixture, 'ArrowRight');
+    await pressKey(fixture, 'ArrowRight');
+    await pressKey(fixture, 'ArrowRight');
+
+    expect(first).toBe('Tue, November 17');
+    expect(element(fixture).querySelector('.timeline__tooltip-date')?.textContent.trim()).toBe(
+      'Thu, November 19',
+    );
+  });
+
+  it('ignores other keys', async () => {
+    const fixture: ComponentFixture<PlaysTimelineChartComponent> = await createFixture();
+
+    await pressKey(fixture, 'Enter');
+
+    expect(element(fixture).querySelector('.timeline__tooltip')).toBeNull();
+  });
 });

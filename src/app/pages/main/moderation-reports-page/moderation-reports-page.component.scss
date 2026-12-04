@@ -1,0 +1,30 @@
+@use '../track-list-page';
+@use '../../../shared/styles/segmented-tabs';
+
+:host {
+  display: block;
+}
+
+.reports {
+  @include track-list-page.layout;
+
+  &__tabs {
+    @include segmented-tabs.group;
+  }
+
+  &__tab {
+    @include segmented-tabs.tab;
+
+    &--active {
+      @include segmented-tabs.active-tab;
+    }
+  }
+
+  &__state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 40px 16px;
+  }
+}

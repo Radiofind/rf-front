@@ -1,4 +1,4 @@
-<div class="two-factor">
+<form class="two-factor" (submit)="onSubmit($event)">
   <div class="two-factor__badge">
     <span class="two-factor__ring"></span>
     <span class="two-factor__ring two-factor__ring--outer"></span>
@@ -44,10 +44,10 @@
   }
 
   <app-button
+    buttonType="submit"
     contentIconClass="bx bx-arrow-right-stroke"
     [contentText]="'twoFactor.submit' | translate"
-    [disabled]="(isBackupCodeMode() ? !isBackupCodeComplete() : !isCodeComplete()) || isLocked()"
-    (clickAction)="onVerify()"
+    [disabled]="!canVerify()"
   />
 
   <button class="two-factor__switch" type="button" (click)="onToggleBackupCodeMode()">
@@ -74,4 +74,4 @@
       }
     </p>
   }
-</div>
+</form>

@@ -38,6 +38,10 @@ export class Links {
 
   public static readonly USER_PROFILE_PATH: string = `${this.USERS_URL}/:publicId`;
 
+  public static readonly TRACK_MANAGEMENT_URL: string = 'track-management';
+
+  public static readonly MODERATION_REPORTS_URL: string = 'moderation-reports';
+
   public static readonly SETTINGS_URL: string = 'settings';
 
   public static readonly GENERAL_SETTINGS_PATH: string = 'general';

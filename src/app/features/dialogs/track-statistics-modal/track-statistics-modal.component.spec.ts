@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { TestBed } from '@angular/core/testing';
 import { DIALOG_DATA } from '@angular/cdk/dialog';
-import { of } from 'rxjs';
+import { of, Subject, throwError } from 'rxjs';
 import { TrackStatisticsModalComponent } from './track-statistics-modal.component';
 import { TrackService } from '../../services/track-service/track.service';
 
@@ -56,5 +56,74 @@ describe('TrackStatisticsModalComponent', () => {
         .querySelector('.track-dialog__note')
         ?.textContent.trim(),
     ).toBe('Nobody has listened to this track yet');
+  });
+
+  it('shows a spinner while it loads', async () => {
+    await TestBed.configureTestingModule({
+      imports: [TrackStatisticsModalComponent],
+      providers: [
+        { provide: DIALOG_DATA, useValue: { trackId: 42 } },
+        { provide: TrackService, useValue: { getStatistics: () => new Subject() } },
+      ],
+    }).compileComponents();
+    const fixture: ComponentFixture<TrackStatisticsModalComponent> = TestBed.createComponent(
+      TrackStatisticsModalComponent,
+    );
+
+    fixture.detectChanges();
+
+    expect((fixture.nativeElement as HTMLElement).querySelector('app-spinner')).not.toBeNull();
+  });
+
+  it('loads again when the first attempt failed', async () => {
+    const load: ReturnType<typeof vi.fn> = vi
+      .fn()
+      .mockReturnValueOnce(throwError(() => new Error('offline')))
+      .mockReturnValue(
+        of({
+          playsCount: 1,
+          likesCount: 0,
+          uniqueListeners: 1,
+          radioAirings: 0,
+          listenersLast7Days: 1,
+          listenersLast30Days: 1,
+          lastListenedAt: null,
+        }),
+      );
+    await TestBed.configureTestingModule({
+      imports: [TrackStatisticsModalComponent],
+      providers: [
+        { provide: DIALOG_DATA, useValue: { trackId: 42 } },
+        { provide: TrackService, useValue: { getStatistics: load } },
+      ],
+    }).compileComponents();
+    const fixture: ComponentFixture<TrackStatisticsModalComponent> = TestBed.createComponent(
+      TrackStatisticsModalComponent,
+    );
+    await fixture.whenStable();
+
+    (fixture.nativeElement as HTMLElement)
+      .querySelector<HTMLButtonElement>('[role="alert"] button')!
+      .click();
+    await fixture.whenStable();
+
+    expect(load).toHaveBeenCalledTimes(2);
+    expect((fixture.nativeElement as HTMLElement).querySelector('.stats__tile')).not.toBeNull();
+  });
+
+  it('tells when the track was listened to last', async () => {
+    const fixture: ComponentFixture<TrackStatisticsModalComponent> = await createFixture({
+      playsCount: 1,
+      likesCount: 0,
+      uniqueListeners: 1,
+      radioAirings: 0,
+      listenersLast7Days: 1,
+      listenersLast30Days: 1,
+      lastListenedAt: '2026-12-01T09:00:00Z',
+    });
+
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector('.track-dialog__note')?.textContent,
+    ).toContain('Last listened');
   });
 });

@@ -83,4 +83,14 @@ describe('TracksPaginationComponent', () => {
 
     expect(pageSizeSelected).toHaveBeenCalledExactlyOnceWith(50);
   });
+
+  it('asks for the previous page', async () => {
+    const fixture: ComponentFixture<TracksPaginationComponent> = await createFixture(1, 3);
+    const pageSelected = vi.fn();
+    fixture.componentInstance.pageSelected.subscribe(pageSelected);
+
+    button(fixture, 'Previous page').click();
+
+    expect(pageSelected).toHaveBeenCalledExactlyOnceWith(0);
+  });
 });

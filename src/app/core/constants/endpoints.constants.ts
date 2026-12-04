@@ -1,4 +1,5 @@
 import type { IAuthEndpoints } from '../models/auth.model';
+import type { IAdminEndpoints } from '../models/moderation.model';
 import type { ISupportEndpoints } from '../models/support.model';
 import type { ITrackEndpoints } from '../models/track.model';
 import type { IUserEndpoints } from '../models/user.model';
@@ -51,6 +52,17 @@ export class EndpointConstants {
     scheduleChangeRequests: '/schedule-change-requests',
     rejection: '/rejection',
     reports: '/reports',
+    details: '/details',
+  };
+
+  public static readonly ADMIN_ENDPOINTS: IAdminEndpoints = {
+    admin: '/admin',
+    tracks: '/tracks',
+    overview: '/overview',
+    approve: '/approve',
+    reject: '/reject',
+    reports: '/reports',
+    dismiss: '/dismiss',
   };
 
   public static readonly SUPPORT_ENDPOINTS: ISupportEndpoints = {

@@ -38,6 +38,10 @@ export class TrackService {
     return this.apiService.getLibraryTrackDetails(trackId);
   }
 
+  public getListenerDetails(trackId: number): Observable<ITrackDetails> {
+    return this.apiService.getListenerTrackDetails(trackId);
+  }
+
   public report(trackId: number, data: ITrackReportData): Observable<void> {
     return this.apiService.reportTrack(trackId, data);
   }

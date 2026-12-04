@@ -122,4 +122,12 @@ describe('TranslationService', () => {
     expect(service.formatRelativeTime(-2, 'day')).toBe('позавчера');
     expect(service.formatRelativeTime(-5, 'day')).toBe('5 дней назад');
   });
+
+  it('ignores a stored language while rendering on the server', () => {
+    localStorage.setItem('radiofind_language', 'DE');
+
+    createService('server');
+
+    expect(service.language()).toBe('EN');
+  });
 });

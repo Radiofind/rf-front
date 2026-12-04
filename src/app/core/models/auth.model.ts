@@ -27,6 +27,7 @@ export interface IAuthEndpoints {
 
 export interface IJwtPayload {
   exp: number;
+  role?: string;
 }
 
 export interface ITwoFactorData {

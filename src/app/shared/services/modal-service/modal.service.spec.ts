@@ -82,6 +82,7 @@ describe('ModalService', () => {
       hasCloseButton: false,
       disableClose: true,
       ariaLabel: 'twoFactor.title',
+      autoFocus: '.code-field__cell',
     });
 
     const config: IModalDialogConfig = openedConfig();
@@ -91,6 +92,7 @@ describe('ModalService', () => {
     expect(config.hasCloseButton).toBe(false);
     expect(config.disableClose).toBe(true);
     expect(config.ariaLabel).toBe('twoFactor.title');
+    expect(config.autoFocus).toBe('.code-field__cell');
   });
 
   it('opens confirm dialogs as a small modal carrying the data', () => {

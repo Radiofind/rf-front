@@ -62,10 +62,13 @@ export const ARTIST_TYPES = ['Artist', 'Band'] as const satisfies readonly Artis
 
 export const DEFAULT_ARTIST_TYPE: ArtistType = ARTIST_TYPES[0];
 
+export const TWO_FACTOR_CODE_INPUT_SELECTOR: string = '.two-factor__code input';
+
 export const TWO_FACTOR_MODAL_OPTIONS: IModalOptions<ITwoFactorModalData> = {
   size: ModalSizeEnum.MEDIUM,
   hasHeader: false,
   ariaLabel: 'twoFactor.title',
+  autoFocus: TWO_FACTOR_CODE_INPUT_SELECTOR,
 };
 
 export const FORGET_PASSWORD_MODAL_OPTIONS: IModalOptions = {

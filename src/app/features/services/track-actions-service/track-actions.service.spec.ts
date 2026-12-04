@@ -9,7 +9,11 @@ import { TrackStatusEnum } from '../../../core/enums/track-status.enum';
 import { MyUploadsPageActions } from '../../../store/ui/my-uploads-page.actions';
 import { TrackDetailsModalComponent } from '../../dialogs/track-details-modal/track-details-modal.component';
 import { TrackStatisticsModalComponent } from '../../dialogs/track-statistics-modal/track-statistics-modal.component';
+import { PlaybackScheduleModalComponent } from '../../dialogs/playback-schedule-modal/playback-schedule-modal.component';
+import { RejectionReasonModalComponent } from '../../dialogs/rejection-reason-modal/rejection-reason-modal.component';
 import { TrackDownloadService } from '../track-download-service/track-download.service';
+
+import { TrackDetailsSourceEnum } from '../../enums/track-details-source.enum';
 
 import type { ITrack } from '../../../core/models/track.model';
 
@@ -112,7 +116,9 @@ describe('TrackActionsService', () => {
 
     expect(open).toHaveBeenCalledWith(
       TrackDetailsModalComponent,
-      expect.objectContaining({ data: { trackId: 42, isEditing: true, isLibrary: false } }),
+      expect.objectContaining({
+        data: { trackId: 42, isEditing: true, source: TrackDetailsSourceEnum.OWN },
+      }),
     );
     expect(dispatch).toHaveBeenCalledExactlyOnceWith(MyUploadsPageActions.trackEdited());
   });
@@ -146,5 +152,25 @@ describe('TrackActionsService', () => {
     service.run(track, TrackActionEnum.DOWNLOAD);
 
     expect(download).toHaveBeenCalledExactlyOnceWith(track);
+  });
+
+  it.each([
+    [TrackActionEnum.SCHEDULE, PlaybackScheduleModalComponent],
+    [TrackActionEnum.REJECTION_REASON, RejectionReasonModalComponent],
+  ])('opens the dialog of %s for the track', (action: TrackActionEnum, component: unknown) => {
+    service.run(track, action);
+
+    expect(open).toHaveBeenCalledWith(
+      component,
+      expect.objectContaining({ data: { trackId: 42 } }),
+    );
+  });
+
+  it('submits a draft for review once the user confirms', () => {
+    service.run(track, TrackActionEnum.SUBMIT);
+
+    expect(dispatch).toHaveBeenCalledExactlyOnceWith(
+      MyUploadsPageActions.submitConfirmed({ trackId: 42, isResubmission: false }),
+    );
   });
 });

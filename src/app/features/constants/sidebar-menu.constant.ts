@@ -37,6 +37,25 @@ const SUPPORT_ITEM: ISidebarMenuItem = {
   link: SidebarMenuItemEnum.SUPPORT,
 };
 
+const TRACK_MANAGEMENT_ITEM: ISidebarMenuItem = {
+  id: SidebarMenuItemEnum.TRACK_MANAGEMENT,
+  label: 'sidebar.trackManagement',
+  iconClass: 'bx bx-checklist',
+  link: SidebarMenuItemEnum.TRACK_MANAGEMENT,
+};
+
+const MODERATION_REPORTS_ITEM: ISidebarMenuItem = {
+  id: SidebarMenuItemEnum.MODERATION_REPORTS,
+  label: 'sidebar.moderationReports',
+  iconClass: 'bx bx-flag',
+  link: SidebarMenuItemEnum.MODERATION_REPORTS,
+};
+
+export const ADMIN_SIDEBAR_MENU_ITEMS: readonly ISidebarMenuItem[] = [
+  TRACK_MANAGEMENT_ITEM,
+  MODERATION_REPORTS_ITEM,
+];
+
 export const SIDEBAR_MENU_ITEMS: readonly ISidebarMenuItem[] = [
   MEDIA_LIBRARY_ITEM,
   UPLOAD_TRACK_ITEM,

@@ -46,6 +46,24 @@ export const publicIdOf = (email: string): string => {
   ).trim();
 };
 
+export const promoteToModerator = (email: string): void => {
+  if (!TEST_EMAIL.test(email)) {
+    throw new Error(`not a test account: ${email}`);
+  }
+
+  execFileSync('docker', [
+    'exec',
+    DB_CONTAINER,
+    'psql',
+    '-U',
+    'postgres',
+    '-d',
+    DB_NAME,
+    '-c',
+    `UPDATE users SET role = 'ADMIN' WHERE email = '${email}'`,
+  ]);
+};
+
 const PUBLIC_ID: RegExp = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 export const backdateAccountDeletion = (publicId: string, days: number): void => {

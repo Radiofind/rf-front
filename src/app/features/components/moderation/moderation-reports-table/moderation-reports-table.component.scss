@@ -1,0 +1,134 @@
+:host {
+  display: block;
+  overflow-x: auto;
+}
+
+.reports-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  transition: opacity 200ms ease;
+
+  &--loading {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  &__head {
+    padding: 0 12px 14px;
+    border-bottom: 1px solid var(--header-element-border);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--soft-text-color);
+
+    &--track {
+      width: 26%;
+    }
+
+    &--reporter {
+      width: 16%;
+    }
+
+    &--date {
+      width: 170px;
+    }
+
+    &--actions {
+      width: 220px;
+      text-align: right;
+    }
+  }
+
+  &__row + &__row {
+    border-top: 1px solid color-mix(in srgb, var(--header-element-border) 60%, transparent);
+  }
+
+  &__cell {
+    padding: 12px;
+    vertical-align: middle;
+    font-size: 14px;
+    color: var(--text-color);
+
+    &--date {
+      white-space: nowrap;
+      color: var(--soft-text-color);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  &__title,
+  &__reason {
+    display: block;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  &__subtle,
+  &__comment {
+    display: block;
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--second-text-color);
+    overflow-wrap: anywhere;
+  }
+
+  &__comment {
+    color: var(--soft-text-color);
+  }
+
+  &__link {
+    color: var(--text-color);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--icon-color);
+    }
+  }
+
+  &__action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-sizing: border-box;
+    height: 36px;
+    padding: 0 12px;
+    line-height: 1;
+    white-space: nowrap;
+    border: 1px solid var(--header-element-border);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--main-color) 14%, transparent);
+    font: inherit;
+    font-size: 13px;
+    color: var(--text-color);
+    text-decoration: none;
+    cursor: pointer;
+
+    i {
+      font-size: 18px;
+    }
+
+    &:hover {
+      background: color-mix(in srgb, var(--main-color) 26%, transparent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--first-gradient-color);
+      outline-offset: 2px;
+    }
+
+    &--muted {
+      background: transparent;
+      color: var(--soft-text-color);
+    }
+  }
+}

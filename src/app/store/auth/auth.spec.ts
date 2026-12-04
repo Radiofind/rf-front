@@ -13,6 +13,7 @@ import { HeaderActions } from '../ui/header.actions';
 import { EditProfilePageActions } from '../ui/edit-profile-page.actions';
 import { Constants } from '../../core/constants/constants';
 import { Links } from '../../core/constants/links';
+import { RoleEnum } from '../../core/enums/role.enum';
 
 import type { Action } from '@ngrx/store';
 
@@ -86,5 +87,27 @@ describe('auth state', () => {
     );
 
     expect(token()).toBe('stored-jwt');
+  });
+
+  it('recognises a moderator from the role in the issued token', () => {
+    const store: Store = TestBed.inject(Store);
+
+    store.dispatch(
+      TwoFactorModalActions.verified({
+        token: 'eyJhbGciOiJub25lIn0.eyJleHAiOjQxMDI0NDQ4MDAsInJvbGUiOiJBRE1JTiJ9.signature',
+      }),
+    );
+
+    expect(store.selectSignal(authFeature.selectRole)()).toBe(RoleEnum.ADMIN);
+    expect(store.selectSignal(authFeature.selectIsAdmin)()).toBe(true);
+  });
+
+  it('treats a signed out visitor as no moderator', () => {
+    const store: Store = TestBed.inject(Store);
+
+    store.dispatch(HeaderActions.logOutClicked());
+
+    expect(store.selectSignal(authFeature.selectRole)()).toBe(RoleEnum.USER);
+    expect(store.selectSignal(authFeature.selectIsAdmin)()).toBe(false);
   });
 });

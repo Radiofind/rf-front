@@ -15,10 +15,10 @@
     </div>
   } @else if (reason.value(); as rejection) {
     <section class="rejection">
-      <p class="rejection__summary">{{ rejection.summary }}</p>
+      <p class="rejection__summary">{{ reasonLabel(rejection.reason) | translate }}</p>
       <p class="rejection__details">{{ rejection.details }}</p>
       <p class="rejection__meta">
-        {{ rejection.reviewer }} · {{ rejection.reviewedAt | dateTime }}
+        {{ 'trackDialogs.reviewTeam' | translate }} · {{ rejection.reviewedAt | dateTime }}
       </p>
     </section>
 

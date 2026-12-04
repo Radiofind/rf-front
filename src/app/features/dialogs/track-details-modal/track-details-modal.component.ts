@@ -34,6 +34,9 @@ import {
   UPLOAD_TRACK_MESSAGES,
 } from '../../constants/upload-track.constant';
 
+import { TrackDetailsSourceEnum } from '../../enums/track-details-source.enum';
+
+import type { Observable } from 'rxjs';
 import type { ResourceRef, Signal } from '@angular/core';
 import type { FieldTree } from '@angular/forms/signals';
 import type { IEditTrackData, ITrackDetails } from '../../../core/models/track.model';
@@ -72,16 +75,27 @@ export class TrackDetailsModalComponent {
 
   protected readonly data: ITrackDetailsDialogData = inject<ITrackDetailsDialogData>(DIALOG_DATA);
 
+  private readonly detailsLoaders: Readonly<
+    Record<TrackDetailsSourceEnum, (trackId: number) => Observable<ITrackDetails>>
+  > = {
+    [TrackDetailsSourceEnum.OWN]: (trackId: number) => this.trackService.getDetails(trackId),
+    [TrackDetailsSourceEnum.LIBRARY]: (trackId: number) =>
+      this.trackService.getLibraryDetails(trackId),
+    [TrackDetailsSourceEnum.PLAYER]: (trackId: number) =>
+      this.trackService.getListenerDetails(trackId),
+  };
+
+  protected readonly showsStatus: boolean = this.data.source === TrackDetailsSourceEnum.OWN;
+
   protected readonly details: ResourceRef<ITrackDetails | undefined> = rxResource({
     params: () => this.data.trackId,
-    stream: ({ params }: { params: number }) =>
-      this.data.isLibrary
-        ? this.trackService.getLibraryDetails(params)
-        : this.trackService.getDetails(params),
+    stream: ({ params }: { params: number }) => this.detailsLoaders[this.data.source](params),
   });
 
   private readonly editModel = linkedSignal<IEditTrackForm>(() => {
-    const details: ITrackDetails | undefined = this.details.value();
+    const details: ITrackDetails | undefined = this.details.hasValue()
+      ? this.details.value()
+      : undefined;
 
     return {
       title: details?.title ?? Constants.EMPTY_STRING,

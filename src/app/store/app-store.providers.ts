@@ -15,6 +15,10 @@ import { accountSettingsFeature } from './account-settings/account-settings.feat
 import { statisticsFeature } from './statistics/statistics.feature';
 import { publicProfileFeature } from './public-profile/public-profile.feature';
 import { profileStatisticsFeature } from './profile-statistics/profile-statistics.feature';
+import { trackManagementFeature } from './track-management/track-management.feature';
+import { moderationReportsFeature } from './moderation-reports/moderation-reports.feature';
+import * as trackManagementEffects from './track-management/track-management.effects';
+import * as moderationReportsEffects from './moderation-reports/moderation-reports.effects';
 import * as userEffects from './user/user.effects';
 import * as avatarEffects from './avatar/avatar.effects';
 import * as profileEffects from './profile/profile.effects';
@@ -61,6 +65,8 @@ export function provideMainLayoutStore(): EnvironmentProviders[] {
     provideState(statisticsFeature),
     provideState(publicProfileFeature),
     provideState(profileStatisticsFeature),
+    provideState(trackManagementFeature),
+    provideState(moderationReportsFeature),
     provideEffects(
       userEffects,
       avatarEffects,
@@ -74,6 +80,8 @@ export function provideMainLayoutStore(): EnvironmentProviders[] {
       statisticsEffects,
       publicProfileEffects,
       profileStatisticsEffects,
+      trackManagementEffects,
+      moderationReportsEffects,
     ),
   ];
 }

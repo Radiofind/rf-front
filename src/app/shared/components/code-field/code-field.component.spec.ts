@@ -210,4 +210,34 @@ describe('CodeFieldComponent', () => {
 
     expect(touchCount).toBe(1);
   });
+
+  it('moves to the next cell with the right arrow', async () => {
+    const fixture: ComponentFixture<CodeFieldComponent> = await createFixture();
+    fixture.componentRef.setInput('value', '123');
+    await fixture.whenStable();
+
+    cellsOf(fixture)[0]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
+
+    expect(document.activeElement).toBe(cellsOf(fixture)[1]);
+  });
+
+  it('keeps the value when the paste carries no clipboard data', async () => {
+    const fixture: ComponentFixture<CodeFieldComponent> = await createFixture();
+    fixture.componentRef.setInput('value', '12');
+    await fixture.whenStable();
+    const event: Event = new Event('paste', { cancelable: true });
+
+    cellsOf(fixture)[2]!.dispatchEvent(event);
+
+    expect(fixture.componentInstance.value()).toBe('12');
+  });
+
+  it('drops the digits that do not fit after the typed cell', async () => {
+    const fixture: ComponentFixture<CodeFieldComponent> = await createFixture();
+    await fixture.whenStable();
+
+    cellsOf(fixture)[4]!.dispatchEvent(pasteEvent('789'));
+
+    expect(fixture.componentInstance.value()).toBe('78');
+  });
 });

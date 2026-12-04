@@ -86,3 +86,28 @@
   opacity: 1;
   box-shadow: 0 0 32px color-mix(in srgb, var(--second-gradient-color) 70%, transparent);
 }
+
+.button--approve {
+  background: linear-gradient(
+    135deg,
+    var(--online-color),
+    color-mix(in srgb, var(--online-color) 70%, #000000)
+  );
+  box-shadow: 0 0 20px color-mix(in srgb, var(--online-color) 35%, transparent);
+}
+
+.button--approve:hover {
+  opacity: 1;
+  box-shadow: 0 0 28px color-mix(in srgb, var(--online-color) 60%, transparent);
+}
+
+.button--danger-outline {
+  border: 1px solid var(--error-color);
+  background: transparent;
+  color: var(--text-color);
+}
+
+.button--danger-outline:hover {
+  opacity: 1;
+  background: color-mix(in srgb, var(--error-color) 18%, transparent);
+}

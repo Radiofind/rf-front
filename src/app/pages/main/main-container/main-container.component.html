@@ -4,19 +4,27 @@
     [hasUnreadNotifications]="hasUnreadNotifications()"
     [notifications]="notifications()"
     [isUserOnline]="true"
+    [isModerator]="isModerator()"
     [userAvatarUrl]="avatarUrl()"
     (notificationsAction)="onNotificationsOpen()"
   />
 
   <div class="main__body">
-    <app-sidebar-menu [isUserOnline]="true" [userAvatarUrl]="avatarUrl()" />
+    <app-sidebar-menu
+      [isUserOnline]="true"
+      [userAvatarUrl]="avatarUrl()"
+      [menuItems]="menuItems()"
+      [mobileMenuItems]="mobileMenuItems()"
+    />
 
     <div class="main__column">
       <section class="main__content">
         <router-outlet></router-outlet>
       </section>
 
-      <app-audio-player />
+      @if (!isModerator()) {
+        <app-audio-player />
+      }
     </div>
   </div>
 </div>

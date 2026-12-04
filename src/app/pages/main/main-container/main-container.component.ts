@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { HeaderComponent } from '../../../shared/components/header/header.component';
@@ -7,9 +7,16 @@ import { AudioPlayerComponent } from '../../../features/components/audio-player/
 import { MainLayoutActions } from '../../../store/ui/main-layout.actions';
 import { avatarFeature } from '../../../store/avatar/avatar.feature';
 import { notificationsFeature } from '../../../store/notifications/notifications.feature';
+import { authFeature } from '../../../store/auth/auth.feature';
+import {
+  ADMIN_SIDEBAR_MENU_ITEMS,
+  MOBILE_SIDEBAR_MENU_ITEMS,
+  SIDEBAR_MENU_ITEMS,
+} from '../../../features/constants/sidebar-menu.constant';
 
 import type { OnDestroy, OnInit, Signal } from '@angular/core';
 import type { INotification } from '../../../core/models/notification.model';
+import type { ISidebarMenuItem } from '../../../features/models/sidebar-menu-item.model';
 
 @Component({
   selector: 'app-main-container',
@@ -31,6 +38,18 @@ export class MainContainerComponent implements OnInit, OnDestroy {
   protected readonly hasUnreadNotifications: Signal<boolean> = this.store.selectSignal(
     notificationsFeature.selectHasUnread,
   );
+
+  protected readonly isModerator: Signal<boolean> = this.store.selectSignal(
+    authFeature.selectIsAdmin,
+  );
+
+  protected readonly menuItems: Signal<readonly ISidebarMenuItem[]> = computed<
+    readonly ISidebarMenuItem[]
+  >(() => (this.isModerator() ? ADMIN_SIDEBAR_MENU_ITEMS : SIDEBAR_MENU_ITEMS));
+
+  protected readonly mobileMenuItems: Signal<readonly ISidebarMenuItem[]> = computed<
+    readonly ISidebarMenuItem[]
+  >(() => (this.isModerator() ? ADMIN_SIDEBAR_MENU_ITEMS : MOBILE_SIDEBAR_MENU_ITEMS));
 
   public ngOnInit(): void {
     this.store.dispatch(MainLayoutActions.opened());

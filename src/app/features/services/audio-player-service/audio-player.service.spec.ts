@@ -139,4 +139,78 @@ describe('AudioPlayerService', () => {
 
     expect(play).not.toHaveBeenCalled();
   });
+
+  it('unloads the audio once nothing should play any more', () => {
+    const service: AudioPlayerService = TestBed.inject(AudioPlayerService);
+    service.sync({ track: track, playbackId: 1, isPlaying: true });
+    const audio: HTMLMediaElement = play.mock.contexts[0] as HTMLMediaElement;
+    service.seek(42);
+
+    service.sync({ track: null, playbackId: 1, isPlaying: false });
+
+    expect(audio.hasAttribute('src')).toBe(false);
+    expect(service.currentTime()).toBe(0);
+    expect(service.duration()).toBe(0);
+  });
+
+  it('leaves the audio alone when nothing was loaded and nothing should play', () => {
+    const service: AudioPlayerService = TestBed.inject(AudioPlayerService);
+
+    service.sync({ track: null, playbackId: 0, isPlaying: false });
+
+    expect(pause).not.toHaveBeenCalled();
+  });
+
+  it('keeps the loaded track when only the play state changes', () => {
+    const service: AudioPlayerService = TestBed.inject(AudioPlayerService);
+    service.sync({ track: track, playbackId: 1, isPlaying: true });
+    service.seek(42);
+
+    service.sync({ track: track, playbackId: 1, isPlaying: false });
+
+    expect(service.currentTime()).toBe(42);
+  });
+
+  it('follows the length the audio reports and treats an unknown length as zero', () => {
+    const service: AudioPlayerService = TestBed.inject(AudioPlayerService);
+    service.sync({ track: track, playbackId: 1, isPlaying: true });
+    const audio: HTMLMediaElement = play.mock.contexts[0] as HTMLMediaElement;
+    Object.defineProperty(audio, 'duration', { value: 214, configurable: true });
+    audio.dispatchEvent(new Event('durationchange'));
+    const known: number = service.duration();
+    Object.defineProperty(audio, 'duration', {
+      value: Number.POSITIVE_INFINITY,
+      configurable: true,
+    });
+
+    audio.dispatchEvent(new Event('durationchange'));
+
+    expect(known).toBe(214);
+    expect(service.duration()).toBe(0);
+  });
+
+  it('reports a broken audio file of the loaded track', () => {
+    const service: AudioPlayerService = TestBed.inject(AudioPlayerService);
+    const failed = vi.fn<() => void>();
+    service.failed$.subscribe(failed);
+    service.sync({ track: track, playbackId: 1, isPlaying: true });
+    const audio: HTMLMediaElement = play.mock.contexts[0] as HTMLMediaElement;
+
+    audio.dispatchEvent(new Event('error'));
+
+    expect(failed).toHaveBeenCalledOnce();
+  });
+
+  it('ignores an audio error after the track was unloaded', () => {
+    const service: AudioPlayerService = TestBed.inject(AudioPlayerService);
+    const failed = vi.fn<() => void>();
+    service.failed$.subscribe(failed);
+    service.sync({ track: track, playbackId: 1, isPlaying: true });
+    const audio: HTMLMediaElement = play.mock.contexts[0] as HTMLMediaElement;
+    service.sync({ track: null, playbackId: 1, isPlaying: false });
+
+    audio.dispatchEvent(new Event('error'));
+
+    expect(failed).not.toHaveBeenCalled();
+  });
 });

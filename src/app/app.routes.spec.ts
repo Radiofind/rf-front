@@ -23,7 +23,9 @@ describe('routes', () => {
     expect(route.canActivate).toEqual([authGuard]);
     expect(route.loadComponent).toBeTypeOf('function');
     await expect(route.loadComponent?.()).resolves.toBeTypeOf('function');
-    expect(route.loadChildren).toBeTypeOf('function');
+    await expect(route.loadChildren?.()).resolves.toEqual(
+      expect.arrayContaining([expect.objectContaining({ path: Links.TRACK_MANAGEMENT_URL })]),
+    );
   });
 
   it('keeps authenticated users away from the login page', () => {

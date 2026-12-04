@@ -1,0 +1,93 @@
+<section class="reports" aria-labelledby="moderation-reports-title">
+  <header class="reports__header">
+    <span class="reports__header-icon" aria-hidden="true">
+      <i class="bx bx-flag"></i>
+    </span>
+
+    <div class="reports__heading">
+      <h1 class="reports__title" id="moderation-reports-title">
+        {{ 'moderationReports.title' | translate }}
+      </h1>
+      <p class="reports__subtitle">{{ 'moderationReports.subtitle' | translate }}</p>
+    </div>
+  </header>
+
+  <div class="reports__toolbar">
+    <div
+      class="reports__tabs"
+      role="group"
+      [attr.aria-label]="'moderationReports.tabs.label' | translate"
+    >
+      @for (tab of tabs; track tab.status) {
+        <button
+          type="button"
+          class="reports__tab"
+          [class.reports__tab--active]="tab.status === status()"
+          [attr.aria-pressed]="tab.status === status()"
+          (click)="onStatusSelect(tab.status)"
+        >
+          {{ tab.label | translate }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="reports__card">
+    @if (hasLoadFailed()) {
+      <div class="reports__state" role="alert">
+        <app-empty-state
+          emptyIconClass="bx bx-wifi-slash"
+          [emptyTitle]="'moderationReports.empty.loadFailedTitle' | translate"
+          [emptyDescription]="'moderation.empty.loadFailedDescription' | translate"
+        />
+        <app-button
+          additionalClass="button--compact"
+          contentIconClass="bx bx-refresh-cw"
+          [contentText]="'myUploads.empty.retry' | translate"
+          (clickAction)="onRetry()"
+        />
+      </div>
+    } @else if (reports(); as reports) {
+      @if (reports.length) {
+        <app-moderation-reports-table
+          [reports]="reports"
+          [isLoading]="isLoading()"
+          (dismissClicked)="onDismiss($event)"
+        />
+
+        <app-tracks-pagination
+          [label]="'moderationReports.pagination' | translate"
+          [page]="page()"
+          [totalPages]="totalPages()"
+          [visiblePages]="visiblePages()"
+          [rangeStart]="rangeStart()"
+          [rangeEnd]="rangeEnd()"
+          [totalElements]="totalElements()"
+          [pageSize]="pageSize()"
+          (pageSelected)="onPageSelect($event)"
+          (pageSizeSelected)="onPageSizeSelect($event)"
+        />
+      } @else {
+        <div class="reports__state">
+          <app-empty-state
+            emptyIconClass="bx bx-check-shield"
+            [emptyTitle]="
+              (status() === openStatus
+                ? 'moderationReports.empty.noOpenTitle'
+                : 'moderationReports.empty.noClosedTitle'
+              ) | translate
+            "
+            [emptyDescription]="
+              (status() === openStatus
+                ? 'moderationReports.empty.noOpenDescription'
+                : 'moderationReports.empty.noClosedDescription'
+              ) | translate
+            "
+          />
+        </div>
+      }
+    } @else {
+      <app-tracks-skeleton />
+    }
+  </div>
+</section>

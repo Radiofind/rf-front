@@ -4,6 +4,7 @@ import { GeneralSettingsPageComponent } from './general-settings-page.component'
 import { provideMockStore, MockStore } from '@ngrx/store/testing';
 import { GeneralSettingsPageActions } from '../../../../store/ui/general-settings-page.actions';
 import { settingsFeature } from '../../../../store/settings/settings.feature';
+import { authFeature } from '../../../../store/auth/auth.feature';
 
 import type { ComponentFixture } from '@angular/core/testing';
 import type { IGeneralSettings } from '../../../../core/models/settings.model';
@@ -235,5 +236,18 @@ describe('GeneralSettingsPageComponent', () => {
     await fixture.whenStable();
 
     expect(controls.every((control) => !control.disabled)).toBe(true);
+  });
+
+  it('shows moderators only the settings that matter without radio and a public profile', async () => {
+    const fixture: ComponentFixture<GeneralSettingsPageComponent> = await createFixture();
+    store.overrideSelector(authFeature.selectIsAdmin, true);
+    store.refreshState();
+    await fixture.whenStable();
+
+    const titles: string[] = Array.from<HTMLElement>(
+      fixture.nativeElement.querySelectorAll('.row__title'),
+    ).map((title) => title.textContent.trim());
+
+    expect(titles).toEqual(['Language', 'Audio Quality', 'Accent Color']);
   });
 });

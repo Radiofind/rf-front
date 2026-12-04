@@ -9,6 +9,14 @@ import { SKIP_GLOBAL_LOADER } from '../../tokens/loader/loader.token';
 import { environment } from '../../../../environments/environment';
 import { Constants } from '../../constants/constants';
 import { StatisticsPeriodEnum } from '../../enums/statistics-period.enum';
+import { ModerationTrackSortEnum } from '../../enums/moderation-track-sort.enum';
+import { SortDirectionEnum } from '../../enums/sort-direction.enum';
+import { RejectionReasonEnum } from '../../enums/rejection-reason.enum';
+import { TrackReportStatusEnum } from '../../enums/track-report-status.enum';
+import { OwnTracksSortEnum } from '../../enums/own-tracks-sort.enum';
+import { LibrarySortEnum } from '../../enums/library-sort.enum';
+import { TwoFactorMethodEnum } from '../../enums/two-factor-method.enum';
+import { TrackReportReasonEnum } from '../../enums/track-report-reason.enum';
 
 import type { TestRequest } from '@angular/common/http/testing';
 import type { IAuthResponse, ITwoFactorResponse } from '../../models/auth.model';
@@ -813,6 +821,436 @@ describe('ApiService', () => {
       service.getPublicProfile('../me').subscribe();
 
       httpMock.expectOne(`${environment.apiUrl}/users/..%2Fme/profile`).flush({});
+    });
+  });
+
+  describe('moderation', () => {
+    const adminTracksUrl: string = `${environment.apiUrl}/admin/tracks`;
+
+    const adminReportsUrl: string = `${environment.apiUrl}/admin/reports`;
+
+    it('asks for a moderation page with every filter that is set', () => {
+      service
+        .getModerationTracks({
+          status: 'PENDING_REVIEW',
+          search: 'neon',
+          genre: 'SYNTHWAVE',
+          sort: ModerationTrackSortEnum.UPLOADED,
+          direction: SortDirectionEnum.ASC,
+          page: 2,
+          size: 10,
+        })
+        .subscribe();
+
+      const request: TestRequest = httpMock.expectOne(
+        (candidate) => candidate.url === adminTracksUrl,
+      );
+
+      expect(request.request.params.toString()).toBe(
+        'page=2&size=10&sort=UPLOADED&direction=ASC&status=PENDING_REVIEW&search=neon&genre=SYNTHWAVE',
+      );
+      expect(request.request.context.get(SKIP_GLOBAL_LOADER)).toBe(true);
+
+      request.flush({ items: [], page: 2, size: 10, totalElements: 0, hasNext: false });
+    });
+
+    it('leaves out the filters that are not set', () => {
+      service
+        .getModerationTracks({
+          status: null,
+          search: '',
+          genre: null,
+          sort: ModerationTrackSortEnum.TITLE,
+          direction: SortDirectionEnum.DESC,
+          page: 0,
+          size: 20,
+        })
+        .subscribe();
+
+      const request: TestRequest = httpMock.expectOne(
+        (candidate) => candidate.url === adminTracksUrl,
+      );
+
+      expect(request.request.params.toString()).toBe('page=0&size=20&sort=TITLE&direction=DESC');
+
+      request.flush({ items: [], page: 0, size: 20, totalElements: 0, hasNext: false });
+    });
+
+    it('reads the moderation overview and the details of a track', () => {
+      service.getModerationOverview().subscribe();
+      service.getModerationTrackDetails(42).subscribe();
+
+      httpMock.expectOne(`${adminTracksUrl}/overview`).flush({});
+      httpMock.expectOne(`${adminTracksUrl}/42`).flush({});
+    });
+
+    it('posts an approval with its comment', () => {
+      service.approveTrack(42, { comment: 'Great mix' }).subscribe();
+
+      const request: TestRequest = httpMock.expectOne(`${adminTracksUrl}/42/approve`);
+
+      expect(request.request.method).toBe('POST');
+      expect(request.request.body).toEqual({ comment: 'Great mix' });
+
+      request.flush(null);
+    });
+
+    it('posts a rejection with its reason and comment', () => {
+      service
+        .rejectTrack(42, { reason: RejectionReasonEnum.COPYRIGHT, comment: 'Sample not cleared' })
+        .subscribe();
+
+      const request: TestRequest = httpMock.expectOne(`${adminTracksUrl}/42/reject`);
+
+      expect(request.request.method).toBe('POST');
+      expect(request.request.body).toEqual({
+        reason: RejectionReasonEnum.COPYRIGHT,
+        comment: 'Sample not cleared',
+      });
+
+      request.flush(null);
+    });
+
+    it('reads a page of reports in one status', () => {
+      service.getModerationReports(TrackReportStatusEnum.DISMISSED, 1, 10).subscribe();
+
+      const request: TestRequest = httpMock.expectOne(
+        (candidate) => candidate.url === adminReportsUrl,
+      );
+
+      expect(request.request.params.toString()).toBe('page=1&size=10&status=DISMISSED');
+
+      request.flush({ items: [], page: 1, size: 10, totalElements: 0, hasNext: false });
+    });
+
+    it('dismisses a report', () => {
+      service.dismissReport(5).subscribe();
+
+      const request: TestRequest = httpMock.expectOne(`${adminReportsUrl}/5/dismiss`);
+
+      expect(request.request.method).toBe('POST');
+
+      request.flush(null);
+    });
+  });
+
+  it('reads the details of the track playing in the player', () => {
+    service.getListenerTrackDetails(42).subscribe();
+
+    const request: TestRequest = httpMock.expectOne(`${environment.apiUrl}/tracks/42/details`);
+
+    expect(request.request.method).toBe('GET');
+    expect(request.request.context.get(SKIP_GLOBAL_LOADER)).toBe(true);
+
+    request.flush({});
+  });
+
+  describe('account security', () => {
+    it('verifies a backup code instead of the emailed code', () => {
+      service.verifyBackupCode({ challengeId: 'challenge', code: 'abcde-fghjk' }).subscribe();
+
+      const request: TestRequest = httpMock.expectOne('/api/auth/verify-backup-code');
+
+      expect(request.request.method).toBe('POST');
+      expect(request.request.body).toEqual({ challengeId: 'challenge', code: 'abcde-fghjk' });
+
+      request.flush({});
+    });
+
+    it('reads and saves the notification settings without the global loader for the save', () => {
+      service.getNotificationSettings().subscribe();
+      service
+        .updateNotificationSettings({ trackUpdates: true, radioUpdates: false, likes: true })
+        .subscribe();
+
+      const requests: TestRequest[] = httpMock.match('/api/users/me/settings/notifications');
+
+      expect(requests.map((request: TestRequest) => request.request.method)).toEqual([
+        'GET',
+        'PUT',
+      ]);
+      expect(requests[1]?.request.body).toEqual({
+        trackUpdates: true,
+        radioUpdates: false,
+        likes: true,
+      });
+      expect(requests[1]?.request.context.get(SKIP_GLOBAL_LOADER)).toBe(true);
+
+      requests.forEach((request: TestRequest) => {
+        request.flush({});
+      });
+    });
+
+    it('reads the security overview', () => {
+      service.getSecurityOverview().subscribe();
+
+      httpMock.expectOne('/api/users/me/security').flush({});
+    });
+
+    it('starts and confirms a change of the two-factor method', () => {
+      service
+        .startTwoFactorEnrollment({
+          method: TwoFactorMethodEnum.AUTHENTICATOR,
+          password: 'Passw0rd!',
+        })
+        .subscribe();
+      service.confirmTwoFactorEnrollment({ code: '123456' }).subscribe();
+
+      const start: TestRequest = httpMock.expectOne('/api/users/me/security/two-factor/enrollment');
+      const confirm: TestRequest = httpMock.expectOne(
+        '/api/users/me/security/two-factor/enrollment/confirm',
+      );
+
+      expect(start.request.body).toEqual({ method: 'AUTHENTICATOR', password: 'Passw0rd!' });
+      expect(confirm.request.body).toEqual({ code: '123456' });
+
+      start.flush({});
+      confirm.flush({});
+    });
+
+    it('regenerates the backup codes after the password is confirmed', () => {
+      service.regenerateBackupCodes({ password: 'Passw0rd!' }).subscribe();
+
+      const request: TestRequest = httpMock.expectOne('/api/users/me/security/backup-codes');
+
+      expect(request.request.method).toBe('POST');
+      expect(request.request.body).toEqual({ password: 'Passw0rd!' });
+
+      request.flush({ codes: [] });
+    });
+
+    it('deletes the account with the confirming password in the body', () => {
+      service.deleteAccount({ password: 'Passw0rd!' }).subscribe();
+
+      const request: TestRequest = httpMock.expectOne('/api/users/me');
+
+      expect(request.request.method).toBe('DELETE');
+      expect(request.request.body).toEqual({ password: 'Passw0rd!' });
+
+      request.flush(null);
+    });
+  });
+
+  describe('own tracks and the library', () => {
+    it('asks for own uploads with the status and search when they are set', () => {
+      service
+        .getOwnTracks({
+          status: 'REJECTED',
+          search: 'neon',
+          sort: OwnTracksSortEnum.TITLE,
+          direction: SortDirectionEnum.ASC,
+          page: 1,
+          size: 10,
+        })
+        .subscribe();
+
+      const request: TestRequest = httpMock.expectOne(
+        (candidate) => candidate.url === '/api/users/me/tracks',
+      );
+
+      expect(request.request.params.toString()).toBe(
+        'page=1&size=10&sort=TITLE&direction=ASC&status=REJECTED&search=neon',
+      );
+
+      request.flush({ items: [], page: 1, size: 10, totalElements: 0, hasNext: false });
+    });
+
+    it('asks for own uploads without the filters that are not set', () => {
+      service
+        .getOwnTracks({
+          status: null,
+          search: '',
+          sort: OwnTracksSortEnum.UPLOADED,
+          direction: SortDirectionEnum.DESC,
+          page: 0,
+          size: 10,
+        })
+        .subscribe();
+
+      const request: TestRequest = httpMock.expectOne(
+        (candidate) => candidate.url === '/api/users/me/tracks',
+      );
+
+      expect(request.request.params.toString()).toBe('page=0&size=10&sort=UPLOADED&direction=DESC');
+
+      request.flush({ items: [], page: 0, size: 10, totalElements: 0, hasNext: false });
+    });
+
+    it.each([
+      ['neon', 'page=0&size=10&sort=ADDED&direction=DESC&search=neon'],
+      ['', 'page=0&size=10&sort=ADDED&direction=DESC'],
+    ])('asks for the library with the search %j', (search: string, params: string) => {
+      service
+        .getLibrary({
+          search: search,
+          sort: LibrarySortEnum.ADDED,
+          direction: SortDirectionEnum.DESC,
+          page: 0,
+          size: 10,
+        })
+        .subscribe();
+
+      const request: TestRequest = httpMock.expectOne(
+        (candidate) => candidate.url === '/api/users/me/library',
+      );
+
+      expect(request.request.params.toString()).toBe(params);
+
+      request.flush({ items: [], page: 0, size: 10, totalElements: 0, hasNext: false });
+    });
+
+    it('reads the details of a library track', () => {
+      service.getLibraryTrackDetails(42).subscribe();
+
+      httpMock.expectOne('/api/users/me/library/42').flush({});
+    });
+
+    it('reports a track with its reason', () => {
+      service.reportTrack(42, { reason: TrackReportReasonEnum.SPAM, comment: null }).subscribe();
+
+      const request: TestRequest = httpMock.expectOne('/api/tracks/42/reports');
+
+      expect(request.request.method).toBe('POST');
+      expect(request.request.body).toEqual({ reason: TrackReportReasonEnum.SPAM, comment: null });
+
+      request.flush(null);
+    });
+
+    it('records a play and a download quietly', () => {
+      service.recordTrackPlay(42).subscribe();
+      service.recordTrackDownload(42).subscribe();
+
+      const play: TestRequest = httpMock.expectOne('/api/tracks/42/plays');
+      const download: TestRequest = httpMock.expectOne('/api/tracks/42/downloads');
+
+      expect([play.request.method, download.request.method]).toEqual(['POST', 'POST']);
+      expect(play.request.context.get(SKIP_GLOBAL_LOADER)).toBe(true);
+      expect(download.request.context.get(SKIP_GLOBAL_LOADER)).toBe(true);
+
+      play.flush(null);
+      download.flush(null);
+    });
+
+    it('likes with PUT and removes the like with DELETE', () => {
+      service.likeTrack(42).subscribe();
+      service.unlikeTrack(42).subscribe();
+
+      const requests: TestRequest[] = httpMock.match('/api/tracks/42/like');
+
+      expect(requests.map((request: TestRequest) => request.request.method)).toEqual([
+        'PUT',
+        'DELETE',
+      ]);
+
+      requests.forEach((request: TestRequest) => {
+        request.flush(null);
+      });
+    });
+
+    it('reads, deletes and moves an own track through review', () => {
+      service.getTrackDetails(42).subscribe();
+      service.cancelTrackSubmission(42).subscribe();
+      service.submitTrack(42).subscribe();
+      service.deleteTrack(42).subscribe();
+
+      const details: TestRequest[] = httpMock.match('/api/users/me/tracks/42');
+      const cancel: TestRequest = httpMock.expectOne('/api/users/me/tracks/42/cancel-submission');
+      const submit: TestRequest = httpMock.expectOne('/api/users/me/tracks/42/submit');
+
+      expect(details.map((request: TestRequest) => request.request.method)).toEqual([
+        'GET',
+        'DELETE',
+      ]);
+      expect([cancel.request.method, submit.request.method]).toEqual(['POST', 'POST']);
+
+      [...details, cancel, submit].forEach((request: TestRequest) => {
+        request.flush(null);
+      });
+    });
+
+    it('sends every edited field and the new cover as form data', () => {
+      const cover: File = new File(['cover'], 'cover.png', { type: 'image/png' });
+
+      service
+        .editTrack(42, {
+          title: 'Midnight Dreams',
+          genres: ['AMBIENT', 'DEEP_HOUSE'],
+          description: 'Late night',
+          cover: cover,
+          removeCover: false,
+        })
+        .subscribe();
+
+      const request: TestRequest = httpMock.expectOne('/api/users/me/tracks/42');
+      const body: FormData = request.request.body as FormData;
+
+      expect(request.request.method).toBe('PUT');
+      expect(body.get('title')).toBe('Midnight Dreams');
+      expect(body.getAll('genres')).toEqual(['AMBIENT', 'DEEP_HOUSE']);
+      expect(body.get('description')).toBe('Late night');
+      expect(body.get('removeCover')).toBe('false');
+      expect(body.get('cover')).toBeInstanceOf(File);
+
+      request.flush({});
+    });
+
+    it('leaves out an empty description and a missing cover when editing', () => {
+      service
+        .editTrack(42, {
+          title: 'Midnight Dreams',
+          genres: ['AMBIENT'],
+          description: null,
+          cover: null,
+          removeCover: true,
+        })
+        .subscribe();
+
+      const request: TestRequest = httpMock.expectOne('/api/users/me/tracks/42');
+      const body: FormData = request.request.body as FormData;
+
+      expect(body.has('description')).toBe(false);
+      expect(body.has('cover')).toBe(false);
+      expect(body.get('removeCover')).toBe('true');
+
+      request.flush({});
+    });
+
+    it('reads the statistics, the schedule and the rejection reason of an own track quietly', () => {
+      service.getTrackStatistics(42).subscribe();
+      service.getPlaybackSchedule(42).subscribe();
+      service.getRejectionReason(42).subscribe();
+
+      const requests: TestRequest[] = [
+        httpMock.expectOne('/api/users/me/tracks/42/statistics'),
+        httpMock.expectOne('/api/users/me/tracks/42/schedule'),
+        httpMock.expectOne('/api/users/me/tracks/42/rejection'),
+      ];
+
+      expect(
+        requests.map((request: TestRequest) => request.request.context.get(SKIP_GLOBAL_LOADER)),
+      ).toEqual([true, true, true]);
+
+      requests.forEach((request: TestRequest) => {
+        request.flush({});
+      });
+    });
+
+    it('asks to change the airtime', () => {
+      service
+        .requestScheduleChange(42, { preferredAt: '2026-12-10T20:00:00Z', comment: 'Evening fits' })
+        .subscribe();
+
+      const request: TestRequest = httpMock.expectOne(
+        '/api/users/me/tracks/42/schedule-change-requests',
+      );
+
+      expect(request.request.method).toBe('POST');
+      expect(request.request.body).toEqual({
+        preferredAt: '2026-12-10T20:00:00Z',
+        comment: 'Evening fits',
+      });
+
+      request.flush({});
     });
   });
 });

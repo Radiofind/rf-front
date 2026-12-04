@@ -7,6 +7,7 @@ import { of, throwError } from 'rxjs';
 import { ReportTrackModalComponent } from './report-track-modal.component';
 import { TrackService } from '../../services/track-service/track.service';
 import { SnackbarService } from '../../../shared/services/snackbar-service/snackbar.service';
+import { MEDIA_LIBRARY_MESSAGES } from '../../constants/media-library.constant';
 import { SelectFieldComponent } from '../../../shared/components/select-field/select-field.component';
 
 import type { ComponentFixture } from '@angular/core/testing';
@@ -120,7 +121,7 @@ describe('ReportTrackModalComponent', () => {
     ).toBe(true);
   });
 
-  it('tells the listener a track can be reported only once', async () => {
+  it('closes and tells the listener a track can be reported only once', async () => {
     const report = vi
       .fn()
       .mockReturnValue(throwError(() => new HttpErrorResponse({ status: 409 })));
@@ -136,6 +137,36 @@ describe('ReportTrackModalComponent', () => {
     await submit(fixture);
 
     expect(error).toHaveBeenCalledExactlyOnceWith('messages.trackAlreadyReported');
+    expect(close).toHaveBeenCalledExactlyOnceWith(false);
+  });
+
+  it('stays open for another try when the report could not be sent', async () => {
+    const report = vi
+      .fn()
+      .mockReturnValue(throwError(() => new HttpErrorResponse({ status: 500 })));
+    const close = vi.fn();
+    const error = vi.fn();
+    const fixture: ComponentFixture<ReportTrackModalComponent> = await createFixture(
+      report,
+      close,
+      error,
+    );
+
+    await chooseReason(fixture, 'SPAM');
+    await submit(fixture);
+
+    expect(error).toHaveBeenCalledExactlyOnceWith(MEDIA_LIBRARY_MESSAGES.actionFailed);
     expect(close).not.toHaveBeenCalled();
+  });
+
+  it('closes without reporting when cancelled', async () => {
+    const report = vi.fn();
+    const close = vi.fn();
+    const fixture: ComponentFixture<ReportTrackModalComponent> = await createFixture(report, close);
+
+    element(fixture).querySelector<HTMLButtonElement>('.track-dialog__actions button')!.click();
+
+    expect(close).toHaveBeenCalledExactlyOnceWith(false);
+    expect(report).not.toHaveBeenCalled();
   });
 });
