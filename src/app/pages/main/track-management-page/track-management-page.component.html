@@ -1,0 +1,154 @@
+<section class="moderation" aria-labelledby="track-management-title">
+  <header class="moderation__header">
+    <span class="moderation__header-icon" aria-hidden="true">
+      <i class="bx bx-checklist"></i>
+    </span>
+
+    <div class="moderation__heading">
+      <h1 class="moderation__title" id="track-management-title">
+        {{ 'moderation.title' | translate }}
+      </h1>
+      <p class="moderation__subtitle">{{ 'moderation.subtitle' | translate }}</p>
+    </div>
+  </header>
+
+  <ul class="moderation__kpis" [attr.aria-label]="'moderation.kpi.label' | translate">
+    @for (kpi of kpis; track kpi.id) {
+      <li class="moderation__kpi" [class]="'moderation__kpi--' + kpi.tone">
+        <i class="moderation__kpi-icon" [class]="kpi.iconClass" aria-hidden="true"></i>
+        <span class="moderation__kpi-label">{{ kpi.label | translate }}</span>
+        <span class="moderation__kpi-value">
+          @if (overview(); as overview) {
+            {{ kpi.value(overview) | compactNumber }}
+          } @else {
+            –
+          }
+        </span>
+      </li>
+    }
+  </ul>
+
+  <div class="moderation__toolbar">
+    <div
+      class="moderation__tabs"
+      role="group"
+      [attr.aria-label]="'moderation.tabs.label' | translate"
+    >
+      @for (tab of tabs; track tab.label) {
+        <button
+          type="button"
+          class="moderation__tab"
+          [class.moderation__tab--active]="tab.status === status()"
+          [attr.aria-pressed]="tab.status === status()"
+          (click)="onStatusSelect(tab.status)"
+        >
+          {{ tab.label | translate }}
+          @if (overview(); as overview) {
+            <span class="moderation__tab-count">{{ tab.count(overview) | compactNumber }}</span>
+          }
+        </button>
+      }
+    </div>
+
+    <div class="moderation__filters">
+      <app-tracks-search
+        [value]="search()"
+        [placeholder]="'moderation.searchPlaceholder' | translate"
+        (searchChanged)="onSearch($event)"
+      />
+      <span class="cdk-visually-hidden" id="moderation-genre-label">
+        {{ 'moderation.genreFilter' | translate }}
+      </span>
+      <app-select-field
+        class="moderation__genre"
+        name="genre"
+        labelledBy="moderation-genre-label"
+        [options]="genreOptions()"
+        [value]="genre() ?? ''"
+        (valueChange)="onGenreSelect($event)"
+      />
+    </div>
+  </div>
+
+  <div
+    class="moderation__layout"
+    [class.moderation__layout--reviewing]="selectedTrackId() !== null"
+  >
+    <div class="moderation__card">
+      @if (hasLoadFailed()) {
+        <div class="moderation__state" role="alert">
+          <app-empty-state
+            emptyIconClass="bx bx-wifi-slash"
+            [emptyTitle]="'moderation.empty.loadFailedTitle' | translate"
+            [emptyDescription]="'moderation.empty.loadFailedDescription' | translate"
+          />
+          <app-button
+            additionalClass="button--compact"
+            contentIconClass="bx bx-refresh-cw"
+            [contentText]="'myUploads.empty.retry' | translate"
+            (clickAction)="onRetry()"
+          />
+        </div>
+      } @else if (isFirstLoad()) {
+        <app-tracks-skeleton />
+      } @else if (tracks(); as tracks) {
+        @if (tracks.length) {
+          <app-moderation-tracks-table
+            [tracks]="tracks"
+            [activeSort]="sort()"
+            [direction]="direction()"
+            [selectedTrackId]="selectedTrackId()"
+            [isLoading]="isLoading()"
+            (sortSelected)="onSortSelect($event)"
+            (trackSelected)="onTrackSelect($event)"
+          />
+
+          <app-tracks-pagination
+            [label]="'moderation.pagination' | translate"
+            [page]="page()"
+            [totalPages]="totalPages()"
+            [visiblePages]="visiblePages()"
+            [rangeStart]="rangeStart()"
+            [rangeEnd]="rangeEnd()"
+            [totalElements]="totalElements()"
+            [pageSize]="pageSize()"
+            (pageSelected)="onPageSelect($event)"
+            (pageSizeSelected)="onPageSizeSelect($event)"
+          />
+        } @else {
+          <div class="moderation__state">
+            <app-empty-state
+              [emptyIconClass]="hasFilters() ? 'bx bx-search' : 'bx bx-party'"
+              [emptyTitle]="
+                (hasFilters()
+                  ? 'moderation.empty.noMatchTitle'
+                  : 'moderation.empty.queueEmptyTitle'
+                ) | translate
+              "
+              [emptyDescription]="
+                (hasFilters()
+                  ? 'moderation.empty.noMatchDescription'
+                  : 'moderation.empty.queueEmptyDescription'
+                ) | translate
+              "
+            />
+          </div>
+        }
+      }
+    </div>
+
+    @if (selectedTrackId(); as trackId) {
+      <app-track-review-panel
+        class="moderation__panel"
+        [details]="details()"
+        [isLoading]="isDetailsLoading()"
+        [hasFailed]="hasDetailsFailed()"
+        [isDeciding]="isDeciding()"
+        (closed)="onReviewClose()"
+        (retried)="onDetailsRetry()"
+        (approved)="onApprove(trackId, $event)"
+        (rejected)="onReject(trackId, $event)"
+      />
+    }
+  </div>
+</section>

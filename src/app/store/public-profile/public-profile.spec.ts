@@ -7,12 +7,12 @@ import { provideState, provideStore, Store } from '@ngrx/store';
 import { provideEffects } from '@ngrx/effects';
 import { of, throwError } from 'rxjs';
 import { publicProfileFeature } from './public-profile.feature';
+import { PublicProfileStatusEnum } from '../../core/enums/public-profile-status.enum';
 import * as publicProfileEffects from './public-profile.effects';
 import { PublicProfileService } from '../../features/services/public-profile-service/public-profile.service';
 import { SnackbarService } from '../../shared/services/snackbar-service/snackbar.service';
 import { PublicProfilePageActions } from '../ui/public-profile-page.actions';
 import { Constants } from '../../core/constants/constants';
-import { PublicProfileStatusEnum } from '../../core/enums/public-profile-status.enum';
 
 import type { IPage } from '../../core/models/page.model';
 import type { IPublicProfile, IPublicProfileDetails } from '../../core/models/public-profile.model';
@@ -221,5 +221,82 @@ describe('public profile state', () => {
     store.dispatch(PublicProfilePageActions.opened({ publicId: publicId }));
 
     expect(getProfile).not.toHaveBeenCalled();
+  });
+
+  it('loads a profile again after a failure', () => {
+    getProfile.mockReturnValueOnce(throwError(() => new Error('offline')));
+    const store: Store = configure();
+    store.dispatch(PublicProfilePageActions.opened({ publicId: publicId }));
+    const failed: PublicProfileStatusEnum = store.selectSignal(publicProfileFeature.selectStatus)();
+
+    store.dispatch(PublicProfilePageActions.retryClicked());
+
+    expect(failed).toBe(PublicProfileStatusEnum.FAILED);
+    expect(store.selectSignal(publicProfileFeature.selectStatus)()).toBe(
+      PublicProfileStatusEnum.LOADED,
+    );
+  });
+
+  it('shows the profile without an avatar when the avatar cannot be loaded', () => {
+    getAvatar.mockReturnValue(throwError(() => new Error('offline')));
+    const store: Store = configure();
+
+    store.dispatch(PublicProfilePageActions.opened({ publicId: publicId }));
+
+    expect(store.selectSignal(publicProfileFeature.selectAvatarUrl)()).toBeNull();
+    expect(store.selectSignal(publicProfileFeature.selectStatus)()).toBe(
+      PublicProfileStatusEnum.LOADED,
+    );
+  });
+
+  it('stops loading tracks when they cannot be loaded', () => {
+    getTracks.mockReturnValue(throwError(() => new Error('offline')));
+    const store: Store = configure();
+
+    store.dispatch(PublicProfilePageActions.opened({ publicId: publicId }));
+
+    expect(store.selectSignal(publicProfileFeature.selectIsLoadingTracks)()).toBe(false);
+  });
+
+  it('keeps the shown tracks when more of them cannot be loaded', () => {
+    const store: Store = configure();
+    store.dispatch(PublicProfilePageActions.opened({ publicId: publicId }));
+    getTracks.mockReturnValue(throwError(() => new Error('offline')));
+
+    store.dispatch(PublicProfilePageActions.moreTracksClicked());
+
+    expect(store.selectSignal(publicProfileFeature.selectTracks)()).toEqual([first]);
+    expect(store.selectSignal(publicProfileFeature.selectIsLoadingTracks)()).toBe(false);
+  });
+
+  it('unfollows the artist', () => {
+    const store: Store = configure();
+    store.dispatch(PublicProfilePageActions.opened({ publicId: publicId }));
+
+    store.dispatch(PublicProfilePageActions.unfollowClicked());
+
+    expect(follow).toHaveBeenCalledWith(publicId);
+    expect(store.selectSignal(publicProfileFeature.selectIsFollowPending)()).toBe(false);
+  });
+
+  it('queues only the tracks that can be played', () => {
+    getTracks.mockReturnValue(
+      of(
+        pageOf(
+          [{ ...first, audioUrl: '/a/1', title: 'Midnight Dreams', artistName: 'Nova' }, second],
+          0,
+          false,
+        ),
+      ),
+    );
+    const store: Store = configure();
+
+    store.dispatch(PublicProfilePageActions.opened({ publicId: publicId }));
+
+    expect(
+      store
+        .selectSignal(publicProfileFeature.selectPlayerQueue)()
+        .map((track) => track.id),
+    ).toEqual([1]);
   });
 });

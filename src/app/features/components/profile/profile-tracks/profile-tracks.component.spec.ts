@@ -98,4 +98,36 @@ describe('ProfileTracksComponent', () => {
     expect(moreClicked).toHaveBeenCalledTimes(1);
     expect(fixture.nativeElement.querySelector('.tracks__more')).toBeNull();
   });
+
+  it('offers to pause the track that is playing and marks a liked one', async () => {
+    const fixture: ComponentFixture<ProfileTracksComponent> = await createFixture({
+      tracks: [{ ...midnight, liked: true }],
+    });
+    fixture.componentRef.setInput('currentTrackId', 1);
+    fixture.componentRef.setInput('isPlaying', true);
+    await fixture.whenStable();
+    const item: HTMLElement = fixture.nativeElement.querySelector('.tracks__item');
+
+    expect(item.querySelector('.tracks__play i')?.className).toContain('bx-pause');
+    expect(item.querySelectorAll('.tracks__stat i')[1]?.classList.contains('bxf')).toBe(true);
+  });
+
+  it('shows a dash when the length is unknown', async () => {
+    const fixture: ComponentFixture<ProfileTracksComponent> = await createFixture({
+      tracks: [{ ...midnight, durationSeconds: null }],
+    });
+
+    expect(fixture.nativeElement.querySelector('.tracks__duration').textContent.trim()).toBe('—');
+  });
+
+  it('replaces a cover that fails to load with a placeholder', async () => {
+    const fixture: ComponentFixture<ProfileTracksComponent> = await createFixture({
+      tracks: [{ ...midnight, coverUrl: '/api/tracks/1/cover' }],
+    });
+
+    fixture.nativeElement.querySelector('img.tracks__thumb').dispatchEvent(new Event('error'));
+    await fixture.whenStable();
+
+    expect(fixture.nativeElement.querySelector('img.tracks__thumb')).toBeNull();
+  });
 });

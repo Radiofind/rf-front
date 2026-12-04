@@ -80,4 +80,16 @@ describe('LiveChatComponent', () => {
 
     expect(closed).toHaveBeenCalledOnce();
   });
+
+  it('sends nothing when an empty message is submitted', async () => {
+    const fixture: ComponentFixture<LiveChatComponent> = await createFixture();
+    const before: string[] = bubbles(fixture);
+
+    element(fixture)
+      .querySelector('form')!
+      .dispatchEvent(new Event('submit', { cancelable: true }));
+    await fixture.whenStable();
+
+    expect(bubbles(fixture)).toEqual(before);
+  });
 });

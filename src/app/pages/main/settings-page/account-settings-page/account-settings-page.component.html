@@ -65,64 +65,66 @@
     </app-settings-row>
   </section>
 
-  <section class="account-settings__card" aria-labelledby="account-notifications-title">
-    <header class="account-settings__header">
-      <h2 class="account-settings__title" id="account-notifications-title">
-        {{ 'accountSettings.notificationsTitle' | translate }}
-      </h2>
-      <p class="account-settings__subtitle">
-        {{ 'accountSettings.notificationsDescription' | translate }}
-      </p>
-    </header>
+  @if (!isModerator()) {
+    <section class="account-settings__card" aria-labelledby="account-notifications-title">
+      <header class="account-settings__header">
+        <h2 class="account-settings__title" id="account-notifications-title">
+          {{ 'accountSettings.notificationsTitle' | translate }}
+        </h2>
+        <p class="account-settings__subtitle">
+          {{ 'accountSettings.notificationsDescription' | translate }}
+        </p>
+      </header>
 
-    <app-settings-row
-      rowId="settings-track-updates"
-      iconClass="bx bx-music"
-      [rowTitle]="'accountSettings.trackUpdatesTitle' | translate"
-      [rowDescription]="'accountSettings.trackUpdatesDescription' | translate"
-    >
-      <app-toggle-switch
-        name="track-updates"
-        labelledBy="settings-track-updates-title"
-        describedBy="settings-track-updates-description"
-        [checked]="notifications().trackUpdates"
-        [disabled]="isDisabled()"
-        (checkedChange)="onNotificationChange('trackUpdates', $event)"
-      />
-    </app-settings-row>
+      <app-settings-row
+        rowId="settings-track-updates"
+        iconClass="bx bx-music"
+        [rowTitle]="'accountSettings.trackUpdatesTitle' | translate"
+        [rowDescription]="'accountSettings.trackUpdatesDescription' | translate"
+      >
+        <app-toggle-switch
+          name="track-updates"
+          labelledBy="settings-track-updates-title"
+          describedBy="settings-track-updates-description"
+          [checked]="notifications().trackUpdates"
+          [disabled]="isDisabled()"
+          (checkedChange)="onNotificationChange('trackUpdates', $event)"
+        />
+      </app-settings-row>
 
-    <app-settings-row
-      rowId="settings-radio-updates"
-      iconClass="bx bx-broadcast"
-      [rowTitle]="'accountSettings.radioUpdatesTitle' | translate"
-      [rowDescription]="'accountSettings.radioUpdatesDescription' | translate"
-    >
-      <app-toggle-switch
-        name="radio-updates"
-        labelledBy="settings-radio-updates-title"
-        describedBy="settings-radio-updates-description"
-        [checked]="notifications().radioUpdates"
-        [disabled]="isDisabled()"
-        (checkedChange)="onNotificationChange('radioUpdates', $event)"
-      />
-    </app-settings-row>
+      <app-settings-row
+        rowId="settings-radio-updates"
+        iconClass="bx bx-broadcast"
+        [rowTitle]="'accountSettings.radioUpdatesTitle' | translate"
+        [rowDescription]="'accountSettings.radioUpdatesDescription' | translate"
+      >
+        <app-toggle-switch
+          name="radio-updates"
+          labelledBy="settings-radio-updates-title"
+          describedBy="settings-radio-updates-description"
+          [checked]="notifications().radioUpdates"
+          [disabled]="isDisabled()"
+          (checkedChange)="onNotificationChange('radioUpdates', $event)"
+        />
+      </app-settings-row>
 
-    <app-settings-row
-      rowId="settings-likes"
-      iconClass="bx bx-heart"
-      [rowTitle]="'accountSettings.likesTitle' | translate"
-      [rowDescription]="'accountSettings.likesDescription' | translate"
-    >
-      <app-toggle-switch
-        name="likes"
-        labelledBy="settings-likes-title"
-        describedBy="settings-likes-description"
-        [checked]="notifications().likes"
-        [disabled]="isDisabled()"
-        (checkedChange)="onNotificationChange('likes', $event)"
-      />
-    </app-settings-row>
-  </section>
+      <app-settings-row
+        rowId="settings-likes"
+        iconClass="bx bx-heart"
+        [rowTitle]="'accountSettings.likesTitle' | translate"
+        [rowDescription]="'accountSettings.likesDescription' | translate"
+      >
+        <app-toggle-switch
+          name="likes"
+          labelledBy="settings-likes-title"
+          describedBy="settings-likes-description"
+          [checked]="notifications().likes"
+          [disabled]="isDisabled()"
+          (checkedChange)="onNotificationChange('likes', $event)"
+        />
+      </app-settings-row>
+    </section>
+  }
 
   <section
     class="account-settings__card account-settings__card--danger"

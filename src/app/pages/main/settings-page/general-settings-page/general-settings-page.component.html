@@ -21,39 +21,41 @@
     />
   </app-settings-row>
 
-  <app-settings-row
-    rowId="settings-radio-mode"
-    iconClass="bx bx-broadcast"
-    [rowTitle]="'settings.radioModeTitle' | translate"
-    [rowDescription]="'settings.radioModeDescription' | translate"
-  >
-    <app-toggle-switch
-      name="radio-mode"
-      labelledBy="settings-radio-mode-title"
-      describedBy="settings-radio-mode-description"
-      [checked]="settings().radioMode"
-      [disabled]="isDisabled()"
-      (checkedChange)="onSettingChange('radioMode', $event)"
-    />
-  </app-settings-row>
+  @if (!isModerator()) {
+    <app-settings-row
+      rowId="settings-radio-mode"
+      iconClass="bx bx-broadcast"
+      [rowTitle]="'settings.radioModeTitle' | translate"
+      [rowDescription]="'settings.radioModeDescription' | translate"
+    >
+      <app-toggle-switch
+        name="radio-mode"
+        labelledBy="settings-radio-mode-title"
+        describedBy="settings-radio-mode-description"
+        [checked]="settings().radioMode"
+        [disabled]="isDisabled()"
+        (checkedChange)="onSettingChange('radioMode', $event)"
+      />
+    </app-settings-row>
 
-  <app-settings-row
-    rowId="settings-profile-visibility"
-    iconClass="bx bx-eye"
-    [rowTitle]="'settings.profileVisibilityTitle' | translate"
-    [rowDescription]="'settings.profileVisibilityDescription' | translate"
-  >
-    <app-select-field
-      class="general-settings__select"
-      name="profile-visibility"
-      labelledBy="settings-profile-visibility-title"
-      describedBy="settings-profile-visibility-description"
-      [options]="profileVisibilityOptions()"
-      [value]="settings().profileVisibility"
-      [disabled]="isDisabled()"
-      (valueChange)="onSettingChange('profileVisibility', $event)"
-    />
-  </app-settings-row>
+    <app-settings-row
+      rowId="settings-profile-visibility"
+      iconClass="bx bx-eye"
+      [rowTitle]="'settings.profileVisibilityTitle' | translate"
+      [rowDescription]="'settings.profileVisibilityDescription' | translate"
+    >
+      <app-select-field
+        class="general-settings__select"
+        name="profile-visibility"
+        labelledBy="settings-profile-visibility-title"
+        describedBy="settings-profile-visibility-description"
+        [options]="profileVisibilityOptions()"
+        [value]="settings().profileVisibility"
+        [disabled]="isDisabled()"
+        (valueChange)="onSettingChange('profileVisibility', $event)"
+      />
+    </app-settings-row>
+  }
 
   <app-settings-row
     rowId="settings-audio-quality"

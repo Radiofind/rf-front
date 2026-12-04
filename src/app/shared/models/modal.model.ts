@@ -12,6 +12,7 @@ export interface IModalOptions<D = unknown> {
   disableClose?: boolean;
   panelClass?: string | string[];
   ariaLabel?: TranslationKey | null;
+  autoFocus?: DialogConfig['autoFocus'];
   data?: D | null;
 }
 

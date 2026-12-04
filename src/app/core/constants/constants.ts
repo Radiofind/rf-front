@@ -201,6 +201,10 @@ export class Constants {
 
   public static readonly CATEGORY_QUERY_PARAM: string = 'category';
 
+  public static readonly GENRE_QUERY_PARAM: string = 'genre';
+
+  public static readonly TRACK_ID_QUERY_PARAM: string = 'trackId';
+
   public static readonly LIKE_FAILED: TranslationKey = 'messages.likeFailed';
 
   public static readonly PROFILE_PHOTO: TranslationKey = 'avatar.title';

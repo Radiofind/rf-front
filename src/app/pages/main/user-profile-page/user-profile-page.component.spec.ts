@@ -231,4 +231,88 @@ describe('UserProfilePageComponent', () => {
       PublicProfilePageActions.trackPlayed({ queue: queue, startIndex: 0 }),
     );
   });
+
+  it('unfollows the artist from the hero', async () => {
+    const fixture: ComponentFixture<UserProfilePageComponent> = await createFixture({
+      profile: { ...visible, following: true },
+    });
+
+    element(fixture).querySelector<HTMLButtonElement>('.follow')!.click();
+
+    expect(dispatch).toHaveBeenCalledWith(PublicProfilePageActions.unfollowClicked());
+  });
+
+  it('asks for more tracks of the artist', async () => {
+    const fixture: ComponentFixture<UserProfilePageComponent> = await createFixture({
+      profile: visible,
+    });
+    TestBed.inject(MockStore).overrideSelector(publicProfileFeature.selectHasMoreTracks, true);
+    TestBed.inject(MockStore).refreshState();
+    await fixture.whenStable();
+
+    element(fixture).querySelector<HTMLButtonElement>('.tracks__more')!.click();
+
+    expect(dispatch).toHaveBeenCalledWith(PublicProfilePageActions.moreTracksClicked());
+  });
+
+  it('pauses the track that is already playing instead of restarting it', async () => {
+    const fixture: ComponentFixture<UserProfilePageComponent> = await createFixture({
+      profile: visible,
+    });
+    TestBed.inject(MockStore).overrideSelector(playerFeature.selectCurrentTrack, queue[0]!);
+    TestBed.inject(MockStore).refreshState();
+    await fixture.whenStable();
+
+    element(fixture).querySelector<HTMLButtonElement>('.tracks__play')!.click();
+
+    expect(dispatch).toHaveBeenCalledWith(PublicProfilePageActions.playbackToggled());
+  });
+
+  it('plays nothing while radio mode is on', async () => {
+    const fixture: ComponentFixture<UserProfilePageComponent> = await createFixture({
+      profile: visible,
+    });
+    TestBed.inject(MockStore).overrideSelector(settingsFeature.selectSettings, {
+      radioMode: true,
+    } as IGeneralSettings);
+    TestBed.inject(MockStore).refreshState();
+    await fixture.whenStable();
+    dispatch.mockClear();
+
+    fixture.componentInstance.onPlayToggle(midnight);
+
+    expect(dispatch).not.toHaveBeenCalled();
+  });
+
+  it('plays nothing for a track without playable audio', async () => {
+    const fixture: ComponentFixture<UserProfilePageComponent> = await createFixture({
+      profile: visible,
+    });
+    dispatch.mockClear();
+
+    fixture.componentInstance.onPlayToggle({ ...midnight, id: 99 });
+
+    expect(dispatch).not.toHaveBeenCalled();
+  });
+
+  it('opens nothing for an address without a profile', async () => {
+    await createFixture({ profile: visible });
+    dispatch.mockClear();
+
+    params$.next(convertToParamMap({}));
+
+    expect(dispatch).not.toHaveBeenCalled();
+  });
+
+  it('shows a dash for an unknown joining date', async () => {
+    const fixture: ComponentFixture<UserProfilePageComponent> = await createFixture({
+      profile: { ...visible, details: { ...visible.details!, joinedAt: '' } },
+    });
+    const values: string[] = Array.from(
+      element(fixture).querySelectorAll('.stats__value'),
+      (value: Element) => value.textContent.trim(),
+    );
+
+    expect(values[3]).toBe('-');
+  });
 });

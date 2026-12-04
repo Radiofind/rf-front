@@ -38,6 +38,8 @@
       <form class="change__form" [formRoot]="changeForm">
         <div class="change__row">
           <app-date-field
+            iconClass="bx bx-calendar"
+            [isCompact]="true"
             [fieldLabel]="('trackDialogs.preferredDate' | translate) + ' *'"
             [formField]="changeForm.date"
           />

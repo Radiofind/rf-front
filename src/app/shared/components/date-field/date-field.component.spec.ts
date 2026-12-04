@@ -116,4 +116,21 @@ describe('DateFieldComponent', () => {
 
     expect(touchCount).toBe(1);
   });
+
+  it('takes the compact dialog style when asked', async () => {
+    const fixture: ComponentFixture<DateFieldComponent> = await createFixture();
+    fixture.componentRef.setInput('isCompact', true);
+    await fixture.whenStable();
+
+    expect(fixture.nativeElement.querySelector('.field').classList).toContain('field--compact');
+  });
+
+  it('leaves no space for an icon when none is given', async () => {
+    const fixture: ComponentFixture<DateFieldComponent> = await createFixture();
+    await fixture.whenStable();
+    const field: HTMLElement = fixture.nativeElement.querySelector('.field');
+
+    expect(field.classList).toContain('field--no-icon');
+    expect(field.querySelector('.default')).toBeNull();
+  });
 });

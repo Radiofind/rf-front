@@ -71,4 +71,56 @@ describe('TrackShareDonutComponent', () => {
 
     expect(centre(fixture)).toEqual(['75%', 'Without a Smile']);
   });
+
+  it('names the pooled rest when its part of the ring is pointed at', async () => {
+    const fixture: ComponentFixture<TrackShareDonutComponent> = await createFixture();
+
+    element(fixture)
+      .querySelectorAll('.donut__segment')[1]
+      ?.dispatchEvent(new MouseEvent('pointerenter'));
+    await fixture.whenStable();
+
+    expect(centre(fixture)).toEqual(['25%', 'Other tracks']);
+  });
+
+  it('dims the other parts while one is pointed at in the legend', async () => {
+    const fixture: ComponentFixture<TrackShareDonutComponent> = await createFixture();
+
+    element(fixture)
+      .querySelector('.donut__legend-item')
+      ?.dispatchEvent(new MouseEvent('pointerenter'));
+    await fixture.whenStable();
+
+    expect(
+      Array.from(element(fixture).querySelectorAll('.donut__segment'), (segment: Element) =>
+        segment.classList.contains('donut__segment--dimmed'),
+      ),
+    ).toEqual([false, true]);
+  });
+
+  it('shows all plays again once the pointer leaves', async () => {
+    const fixture: ComponentFixture<TrackShareDonutComponent> = await createFixture();
+    const segment: Element = element(fixture).querySelector('.donut__segment')!;
+    segment.dispatchEvent(new MouseEvent('pointerenter'));
+    await fixture.whenStable();
+
+    segment.dispatchEvent(new MouseEvent('pointerleave'));
+    await fixture.whenStable();
+
+    expect(centre(fixture)).toEqual(['400', 'plays']);
+  });
+
+  it('tells when nothing was played in the period', async () => {
+    await TestBed.configureTestingModule({
+      imports: [TrackShareDonutComponent],
+    }).compileComponents();
+    const fixture: ComponentFixture<TrackShareDonutComponent> =
+      TestBed.createComponent(TrackShareDonutComponent);
+    fixture.componentRef.setInput('shares', []);
+    fixture.componentRef.setInput('totalPlays', 0);
+    await fixture.whenStable();
+
+    expect(element(fixture).querySelector('.donut__empty')).not.toBeNull();
+    expect(element(fixture).querySelector('.donut__chart')).toBeNull();
+  });
 });

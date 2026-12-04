@@ -23,7 +23,6 @@ import {
 import type { Signal, WritableSignal } from '@angular/core';
 import type { FieldTree } from '@angular/forms/signals';
 import type { TrackReportReasonEnum } from '../../../core/enums/track-report-reason.enum';
-import type { TranslationKey } from '../../../core/types/translation.type';
 import type { ISelectOption } from '../../../shared/models/select-option.model';
 import type { IReportTrackForm } from '../../models/report-track-form.model';
 import type { ITrackReportDialogData } from '../../models/track-dialog.model';
@@ -96,15 +95,19 @@ export class ReportTrackModalComponent {
       );
       this.dialogRef.close(true);
     } catch (error: unknown) {
-      this.snackbarService.error(this.sendErrorMessage(error));
+      this.onSendFailed(error);
     }
 
     return undefined;
   }
 
-  private sendErrorMessage(error: unknown): TranslationKey {
-    return error instanceof HttpErrorResponse && error.status === Constants.HTTP_CONFLICT_STATUS
-      ? MEDIA_LIBRARY_MESSAGES.alreadyReported
-      : MEDIA_LIBRARY_MESSAGES.actionFailed;
+  private onSendFailed(error: unknown): void {
+    if (error instanceof HttpErrorResponse && error.status === Constants.HTTP_CONFLICT_STATUS) {
+      this.snackbarService.error(MEDIA_LIBRARY_MESSAGES.alreadyReported);
+      this.dialogRef.close(false);
+      return;
+    }
+
+    this.snackbarService.error(MEDIA_LIBRARY_MESSAGES.actionFailed);
   }
 }

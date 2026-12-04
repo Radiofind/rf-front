@@ -23,6 +23,8 @@ describe('serverRoutes', () => {
     Links.MY_UPLOADS_URL,
     Links.STATISTICS_URL,
     Links.SUPPORT_URL,
+    Links.TRACK_MANAGEMENT_URL,
+    Links.MODERATION_REPORTS_URL,
     Links.PROFILE_URL,
     Links.EDIT_PROFILE_URL,
     Links.SETTINGS_URL,

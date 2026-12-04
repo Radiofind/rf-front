@@ -3,4 +3,6 @@ export type SidebarMenuItemType =
   | 'upload-track'
   | 'my-uploads'
   | 'statistics'
-  | 'support';
+  | 'support'
+  | 'track-management'
+  | 'moderation-reports';

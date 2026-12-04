@@ -1,4 +1,13 @@
-import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  computed,
+  DestroyRef,
+  ElementRef,
+  inject,
+  Injector,
+  signal,
+} from '@angular/core';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { HttpErrorResponse } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -14,6 +23,7 @@ import { AuthService } from '../../services/auth-service/auth.service';
 import { AuthValidationMessages } from '../../constants/auth-error-messages.constant';
 import { TwoFactorModalActions } from '../../../store/ui/two-factor-modal.actions';
 import { TwoFactorMethodEnum } from '../../../core/enums/two-factor-method.enum';
+import { TWO_FACTOR_CODE_INPUT_SELECTOR } from '../../constants/auth-content.constant';
 
 import type { Signal, WritableSignal } from '@angular/core';
 import type { Subscription } from 'rxjs';
@@ -44,6 +54,10 @@ export class TwoFactorModalComponent {
 
   private readonly store: Store = inject(Store);
 
+  private readonly host: ElementRef<HTMLElement> = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  private readonly injector: Injector = inject(Injector);
+
   public readonly data: ITwoFactorModalData = inject<ITwoFactorModalData>(DIALOG_DATA);
 
   public readonly code: WritableSignal<string> = signal<string>(Constants.EMPTY_STRING);
@@ -69,6 +83,8 @@ export class TwoFactorModalComponent {
 
   public readonly isLocked: WritableSignal<boolean> = signal<boolean>(false);
 
+  public readonly isVerifying: WritableSignal<boolean> = signal<boolean>(false);
+
   public readonly resendSeconds: WritableSignal<number> = signal<number>(
     Constants.RESEND_TIMEOUT_SECONDS,
   );
@@ -82,6 +98,13 @@ export class TwoFactorModalComponent {
 
   public readonly isCodeComplete: Signal<boolean> = computed(
     () => this.code().length === Constants.CODE_FIELD_DEFAULT_LENGTH,
+  );
+
+  public readonly canVerify: Signal<boolean> = computed<boolean>(
+    () =>
+      (this.isBackupCodeMode() ? this.isBackupCodeComplete() : this.isCodeComplete()) &&
+      !this.isLocked() &&
+      !this.isVerifying(),
   );
 
   public readonly canResend: Signal<boolean> = computed(
@@ -126,12 +149,31 @@ export class TwoFactorModalComponent {
     if (!this.isLocked()) {
       this.codeErrors.set([]);
     }
+
+    afterNextRender(
+      () => {
+        this.host.nativeElement
+          .querySelector<HTMLInputElement>(TWO_FACTOR_CODE_INPUT_SELECTOR)
+          ?.focus();
+      },
+      { injector: this.injector },
+    );
+  }
+
+  public onSubmit(event: Event): void {
+    event.preventDefault();
+
+    if (this.canVerify()) {
+      void this.onVerify();
+    }
   }
 
   public async onVerify(): Promise<void> {
-    if (this.isLocked()) {
+    if (this.isLocked() || this.isVerifying()) {
       return;
     }
+
+    this.isVerifying.set(true);
 
     const isBackupCodeMode: boolean = this.isBackupCodeMode();
     const twoFactorData: ITwoFactorData = {
@@ -162,6 +204,8 @@ export class TwoFactorModalComponent {
             ? AuthValidationMessages.INVALID_BACKUP_CODE
             : AuthValidationMessages.INVALID_TWO_FACTOR_CODE,
       );
+    } finally {
+      this.isVerifying.set(false);
     }
   }
 

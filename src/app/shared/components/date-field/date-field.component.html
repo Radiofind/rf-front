@@ -1,8 +1,10 @@
-<div class="field">
+<div class="field" [class.field--compact]="isCompact()" [class.field--no-icon]="!iconClass()">
   <div class="field-label">
     <span class="label">{{ fieldLabel() }}</span>
   </div>
-  <i class="default" [class]="iconClass()"></i>
+  @if (iconClass()) {
+    <i class="default" [class]="iconClass()"></i>
+  }
   <input
     class="field-input"
     type="date"

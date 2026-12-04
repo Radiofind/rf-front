@@ -8,6 +8,7 @@ import { MainLayoutActions } from '../../../store/ui/main-layout.actions';
 import { avatarFeature } from '../../../store/avatar/avatar.feature';
 import { notificationsFeature } from '../../../store/notifications/notifications.feature';
 import { userFeature } from '../../../store/user/user.feature';
+import { authFeature } from '../../../store/auth/auth.feature';
 import { initialPlayerState } from '../../../store/player/player.feature';
 import { initialSettingsState } from '../../../store/settings/settings.feature';
 
@@ -104,5 +105,33 @@ describe('MainContainerComponent', () => {
     document.querySelector('.cdk-overlay-container')?.remove();
 
     expect(dispatch).toHaveBeenLastCalledWith(MainLayoutActions.notificationsOpened());
+  });
+
+  it('gives moderators the moderation menu and no player', async () => {
+    store.overrideSelector(authFeature.selectIsAdmin, true);
+    store.refreshState();
+    await fixture.whenStable();
+    const element: HTMLElement = fixture.nativeElement as HTMLElement;
+
+    const items: string[] = Array.from(
+      element.querySelectorAll('.sidebar__item-label'),
+      (label: Element) => label.textContent.trim(),
+    );
+
+    expect(items).toEqual(['Track Management', 'Reports']);
+    expect(element.querySelector('app-audio-player')).toBeNull();
+    expect(element.querySelector('.header-premium')).toBeNull();
+  });
+
+  it('gives artists their menu and the player', () => {
+    const element: HTMLElement = fixture.nativeElement as HTMLElement;
+
+    const items: string[] = Array.from(
+      element.querySelectorAll('.sidebar__item-label'),
+      (label: Element) => label.textContent.trim(),
+    );
+
+    expect(items).toEqual(['Media Library', 'Upload Track', 'My Uploads', 'Statistics', 'Support']);
+    expect(element.querySelector('app-audio-player')).not.toBeNull();
   });
 });

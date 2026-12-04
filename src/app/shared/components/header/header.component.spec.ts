@@ -261,4 +261,46 @@ describe('HeaderComponent', () => {
 
     expect(dispatch).toHaveBeenCalledWith(HeaderActions.logOutClicked());
   });
+
+  it('hides the premium offer and messages from moderators', async () => {
+    const fixture: ComponentFixture<HeaderComponent> = await createFixture();
+    fixture.componentRef.setInput('isMainApplication', true);
+    fixture.componentRef.setInput('isModerator', true);
+    await fixture.whenStable();
+    const element: HTMLElement = fixture.nativeElement as HTMLElement;
+
+    expect(element.querySelector('.header-premium')).toBeNull();
+    expect(element.querySelector('[aria-label="Messages"]')).toBeNull();
+  });
+
+  it('keeps the artist profile and premium out of the account menu of moderators', async () => {
+    const fixture: ComponentFixture<HeaderComponent> = await createFixture();
+    fixture.componentRef.setInput('isModerator', true);
+
+    expect(fixture.componentInstance.profileMenuItems().map((item) => item.id)).toEqual([
+      'account',
+      'settings',
+      'log-out',
+    ]);
+  });
+
+  it('offers the premium upgrade from the header button', async () => {
+    const fixture: ComponentFixture<HeaderComponent> = await createMainFixture();
+    const upgrade = vi.fn();
+    fixture.componentInstance.upgradeAction.subscribe(upgrade);
+
+    fixture.nativeElement.querySelector('.header-premium button').click();
+
+    expect(upgrade).toHaveBeenCalledTimes(1);
+  });
+
+  it('marks unread messages', async () => {
+    const fixture: ComponentFixture<HeaderComponent> = await createMainFixture();
+    fixture.componentRef.setInput('hasUnreadMessages', true);
+    await fixture.whenStable();
+
+    expect(
+      fixture.nativeElement.querySelector('[aria-label="Messages"] .header-action-badge'),
+    ).not.toBeNull();
+  });
 });

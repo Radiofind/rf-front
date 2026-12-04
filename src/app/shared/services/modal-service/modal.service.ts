@@ -54,7 +54,7 @@ export class ModalService {
       hasBackdrop: true,
       ariaModal: true,
       restoreFocus: true,
-      autoFocus: Constants.MODAL_AUTO_FOCUS_TARGET,
+      autoFocus: options.autoFocus ?? Constants.MODAL_AUTO_FOCUS_TARGET,
       hasHeader: options.hasHeader ?? this.hasHeaderByDefault(),
       hasCloseButton: options.hasCloseButton ?? this.hasCloseButtonByDefault(),
       disableClose: options.disableClose ?? this.isDisabledCloseByDefault(),
