@@ -2,15 +2,18 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { HttpErrorResponse } from '@angular/common/http';
 import { form, FormField, FormRoot } from '@angular/forms/signals';
+import { Store } from '@ngrx/store';
 import { firstValueFrom } from 'rxjs';
 import { Constants } from '../../../core/constants/constants';
 import { ButtonComponent } from '../../../shared/components/button/button.component';
 import { InputFieldComponent } from '../../../shared/components/input-field/input-field.component';
 import { SelectFieldComponent } from '../../../shared/components/select-field/select-field.component';
 import { TranslatePipe } from '../../../shared/pipes/translate/translate.pipe';
+import { isNotFound } from '../../../shared/helpers/http/http.helpers';
 import { SnackbarService } from '../../../shared/services/snackbar-service/snackbar.service';
 import { TranslationService } from '../../../shared/services/translation-service/translation.service';
 import { TrackService } from '../../services/track-service/track.service';
+import { TrackAvailabilityActions } from '../../../store/track-availability/track-availability.actions';
 import { reportTrackFormSchema } from '../../schemas/report-track/report-track.schema';
 import {
   MEDIA_LIBRARY_MESSAGES,
@@ -45,6 +48,8 @@ import type { ITrackReportDialogData } from '../../models/track-dialog.model';
 export class ReportTrackModalComponent {
   private readonly dialogRef: DialogRef<boolean, ReportTrackModalComponent> =
     inject<DialogRef<boolean, ReportTrackModalComponent>>(DialogRef);
+
+  private readonly store: Store = inject(Store);
 
   private readonly trackService: TrackService = inject(TrackService);
 
@@ -104,6 +109,12 @@ export class ReportTrackModalComponent {
   }
 
   private onSendFailed(error: unknown): void {
+    if (isNotFound(error)) {
+      this.store.dispatch(TrackAvailabilityActions.trackUnavailable());
+      this.dialogRef.close(false);
+      return;
+    }
+
     if (error instanceof HttpErrorResponse && error.status === Constants.HTTP_CONFLICT_STATUS) {
       this.snackbarService.error(MEDIA_LIBRARY_MESSAGES.alreadyReported);
       this.dialogRef.close(false);

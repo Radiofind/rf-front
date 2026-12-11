@@ -1412,6 +1412,7 @@ export const EN_TRANSLATIONS = {
     trackRemovedFromLibrary: 'Track removed from your library',
     trackReported: 'Thank you. Your report was sent to our moderators.',
     trackAlreadyReported: 'You have already reported this track',
+    trackUnavailable: 'This track is no longer available',
     submissionCancelled: 'Submission cancelled. The track is now a draft.',
     trackSubmitted: 'Track sent for review',
     trackResubmitted: 'Track sent for review again',

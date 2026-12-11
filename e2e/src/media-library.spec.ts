@@ -52,7 +52,7 @@ test.describe('media library', () => {
   });
 
   test.describe('POST /tracks/{id}/reports', () => {
-    test('refuses a report of a track that is still in review', async ({ request, user }) => {
+    test('does not find a track that is still in review to report', async ({ request, user }) => {
       const artist = await registerUser();
       await uploadTitled(request, artist.token, 'Midnight Dreams');
       const trackId: number = await firstOwnTrackId(request, artist.token);
@@ -62,7 +62,7 @@ test.describe('media library', () => {
         data: { reason: 'SPAM', comment: null },
       });
 
-      expect(response.status()).toBe(409);
+      expect(response.status()).toBe(404);
     });
 
     test('refuses a report of the own track', async ({ request, user }) => {

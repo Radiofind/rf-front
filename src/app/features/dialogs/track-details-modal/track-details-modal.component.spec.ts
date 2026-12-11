@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { TestBed } from '@angular/core/testing';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
+import { Store } from '@ngrx/store';
 import { of, Subject, throwError } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { SnackbarService } from '../../../shared/services/snackbar-service/snackbar.service';
@@ -9,6 +10,7 @@ import { UPLOAD_TRACK_MESSAGES } from '../../constants/upload-track.constant';
 import { TrackDetailsModalComponent } from './track-details-modal.component';
 import { TrackService } from '../../services/track-service/track.service';
 import { TrackStatusEnum } from '../../../core/enums/track-status.enum';
+import { TrackAvailabilityActions } from '../../../store/track-availability/track-availability.actions';
 
 import { TrackDetailsSourceEnum } from '../../enums/track-details-source.enum';
 
@@ -56,6 +58,7 @@ describe('TrackDetailsModalComponent', () => {
             edit: edit,
           },
         },
+        { provide: Store, useValue: { dispatch: vi.fn() } },
       ],
     }).compileComponents();
     const fixture: ComponentFixture<TrackDetailsModalComponent> = TestBed.createComponent(
@@ -175,6 +178,7 @@ describe('TrackDetailsModalComponent', () => {
         },
         { provide: DialogRef, useValue: { close: vi.fn() } },
         { provide: TrackService, useValue: { getDetails: () => new Subject() } },
+        { provide: Store, useValue: { dispatch: vi.fn() } },
       ],
     }).compileComponents();
     const fixture: ComponentFixture<TrackDetailsModalComponent> = TestBed.createComponent(
@@ -184,6 +188,36 @@ describe('TrackDetailsModalComponent', () => {
     fixture.detectChanges();
 
     expect(element(fixture).querySelector('app-spinner')).not.toBeNull();
+  });
+
+  it('closes and announces that a track taken down meanwhile is no longer available', async () => {
+    const close = vi.fn();
+    const dispatch = vi.fn();
+    await TestBed.configureTestingModule({
+      imports: [TrackDetailsModalComponent],
+      providers: [
+        {
+          provide: DIALOG_DATA,
+          useValue: { trackId: 42, isEditing: false, source: TrackDetailsSourceEnum.LIBRARY },
+        },
+        { provide: DialogRef, useValue: { close: close } },
+        {
+          provide: TrackService,
+          useValue: {
+            getLibraryDetails: () => throwError(() => new HttpErrorResponse({ status: 404 })),
+          },
+        },
+        { provide: Store, useValue: { dispatch: dispatch } },
+      ],
+    }).compileComponents();
+    const fixture: ComponentFixture<TrackDetailsModalComponent> = TestBed.createComponent(
+      TrackDetailsModalComponent,
+    );
+
+    await fixture.whenStable();
+
+    expect(dispatch).toHaveBeenCalledExactlyOnceWith(TrackAvailabilityActions.trackUnavailable());
+    expect(close).toHaveBeenCalledExactlyOnceWith(false);
   });
 
   it('loads the track again when the first attempt failed', async () => {

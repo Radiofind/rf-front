@@ -1435,6 +1435,7 @@ export const DE_TRANSLATIONS: Translations = {
     trackRemovedFromLibrary: 'Track aus deiner Mediathek entfernt',
     trackReported: 'Danke! Deine Meldung wurde an unsere Moderatoren gesendet.',
     trackAlreadyReported: 'Du hast diesen Track bereits gemeldet',
+    trackUnavailable: 'Dieser Track ist nicht mehr verfügbar',
     submissionCancelled: 'Einreichung zurückgezogen. Der Track ist jetzt ein Entwurf.',
     trackSubmitted: 'Track zur Prüfung eingereicht',
     trackResubmitted: 'Track erneut zur Prüfung eingereicht',

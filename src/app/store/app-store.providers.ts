@@ -35,6 +35,7 @@ import * as accountSettingsEffects from './account-settings/account-settings.eff
 import * as statisticsEffects from './statistics/statistics.effects';
 import * as publicProfileEffects from './public-profile/public-profile.effects';
 import * as profileStatisticsEffects from './profile-statistics/profile-statistics.effects';
+import * as trackAvailabilityEffects from './track-availability/track-availability.effects';
 
 import type { EnvironmentProviders } from '@angular/core';
 
@@ -90,6 +91,7 @@ export function provideMainLayoutStore(): EnvironmentProviders[] {
       profileStatisticsEffects,
       trackManagementEffects,
       moderationReportsEffects,
+      trackAvailabilityEffects,
     ),
   ];
 }

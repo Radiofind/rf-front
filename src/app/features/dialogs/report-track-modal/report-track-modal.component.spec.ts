@@ -3,12 +3,14 @@ import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { HttpErrorResponse } from '@angular/common/http';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
+import { Store } from '@ngrx/store';
 import { of, throwError } from 'rxjs';
 import { ReportTrackModalComponent } from './report-track-modal.component';
 import { TrackService } from '../../services/track-service/track.service';
 import { SnackbarService } from '../../../shared/services/snackbar-service/snackbar.service';
 import { MEDIA_LIBRARY_MESSAGES } from '../../constants/media-library.constant';
 import { SelectFieldComponent } from '../../../shared/components/select-field/select-field.component';
+import { TrackAvailabilityActions } from '../../../store/track-availability/track-availability.actions';
 
 import type { ComponentFixture } from '@angular/core/testing';
 
@@ -17,6 +19,7 @@ describe('ReportTrackModalComponent', () => {
     report: ReturnType<typeof vi.fn>,
     close: ReturnType<typeof vi.fn> = vi.fn(),
     error: ReturnType<typeof vi.fn> = vi.fn(),
+    dispatch: ReturnType<typeof vi.fn> = vi.fn(),
   ): Promise<ComponentFixture<ReportTrackModalComponent>> => {
     await TestBed.configureTestingModule({
       imports: [ReportTrackModalComponent],
@@ -28,6 +31,7 @@ describe('ReportTrackModalComponent', () => {
         { provide: DialogRef, useValue: { close: close } },
         { provide: TrackService, useValue: { report: report } },
         { provide: SnackbarService, useValue: { error: error } },
+        { provide: Store, useValue: { dispatch: dispatch } },
       ],
     }).compileComponents();
     const fixture: ComponentFixture<ReportTrackModalComponent> =
@@ -138,6 +142,28 @@ describe('ReportTrackModalComponent', () => {
 
     expect(error).toHaveBeenCalledExactlyOnceWith('messages.trackAlreadyReported');
     expect(close).toHaveBeenCalledExactlyOnceWith(false);
+  });
+
+  it('closes and announces that a track taken down meanwhile is no longer available', async () => {
+    const report = vi
+      .fn()
+      .mockReturnValue(throwError(() => new HttpErrorResponse({ status: 404 })));
+    const close = vi.fn();
+    const error = vi.fn();
+    const dispatch = vi.fn();
+    const fixture: ComponentFixture<ReportTrackModalComponent> = await createFixture(
+      report,
+      close,
+      error,
+      dispatch,
+    );
+
+    await chooseReason(fixture, 'SPAM');
+    await submit(fixture);
+
+    expect(dispatch).toHaveBeenCalledExactlyOnceWith(TrackAvailabilityActions.trackUnavailable());
+    expect(close).toHaveBeenCalledExactlyOnceWith(false);
+    expect(error).not.toHaveBeenCalled();
   });
 
   it('stays open for another try when the report could not be sent', async () => {

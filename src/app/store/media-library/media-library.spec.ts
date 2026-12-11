@@ -1,11 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TestBed } from '@angular/core/testing';
+import { HttpErrorResponse } from '@angular/common/http';
 import { PLATFORM_ID } from '@angular/core';
 import { provideState, provideStore, Store } from '@ngrx/store';
 import { provideEffects } from '@ngrx/effects';
 import { of, throwError } from 'rxjs';
 import { mediaLibraryFeature } from './media-library.feature';
 import * as mediaLibraryEffects from './media-library.effects';
+import * as trackAvailabilityEffects from '../track-availability/track-availability.effects';
+import { TrackAvailabilityActions } from '../track-availability/track-availability.actions';
 import { MediaLibraryPageActions } from '../ui/media-library-page.actions';
 import { MainLayoutActions } from '../ui/main-layout.actions';
 import { PlayerApiActions } from '../player/player.actions';
@@ -59,7 +62,7 @@ describe('media library state', () => {
       providers: [
         provideStore(),
         provideState(mediaLibraryFeature),
-        provideEffects(mediaLibraryEffects),
+        provideEffects(mediaLibraryEffects, trackAvailabilityEffects),
         { provide: PLATFORM_ID, useValue: platform },
         { provide: TrackService, useValue: { getLibrary: getLibrary, setLiked: setLiked } },
         { provide: SnackbarService, useValue: snackbar },
@@ -209,6 +212,34 @@ describe('media library state', () => {
 
     expect(snackbar['error']).toHaveBeenCalledExactlyOnceWith('messages.trackActionFailed');
     expect(getLibrary).toHaveBeenCalledOnce();
+  });
+
+  it('loads the library again and says so when a track to remove is no longer available', () => {
+    setLiked.mockReturnValue(throwError(() => new HttpErrorResponse({ status: 404 })));
+    const store: Store = configure();
+    store.dispatch(MediaLibraryPageActions.opened({ pageSize: null }));
+
+    store.dispatch(MediaLibraryPageActions.removeConfirmed({ trackId: 42 }));
+
+    expect(getLibrary).toHaveBeenCalledTimes(2);
+    expect(snackbar['error']).toHaveBeenCalledExactlyOnceWith('messages.trackUnavailable');
+  });
+
+  it('refreshes a loaded library when a track turns out to be no longer available', () => {
+    const store: Store = configure();
+    store.dispatch(MediaLibraryPageActions.opened({ pageSize: null }));
+
+    store.dispatch(TrackAvailabilityActions.trackUnavailable());
+
+    expect(getLibrary).toHaveBeenCalledTimes(2);
+  });
+
+  it('leaves a library that was never opened alone when a track is no longer available', () => {
+    const store: Store = configure();
+
+    store.dispatch(TrackAvailabilityActions.trackUnavailable());
+
+    expect(getLibrary).not.toHaveBeenCalled();
   });
 
   it('refreshes a loaded library when a like changes in the player', () => {
