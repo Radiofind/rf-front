@@ -2,6 +2,7 @@ import { inject, Service } from '@angular/core';
 import { ApiService } from '../../../core/services/api/api.service';
 
 import type { Observable } from 'rxjs';
+import type { IFollower, IFollowersQuery } from '../../../core/models/follower.model';
 import type { IPage } from '../../../core/models/page.model';
 import type { IPublicProfile } from '../../../core/models/public-profile.model';
 import type { ITrack } from '../../../core/models/track.model';
@@ -20,6 +21,10 @@ export class PublicProfileService {
 
   public getTracks(publicId: string, page: number, size: number): Observable<IPage<ITrack>> {
     return this.apiService.getPublicTracks(publicId, page, size);
+  }
+
+  public getFollowers(query: IFollowersQuery): Observable<IPage<IFollower>> {
+    return this.apiService.getFollowers(query);
   }
 
   public follow(publicId: string): Observable<void> {

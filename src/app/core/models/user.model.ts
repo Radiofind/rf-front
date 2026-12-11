@@ -20,6 +20,7 @@ export interface IUserEndpoints {
   enrollment: string;
   confirm: string;
   follow: string;
+  followers: string;
 }
 
 export interface ICurrentUser {

@@ -1,0 +1,66 @@
+<section class="followers" aria-labelledby="followers-title">
+  <header class="followers__header">
+    <span class="followers__header-icon" aria-hidden="true">
+      <i class="bx bx-group"></i>
+    </span>
+
+    <div class="followers__heading">
+      <h1 class="followers__title" id="followers-title">{{ 'followers.title' | translate }}</h1>
+      <p class="followers__subtitle">{{ 'followers.subtitle' | translate }}</p>
+    </div>
+
+    @if (rows() !== null) {
+      <p class="followers__total">
+        <span class="followers__total-value">{{ totalElements() | compactNumber }}</span>
+        <span class="followers__total-label">{{ 'followers.total' | translate }}</span>
+      </p>
+    }
+  </header>
+
+  @if (hasFollowers()) {
+    <div class="followers__toolbar">
+      <app-tracks-search
+        [value]="search()"
+        [placeholder]="'followers.searchPlaceholder' | translate"
+        label="followers.searchLabel"
+        (searchChanged)="onSearch($event)"
+      />
+    </div>
+  }
+
+  <div class="followers__card">
+    @if (emptyState(); as kind) {
+      <app-followers-empty-state
+        [kind]="kind"
+        [search]="search()"
+        (resetClicked)="onSearchReset()"
+        (retryClicked)="onRetry()"
+      />
+    } @else if (isFirstLoad()) {
+      <app-tracks-skeleton />
+    } @else if (rows(); as rows) {
+      <app-followers-table
+        [rows]="rows"
+        [activeSort]="sort()"
+        [direction]="direction()"
+        [isLoading]="isLoading()"
+        (sortSelected)="onSortSelect($event)"
+        (followClicked)="onFollow($event)"
+        (unfollowClicked)="onUnfollow($event)"
+      />
+
+      <app-tracks-pagination
+        [label]="'followers.pagination' | translate"
+        [page]="page()"
+        [totalPages]="totalPages()"
+        [visiblePages]="visiblePages()"
+        [rangeStart]="rangeStart()"
+        [rangeEnd]="rangeEnd()"
+        [totalElements]="totalElements()"
+        [pageSize]="pageSize()"
+        (pageSelected)="onPageSelect($event)"
+        (pageSizeSelected)="onPageSizeSelect($event)"
+      />
+    }
+  </div>
+</section>

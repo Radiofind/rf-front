@@ -23,6 +23,7 @@ describe('public profile state', () => {
 
   const details: IPublicProfileDetails = {
     artistType: 'ARTIST',
+    artistName: null,
     mainGenres: [],
     additionalGenres: [],
     shortDescription: null,

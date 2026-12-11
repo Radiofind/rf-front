@@ -1,0 +1,5 @@
+export enum FollowersEmptyStateEnum {
+  NO_FOLLOWERS = 'NO_FOLLOWERS',
+  NO_SEARCH_MATCH = 'NO_SEARCH_MATCH',
+  LOAD_FAILED = 'LOAD_FAILED',
+}

@@ -15,6 +15,7 @@ import { RejectionReasonEnum } from '../../enums/rejection-reason.enum';
 import { TrackReportStatusEnum } from '../../enums/track-report-status.enum';
 import { OwnTracksSortEnum } from '../../enums/own-tracks-sort.enum';
 import { LibrarySortEnum } from '../../enums/library-sort.enum';
+import { FollowersSortEnum } from '../../enums/followers-sort.enum';
 import { CatalogSortEnum } from '../../enums/catalog-sort.enum';
 import { TwoFactorMethodEnum } from '../../enums/two-factor-method.enum';
 import { TrackReportReasonEnum } from '../../enums/track-report-reason.enum';
@@ -1098,6 +1099,29 @@ describe('ApiService', () => {
       expect(request.request.params.toString()).toBe(params);
 
       request.flush({ items: [], page: 0, size: 10, totalElements: 0, hasNext: false });
+    });
+
+    it.each([
+      ['nova', 'page=2&size=20&sort=NAME&direction=ASC&search=nova'],
+      ['', 'page=2&size=20&sort=NAME&direction=ASC'],
+    ])('asks for the followers with the search %j', (search: string, params: string) => {
+      service
+        .getFollowers({
+          search: search,
+          sort: FollowersSortEnum.NAME,
+          direction: SortDirectionEnum.ASC,
+          page: 2,
+          size: 20,
+        })
+        .subscribe();
+
+      const request: TestRequest = httpMock.expectOne(
+        (candidate) => candidate.url === '/api/users/me/followers',
+      );
+
+      expect(request.request.params.toString()).toBe(params);
+
+      request.flush({ items: [], page: 2, size: 20, totalElements: 0, hasNext: false });
     });
 
     it.each([

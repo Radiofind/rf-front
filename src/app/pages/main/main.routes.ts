@@ -45,6 +45,12 @@ export const MAIN_ROUTES: Routes = [
       import('./overview-page/overview-page.component').then((c) => c.OverviewPageComponent),
   },
   {
+    path: Links.FOLLOWERS_URL,
+    canActivate: [userOnlyGuard],
+    loadComponent: () =>
+      import('./followers-page/followers-page.component').then((c) => c.FollowersPageComponent),
+  },
+  {
     path: Links.MEDIA_LIBRARY_URL,
     canActivate: [userOnlyGuard],
     loadComponent: () =>
