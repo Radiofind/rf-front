@@ -57,6 +57,7 @@ export const RU_TRANSLATIONS: Translations = {
     collapse: 'Свернуть меню',
     expand: 'Развернуть меню',
     openAccountSettings: 'Открыть настройки аккаунта',
+    overview: 'Обзор',
     mediaLibrary: 'Медиатека',
     uploadTrack: 'Загрузить трек',
     myUploads: 'Мои загрузки',
@@ -384,6 +385,21 @@ export const RU_TRANSLATIONS: Translations = {
       loadFailedTitle: 'Не удалось загрузить ваши треки',
       loadFailedDescription: 'Проверьте подключение и попробуйте ещё раз.',
       retry: 'Повторить',
+    },
+  },
+  overview: {
+    title: 'Обзор',
+    subtitle: 'Все опубликованные треки Radiofind в одном месте.',
+    searchPlaceholder: 'Поиск по всем трекам...',
+    pagination: 'Страницы обзора',
+    radioModeHint: 'Включён режим радио. Отключите его в настройках, чтобы слушать треки здесь.',
+    actions: {
+      addToLibrary: 'Добавить в библиотеку',
+    },
+    empty: {
+      emptyTitle: 'Опубликованных треков пока нет',
+      emptyDescription: 'Опубликованные треки появятся здесь, как только модераторы их одобрят.',
+      loadFailedTitle: 'Не удалось загрузить треки',
     },
   },
   mediaLibrary: {
@@ -1393,6 +1409,7 @@ export const RU_TRANSLATIONS: Translations = {
   },
   messages: {
     accountDeleted: 'Ваш аккаунт удалён',
+    trackAddedToLibrary: 'Трек добавлен в вашу библиотеку',
     trackRemovedFromLibrary: 'Трек удалён из медиатеки',
     trackReported: 'Спасибо! Жалоба отправлена модераторам.',
     trackAlreadyReported: 'Вы уже жаловались на этот трек',

@@ -1,0 +1,9 @@
+@use '../track-list-page';
+
+:host {
+  display: block;
+}
+
+.overview {
+  @include track-list-page.layout;
+}

@@ -203,7 +203,7 @@ describe('AudioPlayerComponent', () => {
     expect(openModal).toHaveBeenCalledExactlyOnceWith(
       TrackDetailsModalComponent,
       expect.objectContaining({
-        data: { trackId: 1, isEditing: false, source: TrackDetailsSourceEnum.PLAYER },
+        data: { trackId: 1, isEditing: false, source: TrackDetailsSourceEnum.LISTENER },
       }),
     );
   });

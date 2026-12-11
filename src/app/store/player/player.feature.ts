@@ -8,6 +8,7 @@ import { GeneralSettingsPageActions } from '../ui/general-settings-page.actions'
 import { MainLayoutActions } from '../ui/main-layout.actions';
 import { MyUploadsPageActions } from '../ui/my-uploads-page.actions';
 import { MediaLibraryPageActions } from '../ui/media-library-page.actions';
+import { OverviewPageActions } from '../ui/overview-page.actions';
 import { PublicProfilePageActions } from '../ui/public-profile-page.actions';
 import { MyUploadsApiActions } from '../my-uploads/my-uploads.actions';
 import { SettingsApiActions } from '../settings/settings.actions';
@@ -108,6 +109,7 @@ export const playerFeature = createFeature({
       PlayerActions.queueStarted,
       MyUploadsPageActions.trackPlayed,
       MediaLibraryPageActions.trackPlayed,
+      OverviewPageActions.trackPlayed,
       PublicProfilePageActions.trackPlayed,
       (
         state: IPlayerState,
@@ -134,6 +136,7 @@ export const playerFeature = createFeature({
       AudioPlayerActions.playToggled,
       MyUploadsPageActions.playbackToggled,
       MediaLibraryPageActions.playbackToggled,
+      OverviewPageActions.playbackToggled,
       PublicProfilePageActions.playbackToggled,
       (state: IPlayerState): IPlayerState =>
         state.queue.length > Constants.ZERO ? { ...state, isPlaying: !state.isPlaying } : state,
@@ -193,6 +196,7 @@ export const playerFeature = createFeature({
       };
     }),
     on(
+      PlayerApiActions.likeSaved,
       PlayerApiActions.likeFailed,
       (
         state: IPlayerState,

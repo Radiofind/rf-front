@@ -1,0 +1,39 @@
+@switch (kind()) {
+  @case (kinds.EMPTY_CATALOG) {
+    <div class="no-match">
+      <app-empty-state
+        emptyIconClass="bx bx-compass"
+        [emptyTitle]="'overview.empty.emptyTitle' | translate"
+        [emptyDescription]="'overview.empty.emptyDescription' | translate"
+      />
+    </div>
+  }
+
+  @case (kinds.NO_SEARCH_MATCH) {
+    <div class="no-match">
+      <app-empty-state
+        emptyIconClass="bx bx-search-x"
+        [emptyTitle]="'myUploads.empty.noSearchTitle' | translate: { query: search().trim() }"
+        [emptyDescription]="'myUploads.empty.noSearchDescription' | translate"
+      />
+      <button class="no-match__action" type="button" (click)="resetClicked.emit()">
+        <i class="bx bx-x" aria-hidden="true"></i>
+        <span>{{ 'mediaLibrary.empty.clearSearch' | translate }}</span>
+      </button>
+    </div>
+  }
+
+  @case (kinds.LOAD_FAILED) {
+    <div class="no-match" role="alert">
+      <app-empty-state
+        emptyIconClass="bx bx-alert-circle"
+        [emptyTitle]="'overview.empty.loadFailedTitle' | translate"
+        [emptyDescription]="'myUploads.empty.loadFailedDescription' | translate"
+      />
+      <button class="no-match__action" type="button" (click)="retryClicked.emit()">
+        <i class="bx bx-refresh-cw" aria-hidden="true"></i>
+        <span>{{ 'myUploads.empty.retry' | translate }}</span>
+      </button>
+    </div>
+  }
+}

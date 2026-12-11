@@ -193,7 +193,7 @@ export class AudioPlayerComponent {
         title: TRACK_ACTION_OPTIONS[TrackActionEnum.DETAILS].label,
         iconClass: TRACK_ACTION_OPTIONS[TrackActionEnum.DETAILS].iconClass,
         size: ModalSizeEnum.LARGE,
-        data: { trackId: track.id, isEditing: false, source: TrackDetailsSourceEnum.PLAYER },
+        data: { trackId: track.id, isEditing: false, source: TrackDetailsSourceEnum.LISTENER },
       },
     );
   }

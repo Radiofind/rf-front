@@ -59,6 +59,7 @@ export const ES_TRANSLATIONS: Translations = {
     collapse: 'Contraer menú',
     expand: 'Expandir menú',
     openAccountSettings: 'Abrir ajustes de la cuenta',
+    overview: 'Resumen',
     mediaLibrary: 'Biblioteca multimedia',
     uploadTrack: 'Subir tema',
     myUploads: 'Mis subidas',
@@ -389,6 +390,23 @@ export const ES_TRANSLATIONS: Translations = {
       loadFailedTitle: 'No pudimos cargar tus subidas',
       loadFailedDescription: 'Comprueba tu conexión e inténtalo de nuevo.',
       retry: 'Reintentar',
+    },
+  },
+  overview: {
+    title: 'Resumen',
+    subtitle: 'Todas las pistas publicadas en Radiofind, en un solo lugar.',
+    searchPlaceholder: 'Buscar en todas las pistas...',
+    pagination: 'Páginas del resumen',
+    radioModeHint:
+      'El modo radio está activado. Desactívalo en Ajustes para escuchar las pistas aquí.',
+    actions: {
+      addToLibrary: 'Añadir a la biblioteca',
+    },
+    empty: {
+      emptyTitle: 'Todavía no hay pistas publicadas',
+      emptyDescription:
+        'Las pistas publicadas aparecen aquí en cuanto los moderadores las aprueban.',
+      loadFailedTitle: 'No pudimos cargar las pistas',
     },
   },
   mediaLibrary: {
@@ -1402,6 +1420,7 @@ export const ES_TRANSLATIONS: Translations = {
   },
   messages: {
     accountDeleted: 'Tu cuenta ha sido eliminada',
+    trackAddedToLibrary: 'Pista añadida a tu biblioteca',
     trackRemovedFromLibrary: 'Pista quitada de tu biblioteca',
     trackReported: '¡Gracias! Tu denuncia se envió a nuestros moderadores.',
     trackAlreadyReported: 'Ya denunciaste esta pista',

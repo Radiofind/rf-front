@@ -39,6 +39,12 @@ export const MAIN_ROUTES: Routes = [
       ),
   },
   {
+    path: Links.OVERVIEW_URL,
+    canActivate: [userOnlyGuard],
+    loadComponent: () =>
+      import('./overview-page/overview-page.component').then((c) => c.OverviewPageComponent),
+  },
+  {
     path: Links.MEDIA_LIBRARY_URL,
     canActivate: [userOnlyGuard],
     loadComponent: () =>

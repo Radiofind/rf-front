@@ -107,7 +107,7 @@ describe('TrackDetailsModalComponent', () => {
       false,
       vi.fn(),
       vi.fn(),
-      TrackDetailsSourceEnum.PLAYER,
+      TrackDetailsSourceEnum.LISTENER,
     );
 
     expect(element(fixture).querySelector('.details__title')?.textContent.trim()).toBe(

@@ -4,7 +4,7 @@ const DB_CONTAINER: string = process.env['E2E_DB_CONTAINER'] ?? 'radiofind-db-1'
 
 const DB_NAME: string = process.env['E2E_DB_NAME'] ?? 'radiofind';
 
-export const approveTrack = (trackId: number): void => {
+const setTrackStatus = (trackId: number, status: 'APPROVED' | 'REJECTED'): void => {
   if (!Number.isInteger(trackId)) {
     throw new Error(`invalid track id ${String(trackId)}`);
   }
@@ -18,8 +18,16 @@ export const approveTrack = (trackId: number): void => {
     '-d',
     DB_NAME,
     '-c',
-    `UPDATE tracks SET status = 'APPROVED' WHERE id = ${String(trackId)}`,
+    `UPDATE tracks SET status = '${status}' WHERE id = ${String(trackId)}`,
   ]);
+};
+
+export const approveTrack = (trackId: number): void => {
+  setTrackStatus(trackId, 'APPROVED');
+};
+
+export const rejectTrack = (trackId: number): void => {
+  setTrackStatus(trackId, 'REJECTED');
 };
 
 const TEST_EMAIL: RegExp = /^e2e-[a-z0-9-]+@example\.com$/;

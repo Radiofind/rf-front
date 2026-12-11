@@ -1,0 +1,71 @@
+<section class="overview" aria-labelledby="overview-title">
+  <header class="overview__header">
+    <span class="overview__header-icon" aria-hidden="true">
+      <i class="bx bx-compass"></i>
+    </span>
+
+    <div class="overview__heading">
+      <h1 class="overview__title" id="overview-title">
+        {{ 'overview.title' | translate }}
+      </h1>
+      <p class="overview__subtitle">{{ 'overview.subtitle' | translate }}</p>
+    </div>
+  </header>
+
+  @if (hasToolbar()) {
+    <div class="overview__toolbar">
+      <app-tracks-search
+        [value]="search()"
+        [placeholder]="'overview.searchPlaceholder' | translate"
+        (searchChanged)="onSearch($event)"
+      />
+    </div>
+  }
+
+  <div class="overview__card">
+    @if (emptyState(); as kind) {
+      <app-overview-empty-state
+        [kind]="kind"
+        [search]="search()"
+        (resetClicked)="onSearchReset()"
+        (retryClicked)="onRetry()"
+      />
+    } @else if (isFirstLoad()) {
+      <app-tracks-skeleton />
+    } @else if (tracks(); as tracks) {
+      <app-tracks-table
+        [tracks]="tracks"
+        [config]="tableConfig"
+        [activeSort]="sort()"
+        [direction]="direction()"
+        [currentTrackId]="currentTrackId()"
+        [isPlaying]="isPlaying()"
+        [canPlay]="canPlay()"
+        [isLoading]="isLoading()"
+        (playToggled)="onPlayToggle($event)"
+        (sortSelected)="onSortSelect($event)"
+        (actionSelected)="onTrackAction($event)"
+      />
+
+      <app-tracks-pagination
+        [label]="'overview.pagination' | translate"
+        [page]="page()"
+        [totalPages]="totalPages()"
+        [visiblePages]="visiblePages()"
+        [rangeStart]="rangeStart()"
+        [rangeEnd]="rangeEnd()"
+        [totalElements]="totalElements()"
+        [pageSize]="pageSize()"
+        (pageSelected)="onPageSelect($event)"
+        (pageSizeSelected)="onPageSizeSelect($event)"
+      />
+    }
+  </div>
+
+  @if (!canPlay() && tracks()?.length) {
+    <p class="overview__radio-hint" role="note">
+      <i class="bx bx-broadcast" aria-hidden="true"></i>
+      {{ 'overview.radioModeHint' | translate }}
+    </p>
+  }
+</section>

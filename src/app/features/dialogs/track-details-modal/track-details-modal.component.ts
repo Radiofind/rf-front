@@ -81,7 +81,7 @@ export class TrackDetailsModalComponent {
     [TrackDetailsSourceEnum.OWN]: (trackId: number) => this.trackService.getDetails(trackId),
     [TrackDetailsSourceEnum.LIBRARY]: (trackId: number) =>
       this.trackService.getLibraryDetails(trackId),
-    [TrackDetailsSourceEnum.PLAYER]: (trackId: number) =>
+    [TrackDetailsSourceEnum.LISTENER]: (trackId: number) =>
       this.trackService.getListenerDetails(trackId),
   };
 

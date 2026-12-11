@@ -10,6 +10,7 @@ import {
 } from '../../features/constants/my-uploads.constant';
 import { SortDirectionEnum } from '../../core/enums/sort-direction.enum';
 import { PlayerApiActions } from '../player/player.actions';
+import { withSavedLike } from '../shared/saved-like';
 import { totalPages, visiblePages } from '../../shared/helpers/pagination/pagination.helpers';
 import { MainLayoutActions } from '../ui/main-layout.actions';
 import { MyUploadsPageActions } from '../ui/my-uploads-page.actions';
@@ -53,21 +54,6 @@ function nextDirection(state: IMyUploadsState, sort: OwnTracksSortEnum): SortDir
   }
 
   return state.direction === SortDirectionEnum.ASC ? SortDirectionEnum.DESC : SortDirectionEnum.ASC;
-}
-
-function withSavedLike(track: ITrack, trackId: number, liked: boolean): ITrack {
-  if (track.id !== trackId || track.liked === liked) {
-    return track;
-  }
-
-  return {
-    ...track,
-    liked: liked,
-    likesCount: Math.max(
-      track.likesCount + (liked ? Constants.ONE : -Constants.ONE),
-      Constants.ZERO,
-    ),
-  };
 }
 
 function loading(state: IMyUploadsState, changes: Partial<IMyUploadsState>): IMyUploadsState {

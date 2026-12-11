@@ -53,6 +53,12 @@ describe('TrackService', () => {
       (service: TrackService) => service.getOwnTracks({ page: 0 } as never),
     ],
     [
+      'a page of the published tracks',
+      'getCatalog',
+      [{ page: 2 }],
+      (service: TrackService) => service.getCatalog({ page: 2 } as never),
+    ],
+    [
       'a page of the library',
       'getLibrary',
       [{ page: 1 }],
