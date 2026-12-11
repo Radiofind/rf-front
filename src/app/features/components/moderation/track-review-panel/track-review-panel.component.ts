@@ -35,6 +35,7 @@ import {
   REVIEW_FLAG_LABELS,
 } from '../../../constants/moderation.constant';
 import { ReviewAudioComponent } from '../review-audio/review-audio.component';
+import { SvgIconComponent } from '../../../../shared/components/svg-icon/svg-icon.component';
 
 import type { InputSignal, OutputEmitterRef, Signal, WritableSignal } from '@angular/core';
 import type { RejectionReasonEnum } from '../../../../core/enums/rejection-reason.enum';
@@ -53,6 +54,7 @@ import type {
   templateUrl: './track-review-panel.component.html',
   styleUrl: './track-review-panel.component.scss',
   imports: [
+    SvgIconComponent,
     RouterLink,
     ButtonComponent,
     InputFieldComponent,
@@ -162,7 +164,7 @@ export class TrackReviewPanelComponent {
         RejectTrackModalComponent,
         {
           title: this.isPublished() ? 'moderation.actions.unpublish' : 'moderation.actions.reject',
-          iconClass: 'bx bx-message-x',
+          icon: 'bx-message-x',
           size: ModalSizeEnum.MEDIUM,
           data: {
             title: details.title,

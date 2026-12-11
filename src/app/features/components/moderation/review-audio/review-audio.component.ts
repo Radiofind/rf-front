@@ -2,14 +2,16 @@ import { Component, computed, input, signal, viewChild } from '@angular/core';
 import { Constants } from '../../../../core/constants/constants';
 import { formatPlaybackTime } from '../../../../shared/helpers/player/player.helpers';
 import { TranslatePipe } from '../../../../shared/pipes/translate/translate.pipe';
+import { SvgIconComponent } from '../../../../shared/components/svg-icon/svg-icon.component';
 
 import type { ElementRef, InputSignal, Signal, WritableSignal } from '@angular/core';
+import type { IconName } from '../../../../core/types/icon-name.type';
 
 @Component({
   selector: 'app-review-audio',
   templateUrl: './review-audio.component.html',
   styleUrl: './review-audio.component.scss',
-  imports: [TranslatePipe],
+  imports: [SvgIconComponent, TranslatePipe],
 })
 export class ReviewAudioComponent {
   private readonly audio: Signal<ElementRef<HTMLAudioElement>> =
@@ -21,9 +23,9 @@ export class ReviewAudioComponent {
 
   public readonly durationSeconds: InputSignal<number | null> = input<number | null>(null);
 
-  protected readonly playIconClass: string = Constants.PLAYER_PLAY_ICON_CLASS;
+  protected readonly playIcon: IconName = Constants.PLAYER_PLAY_ICON;
 
-  protected readonly pauseIconClass: string = Constants.PLAYER_PAUSE_ICON_CLASS;
+  protected readonly pauseIcon: IconName = Constants.PLAYER_PAUSE_ICON;
 
   protected readonly isPlaying: WritableSignal<boolean> = signal<boolean>(false);
 

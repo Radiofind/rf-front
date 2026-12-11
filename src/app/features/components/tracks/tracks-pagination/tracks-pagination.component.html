@@ -28,7 +28,7 @@
     [attr.aria-label]="'myUploads.previousPage' | translate"
     (click)="onPageSelect(page() - 1)"
   >
-    <i class="bx bx-chevron-left" aria-hidden="true"></i>
+    <i appIcon="bx-chevron-left" aria-hidden="true"></i>
   </button>
 
   @for (pageIndex of visiblePages(); track pageIndex) {
@@ -51,6 +51,6 @@
     [attr.aria-label]="'myUploads.nextPage' | translate"
     (click)="onPageSelect(page() + 1)"
   >
-    <i class="bx bx-chevron-right" aria-hidden="true"></i>
+    <i appIcon="bx-chevron-right" aria-hidden="true"></i>
   </button>
 </nav>

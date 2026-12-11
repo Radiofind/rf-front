@@ -86,7 +86,7 @@
                   class="moderation-table__image moderation-table__image--placeholder"
                   aria-hidden="true"
                 >
-                  <i class="bx bx-music"></i>
+                  <i appIcon="bx-music"></i>
                 </span>
               }
             </span>
@@ -148,6 +148,6 @@
     (click)="sortSelected.emit(sort)"
   >
     <span>{{ label | translate }}</span>
-    <i class="moderation-table__sort-icon" [class]="sortIconClass(sort)" aria-hidden="true"></i>
+    <i class="moderation-table__sort-icon" [appIcon]="sortIcon(sort)" aria-hidden="true"></i>
   </button>
 </ng-template>

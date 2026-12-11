@@ -3,7 +3,6 @@ import { TestBed } from '@angular/core/testing';
 import { PLATFORM_ID } from '@angular/core';
 import { SnackbarContainerComponent } from './snackbar-container.component';
 import { SnackbarService } from '../../services/snackbar-service/snackbar.service';
-import { Constants } from '../../../core/constants/constants';
 
 import type { ComponentFixture } from '@angular/core/testing';
 
@@ -58,8 +57,8 @@ describe('SnackbarContainerComponent', () => {
     await fixture.whenStable();
 
     expect(fixture.nativeElement.querySelector('.snackbar').classList).toContain('snackbar--error');
-    expect(fixture.nativeElement.querySelector('.snackbar__icon i').className).toBe(
-      Constants.SNACKBAR_ERROR_ICON_CLASS,
+    expect(fixture.nativeElement.querySelector('.snackbar__icon use').getAttribute('href')).toMatch(
+      /#bx-x-circle$/,
     );
   });
 

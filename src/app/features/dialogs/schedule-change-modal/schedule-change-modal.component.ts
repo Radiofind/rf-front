@@ -21,6 +21,7 @@ import {
   SCHEDULE_CHANGE_COMMENT_ROWS,
   SCHEDULE_CHANGE_HOURS,
 } from '../../constants/my-uploads.constant';
+import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.component';
 
 import type { ResourceRef, Signal, WritableSignal } from '@angular/core';
 import type { FieldTree } from '@angular/forms/signals';
@@ -33,6 +34,7 @@ import type { ITrackDialogData } from '../../models/track-dialog.model';
 @Component({
   selector: 'app-schedule-change-modal',
   imports: [
+    SvgIconComponent,
     FormRoot,
     FormField,
     ButtonComponent,

@@ -82,7 +82,7 @@ describe('TrackActionsService', () => {
         messageParams: { title: 'Midnight Dreams' },
         isDanger: true,
       }),
-      { title: 'myUploads.actions.delete', iconClass: 'bx bx-trash' },
+      { title: 'myUploads.actions.delete', icon: 'bx-trash' },
     );
   });
 

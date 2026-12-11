@@ -13,6 +13,7 @@ import { TranslatePipe } from '../../../shared/pipes/translate/translate.pipe';
 import { ModalService } from '../../../shared/services/modal-service/modal.service';
 import { moderationReportsFeature } from '../../../store/moderation-reports/moderation-reports.feature';
 import { ModerationReportsPageActions } from '../../../store/ui/moderation-reports-page.actions';
+import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.component';
 
 import type { OnInit, Signal } from '@angular/core';
 import type { IModerationReport } from '../../../core/models/moderation.model';
@@ -23,6 +24,7 @@ import type { IReportStatusTab } from '../../../features/models/moderation-view.
   templateUrl: './moderation-reports-page.component.html',
   styleUrl: './moderation-reports-page.component.scss',
   imports: [
+    SvgIconComponent,
     ModerationReportsTableComponent,
     TracksPaginationComponent,
     TracksSkeletonComponent,
@@ -117,7 +119,7 @@ export class ModerationReportsPageComponent implements OnInit {
           confirmText: 'moderationReports.actions.dismiss',
           messageParams: { title: report.track.title },
         },
-        { title: 'moderationReports.dismissTitle', iconClass: 'bx bx-x-circle' },
+        { title: 'moderationReports.dismissTitle', icon: 'bx-x-circle' },
       )
       .pipe(filter(Boolean), takeUntilDestroyed(this.destroyRef))
       .subscribe(() => {

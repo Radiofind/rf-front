@@ -6,6 +6,7 @@ import { TrackReportStatusEnum } from '../../../../core/enums/track-report-statu
 import { REPORT_REASON_LABELS } from '../../../constants/moderation.constant';
 import { DateTimePipe } from '../../../../shared/pipes/date-time/date-time.pipe';
 import { TranslatePipe } from '../../../../shared/pipes/translate/translate.pipe';
+import { SvgIconComponent } from '../../../../shared/components/svg-icon/svg-icon.component';
 
 import type { InputSignal, OutputEmitterRef } from '@angular/core';
 import type { Params } from '@angular/router';
@@ -17,7 +18,7 @@ import type { TranslationKey } from '../../../../core/types/translation.type';
   selector: 'app-moderation-reports-table',
   templateUrl: './moderation-reports-table.component.html',
   styleUrl: './moderation-reports-table.component.scss',
-  imports: [RouterLink, DateTimePipe, TranslatePipe],
+  imports: [SvgIconComponent, RouterLink, DateTimePipe, TranslatePipe],
 })
 export class ModerationReportsTableComponent {
   public readonly reports: InputSignal<readonly IModerationReport[]> =

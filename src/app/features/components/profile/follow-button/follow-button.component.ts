@@ -1,5 +1,6 @@
 import { Component, computed, input, output } from '@angular/core';
 import { TranslatePipe } from '../../../../shared/pipes/translate/translate.pipe';
+import { SvgIconComponent } from '../../../../shared/components/svg-icon/svg-icon.component';
 
 import type { InputSignal, OutputEmitterRef, Signal } from '@angular/core';
 import type { TranslationKey } from '../../../../core/types/translation.type';
@@ -8,7 +9,7 @@ import type { TranslationKey } from '../../../../core/types/translation.type';
   selector: 'app-follow-button',
   templateUrl: './follow-button.component.html',
   styleUrl: './follow-button.component.scss',
-  imports: [TranslatePipe],
+  imports: [SvgIconComponent, TranslatePipe],
 })
 export class FollowButtonComponent {
   public readonly name: InputSignal<string> = input.required<string>();

@@ -3,6 +3,7 @@ import { Constants } from '../../../../core/constants/constants';
 import { SelectFieldComponent } from '../../../../shared/components/select-field/select-field.component';
 import { TranslatePipe } from '../../../../shared/pipes/translate/translate.pipe';
 import { UPLOADS_PAGE_SIZE_OPTIONS } from '../../../constants/my-uploads.constant';
+import { SvgIconComponent } from '../../../../shared/components/svg-icon/svg-icon.component';
 
 import type { InputSignal, OutputEmitterRef } from '@angular/core';
 import type { ISelectOption } from '../../../../shared/models/select-option.model';
@@ -11,7 +12,7 @@ import type { ISelectOption } from '../../../../shared/models/select-option.mode
   selector: 'app-tracks-pagination',
   templateUrl: './tracks-pagination.component.html',
   styleUrl: './tracks-pagination.component.scss',
-  imports: [SelectFieldComponent, TranslatePipe],
+  imports: [SvgIconComponent, SelectFieldComponent, TranslatePipe],
 })
 export class TracksPaginationComponent {
   public readonly label: InputSignal<string> = input.required<string>();

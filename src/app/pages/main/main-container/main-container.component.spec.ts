@@ -99,7 +99,7 @@ describe('MainContainerComponent', () => {
     Array.from<HTMLButtonElement>(
       (fixture.nativeElement as HTMLElement).querySelectorAll('.header-action'),
     )
-      .find((button) => button.querySelector('.bx-bell'))!
+      .find((button) => button.querySelector('use[href$="#bx-bell"]'))!
       .click();
     await fixture.whenStable();
     document.querySelector('.cdk-overlay-container')?.remove();

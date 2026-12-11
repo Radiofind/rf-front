@@ -5,7 +5,7 @@
         <img class="hero__avatar-photo" [src]="avatarUrl" [alt]="'common.userAvatar' | translate" />
       } @else {
         <div class="hero__avatar-image">
-          <i class="bxf bx-user"></i>
+          <i appIcon="bxf-user"></i>
         </div>
       }
     </div>
@@ -19,7 +19,7 @@
         aria-haspopup="dialog"
         (click)="onAvatarEdit()"
       >
-        <i class="bx bx-pencil"></i>
+        <i appIcon="bx-pencil"></i>
       </button>
     }
   </div>
@@ -29,7 +29,8 @@
       <h1 class="hero__name">{{ userFullName() }}</h1>
       @if (verified()) {
         <i
-          class="hero__verified bxf bx-badge-check"
+          appIcon="bxf-badge-check"
+          class="hero__verified"
           [title]="'profile.verifiedArtist' | translate"
         ></i>
       }
@@ -61,7 +62,7 @@
               [attr.aria-label]="link.label"
               [title]="link.label"
             >
-              <i [class]="link.iconClass" aria-hidden="true"></i>
+              <i [appIcon]="link.icon" aria-hidden="true"></i>
             </a>
           </li>
         }
@@ -77,7 +78,7 @@
         [attr.aria-label]="'profile.editProfile' | translate"
         (click)="onProfileEdit()"
       >
-        <i class="bx bx-pencil"></i>
+        <i appIcon="bx-pencil"></i>
         <span>{{ 'profile.editProfile' | translate }}</span>
       </button>
     }

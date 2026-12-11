@@ -1,12 +1,12 @@
 <section class="faq-page" aria-labelledby="faq-page-title">
   <a class="faq-page__back" [routerLink]="supportLink">
-    <i class="bx bx-chevron-left" aria-hidden="true"></i>
+    <i appIcon="bx-chevron-left" aria-hidden="true"></i>
     <span class="faq-page__back-text">{{ 'support.faq.back' | translate }}</span>
   </a>
 
   <header class="faq-page__header">
     <span class="faq-page__header-icon" aria-hidden="true">
-      <i class="bx bx-book-open"></i>
+      <i appIcon="bx-book-open"></i>
     </span>
     <div class="faq-page__heading">
       <h1 class="faq-page__title" id="faq-page-title">{{ 'support.faq.pageTitle' | translate }}</h1>
@@ -50,13 +50,13 @@
   } @empty {
     <div class="faq-page__empty">
       <app-empty-state
-        emptyIconClass="bx bx-search-x"
+        emptyIcon="bx-search-x"
         [emptyTitle]="'support.faq.noResultsTitle' | translate: { query: search().trim() }"
         [emptyDescription]="'support.faq.noResultsDescription' | translate"
       />
       <app-button
         additionalClass="button--secondary button--compact"
-        contentIconClass="bx bx-x"
+        contentIcon="bx-x"
         [contentText]="'support.faq.clearSearch' | translate"
         (clickAction)="onSearch('')"
       />
@@ -64,14 +64,14 @@
   }
 
   <aside class="faq-page__help">
-    <i class="bx bx-envelope faq-page__help-icon" aria-hidden="true"></i>
+    <i appIcon="bx-envelope" class="faq-page__help-icon" aria-hidden="true"></i>
     <div class="faq-page__help-text">
       <h2 class="faq-page__help-title">{{ 'support.faq.stillNeedHelpTitle' | translate }}</h2>
       <p>{{ 'support.faq.stillNeedHelpDescription' | translate }}</p>
     </div>
     <app-button
       class="faq-page__help-action"
-      contentIconClass="bx bx-send"
+      contentIcon="bx-send"
       [contentText]="'support.contact.sendMessage' | translate"
       (clickAction)="onSendMessage()"
     />

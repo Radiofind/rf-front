@@ -6,7 +6,7 @@
   [attr.aria-label]="'myUploads.moreActions' | translate: { title: trackTitle() }"
   [title]="'myUploads.columns.actions' | translate"
 >
-  <i class="bx bx-dots-horizontal-rounded" aria-hidden="true"></i>
+  <i appIcon="bx-dots-horizontal-rounded" aria-hidden="true"></i>
 </button>
 
 <ng-template #menu>
@@ -26,7 +26,7 @@
         [class.actions__item--danger]="option.isDanger"
         (cdkMenuItemTriggered)="actionSelected.emit(option.action)"
       >
-        <i class="actions__icon" [class]="option.iconClass" aria-hidden="true"></i>
+        <i class="actions__icon" [appIcon]="option.icon" aria-hidden="true"></i>
         <span>{{ option.label | translate }}</span>
       </button>
     }

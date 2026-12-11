@@ -12,6 +12,7 @@ import {
   AVATAR_MAX_SIZE_MB,
   AVATAR_MESSAGES,
 } from '../../constants/avatar.constant';
+import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.component';
 
 import type { Signal, WritableSignal } from '@angular/core';
 import type { TranslationKey } from '../../../core/types/translation.type';
@@ -20,7 +21,7 @@ import { Constants } from '../../../core/constants/constants';
 
 @Component({
   selector: 'app-avatar-modal',
-  imports: [ButtonComponent, TranslatePipe],
+  imports: [SvgIconComponent, ButtonComponent, TranslatePipe],
   templateUrl: './avatar-modal.component.html',
   styleUrl: './avatar-modal.component.scss',
 })

@@ -62,7 +62,7 @@ export class OverviewTrackActionsService {
       TrackDetailsModalComponent,
       {
         title: TRACK_ACTION_OPTIONS[TrackActionEnum.DETAILS].label,
-        iconClass: TRACK_ACTION_OPTIONS[TrackActionEnum.DETAILS].iconClass,
+        icon: TRACK_ACTION_OPTIONS[TrackActionEnum.DETAILS].icon,
         size: ModalSizeEnum.LARGE,
         data: { trackId: track.id, isEditing: false, source: TrackDetailsSourceEnum.LISTENER },
       },
@@ -73,7 +73,7 @@ export class OverviewTrackActionsService {
     this.modalService
       .open<boolean, ITrackReportDialogData, ReportTrackModalComponent>(ReportTrackModalComponent, {
         title: TRACK_ACTION_OPTIONS[TrackActionEnum.REPORT].label,
-        iconClass: TRACK_ACTION_OPTIONS[TrackActionEnum.REPORT].iconClass,
+        icon: TRACK_ACTION_OPTIONS[TrackActionEnum.REPORT].icon,
         size: ModalSizeEnum.MEDIUM,
         data: { trackId: track.id, title: track.title, artistName: track.artistName },
       })

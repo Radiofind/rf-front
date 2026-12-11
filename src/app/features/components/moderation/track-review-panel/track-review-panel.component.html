@@ -9,7 +9,7 @@
       [attr.aria-label]="'moderation.review.close' | translate"
       (click)="closed.emit()"
     >
-      <i class="bx bx-x" aria-hidden="true"></i>
+      <i appIcon="bx-x" aria-hidden="true"></i>
     </button>
   </header>
 
@@ -21,7 +21,7 @@
             <img class="review__image" [src]="track.coverUrl" alt="" />
           } @else {
             <span class="review__image review__image--placeholder" aria-hidden="true">
-              <i class="bx bx-music"></i>
+              <i appIcon="bx-music"></i>
             </span>
           }
         </span>
@@ -49,14 +49,13 @@
 
       <dl class="review__facts">
         <dt class="review__term">
-          <i class="bx bx-calendar" aria-hidden="true"></i
+          <i appIcon="bx-calendar" aria-hidden="true"></i
           >{{ 'moderation.review.uploaded' | translate }}
         </dt>
         <dd class="review__value">{{ track.createdAt | dateTime }}</dd>
 
         <dt class="review__term">
-          <i class="bx bx-user" aria-hidden="true"></i
-          >{{ 'moderation.review.uploader' | translate }}
+          <i appIcon="bx-user" aria-hidden="true"></i>{{ 'moderation.review.uploader' | translate }}
         </dt>
         <dd class="review__value">
           <a class="review__link" [routerLink]="profileLink(track.uploaderPublicId)">{{
@@ -65,7 +64,7 @@
         </dd>
 
         <dt class="review__term">
-          <i class="bx bx-waveform" aria-hidden="true"></i
+          <i appIcon="bx-waveform" aria-hidden="true"></i
           >{{ 'moderation.review.format' | translate }}
         </dt>
         <dd class="review__value">
@@ -73,7 +72,7 @@
         </dd>
 
         <dt class="review__term">
-          <i class="bx bx-hard-drive" aria-hidden="true"></i
+          <i appIcon="bx-hard-drive" aria-hidden="true"></i
           >{{ 'moderation.review.size' | translate }}
         </dt>
         <dd class="review__value">{{ fileSize(track.audioSizeBytes) }}</dd>
@@ -88,7 +87,7 @@
 
       @if (track.flags.length) {
         <section class="review__alert" role="note">
-          <i class="bx bx-alert-triangle" aria-hidden="true"></i>
+          <i appIcon="bx-alert-triangle" aria-hidden="true"></i>
           <div>
             <h4 class="review__subheading">{{ 'moderation.review.flagsTitle' | translate }}</h4>
             <ul class="review__flags">
@@ -112,7 +111,7 @@
 
       @if (track.openReports) {
         <a class="review__alert review__alert--link" [routerLink]="reportsLink">
-          <i class="bx bx-flag" aria-hidden="true"></i>
+          <i appIcon="bx-flag" aria-hidden="true"></i>
           {{ 'moderation.review.openReports' | translate: { count: track.openReports } }}
         </a>
       }
@@ -155,7 +154,7 @@
             @if (canApprove()) {
               <app-button
                 additionalClass="button--approve"
-                contentIconClass="bx bx-check"
+                contentIcon="bx-check"
                 [contentText]="'moderation.actions.approve' | translate"
                 [disabled]="isDeciding() || isCommentTooLong()"
                 (clickAction)="onApprove()"
@@ -163,7 +162,7 @@
             }
             <app-button
               additionalClass="button--danger-outline"
-              contentIconClass="bx bx-x"
+              contentIcon="bx-x"
               [contentText]="
                 (isPublished() ? 'moderation.actions.unpublish' : 'moderation.actions.reject')
                   | translate
@@ -175,7 +174,7 @@
         </section>
       } @else {
         <p class="review__note">
-          <i class="bx bx-info-circle" aria-hidden="true"></i>
+          <i appIcon="bx-info-circle" aria-hidden="true"></i>
           {{ 'moderation.review.awaitingResubmission' | translate }}
         </p>
       }
@@ -185,7 +184,7 @@
       <p>{{ 'moderation.review.loadFailed' | translate }}</p>
       <app-button
         additionalClass="button--compact"
-        contentIconClass="bx bx-refresh-cw"
+        contentIcon="bx-refresh-cw"
         [contentText]="'myUploads.empty.retry' | translate"
         (clickAction)="retried.emit()"
       />

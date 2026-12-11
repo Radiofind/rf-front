@@ -2,8 +2,8 @@
   <div class="two-factor__badge">
     <span class="two-factor__ring"></span>
     <span class="two-factor__ring two-factor__ring--outer"></span>
-    <i class="two-factor__shield bx bx-shield"></i>
-    <i class="two-factor__lock bx bx-lock-keyhole"></i>
+    <i appIcon="bx-shield" class="two-factor__shield"></i>
+    <i appIcon="bx-lock-keyhole" class="two-factor__lock"></i>
   </div>
 
   <h2 class="two-factor__title">{{ 'twoFactor.title' | translate }}</h2>
@@ -14,7 +14,7 @@
     <app-input-field
       class="two-factor__code"
       name="two-factor-backup-code"
-      iconClass="bx bx-key"
+      icon="bx-key"
       inputPlaceholder="XXXXX-XXXXX"
       [value]="backupCode()"
       [errors]="codeErrors()"
@@ -45,7 +45,7 @@
 
   <app-button
     buttonType="submit"
-    contentIconClass="bx bx-arrow-right-stroke"
+    contentIcon="bx-arrow-right-stroke"
     [contentText]="'twoFactor.submit' | translate"
     [disabled]="!canVerify()"
   />

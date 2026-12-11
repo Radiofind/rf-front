@@ -22,7 +22,7 @@
             aria-haspopup="dialog"
             [attr.aria-expanded]="notificationsPopover.isOpen()"
           >
-            <i class="bx bx-bell"></i>
+            <i appIcon="bx-bell"></i>
             @if (hasUnreadNotifications()) {
               <span class="header-action-badge"></span>
             }
@@ -33,7 +33,7 @@
               <app-notification-list [notifications]="notifications()" />
             } @else {
               <app-empty-state
-                emptyIconClass="bx bx-bell"
+                emptyIcon="bx-bell"
                 [emptyTitle]="'header.caughtUpTitle' | translate"
                 [emptyDescription]="'header.caughtUpDescription' | translate"
               />
@@ -62,7 +62,7 @@
                 [alt]="'common.userAvatar' | translate"
               />
             } @else {
-              <i class="bxf bx-user"></i>
+              <i appIcon="bxf-user"></i>
             }
             @if (isUserOnline()) {
               <span class="header-profile-status"></span>
@@ -83,7 +83,7 @@
                     role="menuitem"
                     (click)="onProfileMenuItemSelect(item.id); profilePopover.close()"
                   >
-                    <i class="header-menu-item-icon" [class]="item.iconClass"></i>
+                    <i class="header-menu-item-icon" [appIcon]="item.icon"></i>
                     <span class="header-menu-item-label">{{ item.label | translate }}</span>
                   </button>
                 </li>

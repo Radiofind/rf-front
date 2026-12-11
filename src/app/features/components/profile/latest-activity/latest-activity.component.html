@@ -21,7 +21,7 @@
                 />
               } @else {
                 <div class="activity__thumb activity__thumb--placeholder" aria-hidden="true">
-                  <i class="bx bx-music"></i>
+                  <i appIcon="bx-music"></i>
                 </div>
               }
               <div class="activity__info">
@@ -40,13 +40,13 @@
       } @else {
         <div class="activity__empty">
           <app-empty-state
-            emptyIconClass="bx bx-pulse"
+            emptyIcon="bx-pulse"
             [emptyTitle]="'profile.noActivityTitle' | translate"
             [emptyDescription]="'profile.noActivityDescription' | translate"
           />
 
           <button class="activity__cta" type="button" (click)="onUploadFirstTrack()">
-            <i class="bx bx-arrow-up-circle"></i>
+            <i appIcon="bx-arrow-up-circle"></i>
             <span>{{ 'profile.uploadFirstTrack' | translate }}</span>
           </button>
         </div>

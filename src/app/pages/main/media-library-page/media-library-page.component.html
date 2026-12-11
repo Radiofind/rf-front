@@ -1,7 +1,7 @@
 <section class="media-library" aria-labelledby="media-library-title">
   <header class="media-library__header">
     <span class="media-library__header-icon" aria-hidden="true">
-      <i class="bx bx-music-library"></i>
+      <i appIcon="bx-music-library"></i>
     </span>
 
     <div class="media-library__heading">
@@ -64,7 +64,7 @@
 
   @if (!canPlay() && tracks()?.length) {
     <p class="media-library__radio-hint" role="note">
-      <i class="bx bx-broadcast" aria-hidden="true"></i>
+      <i appIcon="bx-broadcast" aria-hidden="true"></i>
       {{ 'mediaLibrary.radioModeHint' | translate }}
     </p>
   }

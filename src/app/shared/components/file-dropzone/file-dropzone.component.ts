@@ -2,6 +2,7 @@ import { Component, computed, effect, input, model, output, signal } from '@angu
 import { Constants } from '../../../core/constants/constants';
 import { TranslatePipe } from '../../pipes/translate/translate.pipe';
 import { TranslateErrorPipe } from '../../pipes/translate-error/translate-error.pipe';
+import { SvgIconComponent } from '../svg-icon/svg-icon.component';
 
 import type {
   InputSignal,
@@ -11,10 +12,11 @@ import type {
   WritableSignal,
 } from '@angular/core';
 import type { FormValueControl, ValidationError } from '@angular/forms/signals';
+import type { IconName } from '../../../core/types/icon-name.type';
 
 @Component({
   selector: 'app-file-dropzone',
-  imports: [TranslatePipe, TranslateErrorPipe],
+  imports: [SvgIconComponent, TranslatePipe, TranslateErrorPipe],
   templateUrl: './file-dropzone.component.html',
   styleUrl: './file-dropzone.component.scss',
 })
@@ -37,7 +39,7 @@ export class FileDropzoneComponent implements FormValueControl<File | null> {
 
   public readonly accept: InputSignal<string> = input<string>(Constants.EMPTY_STRING);
 
-  public readonly iconClass: InputSignal<string | null> = input<string | null>(null);
+  public readonly icon: InputSignal<IconName | null> = input<IconName | null>(null);
 
   public readonly dropzoneTitle: InputSignal<string | null> = input<string | null>(null);
 

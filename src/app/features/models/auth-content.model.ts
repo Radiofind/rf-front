@@ -1,4 +1,5 @@
 import type { TranslationKey } from '../../core/types/translation.type';
+import type { IconName } from '../../core/types/icon-name.type';
 
 export interface IAuthContent {
   title: TranslationKey;
@@ -10,7 +11,7 @@ export interface IAuthContent {
 
 export interface IContentEntity {
   id: string;
-  iconClass: string;
+  icon: IconName;
   contentTitle: TranslationKey;
   overview: TranslationKey;
 }

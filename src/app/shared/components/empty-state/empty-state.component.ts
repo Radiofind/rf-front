@@ -2,6 +2,7 @@ import { Component, input } from '@angular/core';
 import { IconComponent } from '../icon/icon.component';
 
 import type { InputSignal } from '@angular/core';
+import type { IconName } from '../../../core/types/icon-name.type';
 
 @Component({
   selector: 'app-empty-state',
@@ -10,7 +11,7 @@ import type { InputSignal } from '@angular/core';
   styleUrl: './empty-state.component.scss',
 })
 export class EmptyStateComponent {
-  public readonly emptyIconClass: InputSignal<string | null> = input<string | null>(null);
+  public readonly emptyIcon: InputSignal<IconName | null> = input<IconName | null>(null);
 
   public readonly emptyTitle: InputSignal<string | null> = input<string | null>(null);
 

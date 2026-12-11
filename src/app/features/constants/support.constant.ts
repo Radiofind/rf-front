@@ -46,29 +46,29 @@ export const FEATURED_FAQ_ITEMS: readonly IFaqItem[] = [
 ];
 
 export const SUPPORT_TOPICS: readonly ISupportTopic[] = [
-  { id: 'faq', label: 'support.topics.faq', iconClass: 'bx bx-book-open', category: null },
+  { id: 'faq', label: 'support.topics.faq', icon: 'bx-book-open', category: null },
   {
     id: FaqCategoryEnum.PLAYBACK,
     label: 'support.topics.playback',
-    iconClass: 'bx bx-play-circle',
+    icon: 'bx-play-circle',
     category: FaqCategoryEnum.PLAYBACK,
   },
   {
     id: FaqCategoryEnum.UPLOADING,
     label: 'support.topics.uploading',
-    iconClass: 'bx bx-arrow-up-circle',
+    icon: 'bx-arrow-up-circle',
     category: FaqCategoryEnum.UPLOADING,
   },
   {
     id: FaqCategoryEnum.PREMIUM,
     label: 'support.topics.premium',
-    iconClass: 'bx bx-credit-card',
+    icon: 'bx-credit-card',
     category: FaqCategoryEnum.PREMIUM,
   },
   {
     id: FaqCategoryEnum.ACCOUNT,
     label: 'support.topics.other',
-    iconClass: 'bx bx-cog',
+    icon: 'bx-cog',
     category: FaqCategoryEnum.ACCOUNT,
   },
 ];

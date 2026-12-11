@@ -1,7 +1,7 @@
 <form class="upload-track" [formRoot]="uploadTrackForm">
   <header class="upload-track__header">
     <span class="upload-track__header-icon" aria-hidden="true">
-      <i class="bx bx-arrow-up-circle"></i>
+      <i appIcon="bx-arrow-up-circle"></i>
     </span>
 
     <div class="upload-track__heading">
@@ -19,7 +19,7 @@
         <app-file-dropzone
           class="upload-track__dropzone"
           fieldId="upload-track-audio"
-          iconClass="bx bx-arrow-up-circle"
+          icon="bx-arrow-up-circle"
           [accept]="audioAccept()"
           [dropzoneTitle]="'uploadTrack.audioTitle' | translate"
           [dropzoneAction]="'uploadTrack.browse' | translate"
@@ -30,7 +30,7 @@
         <app-file-dropzone
           class="upload-track__dropzone"
           fieldId="upload-track-cover"
-          iconClass="bx bx-image"
+          icon="bx-image"
           [accept]="coverAccept()"
           [hasImagePreview]="true"
           [dropzoneTitle]="'uploadTrack.coverTitle' | translate"
@@ -53,7 +53,7 @@
 
           <app-input-field
             name="artist"
-            trailingIconClass="bx bx-lock"
+            trailingIcon="bx-lock"
             [fieldLabel]="(artistLabel() | translate) + ' *'"
             [fieldHint]="'uploadTrack.artistHint' | translate"
             [value]="artistName()"
@@ -88,7 +88,7 @@
         <app-button
           class="upload-track__action"
           buttonType="submit"
-          contentIconClass="bx bx-arrow-up-circle"
+          contentIcon="bx-arrow-up-circle"
           [contentText]="'uploadTrack.submit' | translate"
           [disabled]="isUploadDisabled()"
         />
@@ -106,7 +106,7 @@
         @for (tip of tips(); track tip.title) {
           <li class="upload-track__tip">
             <span class="upload-track__tip-icon" aria-hidden="true">
-              <i [class]="tip.iconClass"></i>
+              <i [appIcon]="tip.icon"></i>
             </span>
             <div class="upload-track__tip-text">
               <span class="upload-track__tip-title">{{ tip.title | translate }}</span>

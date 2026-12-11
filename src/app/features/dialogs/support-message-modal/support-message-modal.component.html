@@ -1,6 +1,6 @@
 <form class="track-dialog support-message" [formRoot]="messageForm">
   <p class="track-dialog__note">
-    <i class="bx bx-envelope" aria-hidden="true"></i>
+    <i appIcon="bx-envelope" aria-hidden="true"></i>
     {{ 'support.message.intro' | translate: { email: data.email } }}
   </p>
 
@@ -31,7 +31,7 @@
     <app-button
       additionalClass="button--compact"
       buttonType="submit"
-      contentIconClass="bx bx-send"
+      contentIcon="bx-send"
       [contentText]="'support.message.send' | translate"
       [disabled]="isSendDisabled()"
     />

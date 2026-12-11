@@ -9,7 +9,7 @@ import { unauthorizedInterceptor } from './core/interceptors/unauthorized/unauth
 import { TranslationService } from './shared/services/translation-service/translation.service';
 import { AccentThemeService } from './features/services/accent-theme-service/accent-theme.service';
 import { provideAppStore } from './store/app-store.providers';
-import { IconFontService } from './shared/services/icon-font-service/icon-font.service';
+import { IconSpriteService } from './shared/services/icon-sprite-service/icon-sprite.service';
 
 import type { ApplicationConfig } from '@angular/core';
 
@@ -27,7 +27,7 @@ export const appConfig: ApplicationConfig = {
       inject(AccentThemeService).init();
     }),
     provideAppInitializer(() => {
-      inject(IconFontService).init();
+      inject(IconSpriteService).init();
     }),
   ],
 };

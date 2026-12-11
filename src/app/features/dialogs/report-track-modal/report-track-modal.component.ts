@@ -19,6 +19,7 @@ import {
   TRACK_REPORT_REASON_NEEDING_DETAILS,
   TRACK_REPORT_REASON_OPTIONS,
 } from '../../constants/media-library.constant';
+import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.component';
 
 import type { Signal, WritableSignal } from '@angular/core';
 import type { FieldTree } from '@angular/forms/signals';
@@ -30,6 +31,7 @@ import type { ITrackReportDialogData } from '../../models/track-dialog.model';
 @Component({
   selector: 'app-report-track-modal',
   imports: [
+    SvgIconComponent,
     FormRoot,
     FormField,
     ButtonComponent,

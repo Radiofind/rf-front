@@ -33,6 +33,7 @@ import { Constants } from '../../../core/constants/constants';
 import { Links } from '../../../core/constants/links';
 import { UploadTrackPageActions } from '../../../store/ui/upload-track-page.actions';
 import { profileFeature } from '../../../store/profile/profile.feature';
+import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.component';
 
 import type { OnInit, Signal, WritableSignal } from '@angular/core';
 import type { FieldTree } from '@angular/forms/signals';
@@ -51,6 +52,7 @@ import type {
   templateUrl: './upload-track-page.component.html',
   styleUrl: './upload-track-page.component.scss',
   imports: [
+    SvgIconComponent,
     FormRoot,
     FormField,
     ButtonComponent,

@@ -20,7 +20,7 @@
                 "
                 (click)="playToggled.emit(track)"
               >
-                <i [class]="isActive ? pauseIconClass : playIconClass" aria-hidden="true"></i>
+                <i [appIcon]="isActive ? pauseIcon : playIcon" aria-hidden="true"></i>
               </button>
             }
 
@@ -29,7 +29,7 @@
               <img class="tracks__thumb" [src]="coverUrl" alt="" (error)="onCoverError(coverUrl)" />
             } @else {
               <div class="tracks__thumb tracks__thumb--placeholder" aria-hidden="true">
-                <i class="bx bx-music"></i>
+                <i appIcon="bx-music"></i>
               </div>
             }
 
@@ -38,11 +38,11 @@
               <span class="tracks__meta">
                 <span class="tracks__duration">{{ durationLabel(track.durationSeconds) }}</span>
                 <span class="tracks__stat">
-                  <i class="bx bx-play" aria-hidden="true"></i>
+                  <i appIcon="bx-play" aria-hidden="true"></i>
                   {{ track.playsCount | compactNumber }}
                 </span>
                 <span class="tracks__stat" [class.tracks__stat--liked]="track.liked">
-                  <i [class]="track.liked ? likedIconClass : likeIconClass" aria-hidden="true"></i>
+                  <i [appIcon]="track.liked ? likedIcon : likeIcon" aria-hidden="true"></i>
                   {{ track.likesCount | compactNumber }}
                 </span>
               </span>
@@ -63,7 +63,7 @@
       }
     } @else {
       <app-empty-state
-        emptyIconClass="bx bx-music"
+        emptyIcon="bx-music"
         [emptyTitle]="'publicProfile.noTracksTitle' | translate"
         [emptyDescription]="'publicProfile.noTracksDescription' | translate"
       />

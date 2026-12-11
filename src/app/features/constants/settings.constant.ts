@@ -96,8 +96,8 @@ export const ACCENT_COLOR_OPTIONS: readonly IAccentColorOption[] = [
 ];
 
 export const SETTINGS_NAV_ITEMS: readonly ISettingsNavItem[] = [
-  { label: 'settings.general', iconClass: 'bx bx-cog', link: Links.GENERAL_SETTINGS_PATH },
-  { label: 'settings.account', iconClass: 'bx bx-user', link: Links.ACCOUNT_SETTINGS_PATH },
+  { label: 'settings.general', icon: 'bx-cog', link: Links.GENERAL_SETTINGS_PATH },
+  { label: 'settings.account', icon: 'bx-user', link: Links.ACCOUNT_SETTINGS_PATH },
 ];
 
 export const TWO_FACTOR_METHOD_OPTIONS: readonly ITwoFactorMethodOption[] = [
@@ -105,19 +105,19 @@ export const TWO_FACTOR_METHOD_OPTIONS: readonly ITwoFactorMethodOption[] = [
     value: TwoFactorMethodEnum.EMAIL,
     label: 'accountSettings.methods.email',
     description: 'accountSettings.methods.emailDescription',
-    iconClass: 'bx bx-envelope-alt',
+    icon: 'bx-envelope-alt',
   },
   {
     value: TwoFactorMethodEnum.RECOVERY_EMAIL,
     label: 'accountSettings.methods.recoveryEmail',
     description: 'accountSettings.methods.recoveryEmailDescription',
-    iconClass: 'bx bx-inbox',
+    icon: 'bx-inbox',
   },
   {
     value: TwoFactorMethodEnum.AUTHENTICATOR,
     label: 'accountSettings.methods.authenticator',
     description: 'accountSettings.methods.authenticatorDescription',
-    iconClass: 'bx bx-lock-keyhole',
+    icon: 'bx-lock-keyhole',
   },
 ];
 

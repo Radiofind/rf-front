@@ -1,6 +1,6 @@
 <ul class="stats" [attr.aria-label]="'profile.statistics' | translate">
   <li class="stats__item">
-    <i class="stats__icon bx bx-user"></i>
+    <i appIcon="bx-user" class="stats__icon"></i>
     <div class="stats__content">
       <span class="stats__value">{{ followersCount() }}</span>
       <span class="stats__label">{{ 'profile.followers' | translate }}</span>
@@ -8,7 +8,7 @@
   </li>
 
   <li class="stats__item">
-    <i class="stats__icon bx bx-arrow-up-circle"></i>
+    <i appIcon="bx-arrow-up-circle" class="stats__icon"></i>
     <div class="stats__content">
       <span class="stats__value">{{ uploadsCount() }}</span>
       <span class="stats__label">{{ uploadsLabel() | translate }}</span>
@@ -16,7 +16,7 @@
   </li>
 
   <li class="stats__item">
-    <i class="stats__icon bx bx-heart"></i>
+    <i appIcon="bx-heart" class="stats__icon"></i>
     <div class="stats__content">
       <span class="stats__value">{{ likesCount() }}</span>
       <span class="stats__label">{{ 'profile.likes' | translate }}</span>
@@ -24,7 +24,7 @@
   </li>
 
   <li class="stats__item">
-    <i class="stats__icon bx bx-calendar"></i>
+    <i appIcon="bx-calendar" class="stats__icon"></i>
     <div class="stats__content">
       <span class="stats__value">{{ registeredAt() }}</span>
       <span class="stats__label">{{ 'profile.joined' | translate }}</span>

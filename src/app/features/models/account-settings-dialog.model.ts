@@ -2,6 +2,7 @@ import type { ISecurityOverview } from '../../core/models/settings.model';
 import type { TwoFactorMethod } from '../../core/types/two-factor-method.type';
 import type { Observable } from 'rxjs';
 import type { TranslationKey } from '../../core/types/translation.type';
+import type { IconName } from '../../core/types/icon-name.type';
 
 export interface IPasswordConfirmModalData<R> {
   message: TranslationKey;
@@ -23,5 +24,5 @@ export interface ITwoFactorMethodOption {
   value: TwoFactorMethod;
   label: TranslationKey;
   description: TranslationKey;
-  iconClass: string;
+  icon: IconName;
 }

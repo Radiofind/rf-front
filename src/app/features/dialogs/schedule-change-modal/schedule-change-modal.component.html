@@ -8,20 +8,20 @@
       <p>{{ 'trackDialogs.loadFailed' | translate }}</p>
       <app-button
         additionalClass="button--compact"
-        contentIconClass="bx bx-refresh-cw"
+        contentIcon="bx-refresh-cw"
         [contentText]="'myUploads.empty.retry' | translate"
         (clickAction)="schedule.reload()"
       />
     </div>
   } @else if (schedule.value(); as slot) {
     <p class="track-dialog__note">
-      <i class="bx bx-broadcast" aria-hidden="true"></i>
+      <i appIcon="bx-broadcast" aria-hidden="true"></i>
       {{ 'trackDialogs.currentAiring' | translate: { time: (slot.airsAt | dateTime) } }}
     </p>
 
     @if (slot.pendingChange; as change) {
       <p class="track-dialog__note" role="status">
-        <i class="bx bx-clock" aria-hidden="true"></i>
+        <i appIcon="bx-clock" aria-hidden="true"></i>
         {{
           'trackDialogs.changeUnderReview' | translate: { time: (change.preferredAt | dateTime) }
         }}
@@ -38,7 +38,7 @@
       <form class="change__form" [formRoot]="changeForm">
         <div class="change__row">
           <app-date-field
-            iconClass="bx bx-calendar"
+            icon="bx-calendar"
             [isCompact]="true"
             [fieldLabel]="('trackDialogs.preferredDate' | translate) + ' *'"
             [formField]="changeForm.date"
@@ -77,7 +77,7 @@
           <app-button
             additionalClass="button--compact"
             buttonType="submit"
-            contentIconClass="bx bx-send"
+            contentIcon="bx-send"
             [contentText]="'trackDialogs.sendRequest' | translate"
             [disabled]="isSendDisabled()"
           />

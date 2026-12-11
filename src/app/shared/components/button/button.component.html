@@ -5,5 +5,7 @@
   (click)="onClick()"
 >
   <p>{{ contentText() }}</p>
-  <i [class]="contentIconClass()"></i>
+  @if (contentIcon(); as icon) {
+    <i [appIcon]="icon"></i>
+  }
 </button>

@@ -111,7 +111,7 @@
                 }
 
                 <span class="tracks-table__overlay" aria-hidden="true">
-                  <i [class]="isActive ? pauseIconClass : playIconClass"></i>
+                  <i [appIcon]="isActive ? pauseIcon : playIcon"></i>
                 </span>
               </button>
             } @else {
@@ -162,7 +162,7 @@
 
         <td class="tracks-table__cell tracks-table__cell--number tracks-table__cell--stat">
           <span class="tracks-table__likes" [class.tracks-table__likes--liked]="track.liked">
-            <i [class]="track.liked ? likedIconClass : likeIconClass" aria-hidden="true"></i>
+            <i [appIcon]="track.liked ? likedIcon : likeIcon" aria-hidden="true"></i>
             {{ track.likesCount | compactNumber }}
           </span>
         </td>
@@ -201,7 +201,7 @@
     (click)="sortSelected.emit(sort)"
   >
     <span>{{ label | translate }}</span>
-    <i class="tracks-table__sort-icon" [class]="sortIconClass(sort)" aria-hidden="true"></i>
+    <i class="tracks-table__sort-icon" [appIcon]="sortIcon(sort)" aria-hidden="true"></i>
   </button>
 </ng-template>
 
@@ -210,7 +210,7 @@
     <img class="tracks-table__image" [src]="coverUrl" alt="" (error)="onCoverError(coverUrl)" />
   } @else {
     <span class="tracks-table__image tracks-table__image--placeholder" aria-hidden="true">
-      <i class="bx bx-music"></i>
+      <i appIcon="bx-music"></i>
     </span>
   }
 </ng-template>

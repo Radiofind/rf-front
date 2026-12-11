@@ -4,21 +4,22 @@ import { TranslatePipe } from '../../../../shared/pipes/translate/translate.pipe
 
 import type { InputSignal, Signal } from '@angular/core';
 import type { TranslationKey } from '../../../../core/types/translation.type';
+import type { IconName } from '../../../../core/types/icon-name.type';
 
 interface IRestrictedTexts {
-  iconClass: string;
+  icon: IconName;
   title: TranslationKey;
   description: TranslationKey;
 }
 
 const FOLLOWERS_ONLY_TEXTS: IRestrictedTexts = {
-  iconClass: 'bx bx-lock',
+  icon: 'bx-lock',
   title: 'publicProfile.restrictedTitle',
   description: 'publicProfile.restrictedDescription',
 };
 
 const PRIVATE_TEXTS: IRestrictedTexts = {
-  iconClass: 'bx bx-eye-slash',
+  icon: 'bx-eye-slash',
   title: 'publicProfile.hiddenTitle',
   description: 'publicProfile.hiddenDescription',
 };

@@ -19,7 +19,7 @@
     "
     (click)="onToggle()"
   >
-    <i [class]="isPlaying() ? pauseIconClass : playIconClass" aria-hidden="true"></i>
+    <i [appIcon]="isPlaying() ? pauseIcon : playIcon" aria-hidden="true"></i>
   </button>
 
   <div class="review-audio__timeline">
@@ -46,6 +46,6 @@
     [attr.aria-pressed]="isMuted()"
     (click)="onMuteToggle()"
   >
-    <i [class]="isMuted() ? 'bx bx-volume-mute' : 'bx bx-volume-full'" aria-hidden="true"></i>
+    <i [appIcon]="isMuted() ? 'bx-volume-mute' : 'bx-volume-full'" aria-hidden="true"></i>
   </button>
 </div>

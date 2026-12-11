@@ -11,7 +11,7 @@
           (click)="onToggle(item.id)"
         >
           <span class="faq__question-text">{{ item.question | translate }}</span>
-          <i class="bx bx-chevron-down faq__chevron" aria-hidden="true"></i>
+          <i appIcon="bx-chevron-down" class="faq__chevron" aria-hidden="true"></i>
         </button>
       </h3>
       @if (isOpen(item.id)) {

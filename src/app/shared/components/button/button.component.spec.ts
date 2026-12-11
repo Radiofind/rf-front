@@ -21,19 +21,29 @@ describe('ButtonComponent', () => {
     expect(button.disabled).toBe(false);
   });
 
-  it('projects text, icon class and additional class', async () => {
+  it('projects text, icon and additional class', async () => {
     const fixture: ComponentFixture<ButtonComponent> = await createFixture();
 
     fixture.componentRef.setInput('contentText', 'Log In');
-    fixture.componentRef.setInput('contentIconClass', 'bx bx-arrow');
+    fixture.componentRef.setInput('contentIcon', 'bx-arrow-right');
     fixture.componentRef.setInput('additionalClass', 'button--secondary');
     await fixture.whenStable();
 
     const button: HTMLButtonElement = fixture.nativeElement.querySelector('button');
 
     expect(button.querySelector('p')?.textContent).toBe('Log In');
-    expect(button.querySelector('i')?.className).toBe('bx bx-arrow');
+    expect(button.querySelector('use')?.getAttribute('href')).toMatch(/#bx-arrow-right$/);
     expect(button.classList.contains('button--secondary')).toBe(true);
+  });
+
+  it('renders no icon when none is given', async () => {
+    const fixture: ComponentFixture<ButtonComponent> = await createFixture();
+    fixture.componentRef.setInput('contentText', 'Log In');
+    await fixture.whenStable();
+
+    const button: HTMLButtonElement = fixture.nativeElement.querySelector('button');
+
+    expect(button.querySelector('i')).toBeNull();
   });
 
   it('emits clickAction on click', async () => {

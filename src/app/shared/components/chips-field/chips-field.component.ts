@@ -8,6 +8,7 @@ import {
   filterSelectOptions,
   findSelectOption,
 } from '../../helpers/select-option/select-option.helpers';
+import { SvgIconComponent } from '../svg-icon/svg-icon.component';
 
 import type { InputSignal, ModelSignal, OutputEmitterRef, Signal } from '@angular/core';
 import type { FormValueControl, ValidationError } from '@angular/forms/signals';
@@ -16,7 +17,13 @@ import type { ISelectOption } from '../../models/select-option.model';
 
 @Component({
   selector: 'app-chips-field',
-  imports: [DropdownMenuComponent, DropdownTriggerDirective, TranslatePipe, TranslateErrorPipe],
+  imports: [
+    SvgIconComponent,
+    DropdownMenuComponent,
+    DropdownTriggerDirective,
+    TranslatePipe,
+    TranslateErrorPipe,
+  ],
   templateUrl: './chips-field.component.html',
   styleUrl: './chips-field.component.scss',
 })

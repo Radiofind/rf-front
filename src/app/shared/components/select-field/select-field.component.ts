@@ -4,6 +4,7 @@ import { Constants } from '../../../core/constants/constants';
 import { DropdownMenuComponent } from '../dropdown-menu/dropdown-menu.component';
 import { DropdownTriggerDirective } from '../../directives/dropdown-trigger/dropdown-trigger.directive';
 import { findSelectOption } from '../../helpers/select-option/select-option.helpers';
+import { SvgIconComponent } from '../svg-icon/svg-icon.component';
 
 import type {
   InputSignal,
@@ -17,7 +18,7 @@ import type { ISelectOption } from '../../models/select-option.model';
 
 @Component({
   selector: 'app-select-field',
-  imports: [DropdownMenuComponent, DropdownTriggerDirective],
+  imports: [SvgIconComponent, DropdownMenuComponent, DropdownTriggerDirective],
   templateUrl: './select-field.component.html',
   styleUrl: './select-field.component.scss',
 })

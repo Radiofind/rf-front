@@ -1,12 +1,11 @@
-import { DOCUMENT, inject, PLATFORM_ID, Service } from '@angular/core';
+import { inject, PLATFORM_ID, Service } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Constants } from '../../../core/constants/constants';
+import { ICON_SPRITE_URL } from '../../../core/constants/icon-sprite.constant';
 import { LoaderService } from '../loader-service/loader.service';
 
 @Service()
-export class IconFontService {
-  private readonly document: Document = inject(DOCUMENT);
-
+export class IconSpriteService {
   private readonly loaderService: LoaderService = inject(LoaderService);
 
   private readonly isBrowser: boolean = isPlatformBrowser(inject(PLATFORM_ID));
@@ -21,20 +20,18 @@ export class IconFontService {
     let timeoutId: ReturnType<typeof setTimeout> | undefined;
 
     const timeout: Promise<void> = new Promise<void>((resolve) => {
-      timeoutId = setTimeout(resolve, Constants.ICON_FONT_LOAD_TIMEOUT_MS);
+      timeoutId = setTimeout(resolve, Constants.ICON_SPRITE_LOAD_TIMEOUT_MS);
     });
 
-    void Promise.race([this.loadIconFonts(), timeout]).then(() => {
+    void Promise.race([this.loadSprite(), timeout]).then(() => {
       clearTimeout(timeoutId);
       this.loaderService.hide();
     });
   }
 
-  private loadIconFonts(): Promise<unknown> {
-    return Promise.allSettled(
-      Constants.ICON_FONT_FAMILIES.map((family: string) =>
-        this.document.fonts.load(`${Constants.ICON_FONT_SIZE} "${family}"`),
-      ),
-    );
+  private loadSprite(): Promise<unknown> {
+    return fetch(ICON_SPRITE_URL)
+      .then((response: Response) => response.blob())
+      .catch(() => undefined);
   }
 }

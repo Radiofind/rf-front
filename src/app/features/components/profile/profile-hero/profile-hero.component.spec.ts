@@ -146,7 +146,7 @@ describe('ProfileHeroComponent', () => {
       expect(link!.getAttribute('href')).toBe(spotifyUrl);
       expect(link!.target).toBe('_blank');
       expect(link!.rel).toBe('noopener noreferrer');
-      expect(Array.from(link!.querySelector('i')!.classList).sort()).toEqual(['bx-spotify', 'bxl']);
+      expect(link!.querySelector('use')!.getAttribute('href')).toMatch(/#bxl-spotify$/);
     });
   });
 

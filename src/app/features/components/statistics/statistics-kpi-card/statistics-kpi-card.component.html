@@ -3,7 +3,7 @@
 <article class="kpi">
   <header class="kpi__header">
     <h2 class="kpi__label">{{ current.label | translate }}</h2>
-    <span class="kpi__icon" aria-hidden="true"><i [class]="current.iconClass"></i></span>
+    <span class="kpi__icon" aria-hidden="true"><i [appIcon]="current.icon"></i></span>
   </header>
 
   <p class="kpi__value">{{ current.value | compactNumber }}</p>
@@ -18,9 +18,9 @@
         [class.kpi__change--down]="current.change < 0"
       >
         @if (current.change > 0) {
-          <i class="bx bx-trending-up" aria-hidden="true"></i>
+          <i appIcon="bx-trending-up" aria-hidden="true"></i>
         } @else if (current.change < 0) {
-          <i class="bx bx-trending-down" aria-hidden="true"></i>
+          <i appIcon="bx-trending-down" aria-hidden="true"></i>
         }
         {{ current.change | percentValue: true }}
       </span>

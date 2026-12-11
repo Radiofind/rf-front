@@ -4,6 +4,7 @@ import { Constants } from '../../../core/constants/constants';
 import { AuthValidationMessages } from '../../../features/constants/auth-error-messages.constant';
 import { transformDateToString, transformStringToDate } from '../../helpers/date/date.helpers';
 import { TranslateErrorPipe } from '../../pipes/translate-error/translate-error.pipe';
+import { SvgIconComponent } from '../svg-icon/svg-icon.component';
 
 import type { OutputEmitterRef, InputSignal, ModelSignal, Signal } from '@angular/core';
 import type {
@@ -11,12 +12,13 @@ import type {
   TransformedValueSignal,
   ValidationError,
 } from '@angular/forms/signals';
+import type { IconName } from '../../../core/types/icon-name.type';
 
 @Component({
   selector: 'app-date-field',
   templateUrl: './date-field.component.html',
   styleUrl: './date-field.component.scss',
-  imports: [TranslateErrorPipe],
+  imports: [SvgIconComponent, TranslateErrorPipe],
 })
 export class DateFieldComponent implements FormValueControl<Date | null> {
   public readonly value: ModelSignal<Date | null> = model<Date | null>(null);
@@ -43,7 +45,7 @@ export class DateFieldComponent implements FormValueControl<Date | null> {
 
   public readonly fieldLabel: InputSignal<string | null> = input<string | null>(null);
 
-  public readonly iconClass: InputSignal<string | null> = input<string | null>(null);
+  public readonly icon: InputSignal<IconName | null> = input<IconName | null>(null);
 
   public readonly isCompact: InputSignal<boolean> = input<boolean>(false);
 

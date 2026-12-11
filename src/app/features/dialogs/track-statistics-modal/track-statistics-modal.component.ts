@@ -7,6 +7,7 @@ import { TranslatePipe } from '../../../shared/pipes/translate/translate.pipe';
 import { CompactNumberPipe } from '../../../shared/pipes/compact-number/compact-number.pipe';
 import { RelativeTimePipe } from '../../../shared/pipes/relative-time/relative-time.pipe';
 import { TrackService } from '../../services/track-service/track.service';
+import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.component';
 
 import type { ResourceRef } from '@angular/core';
 import type { ITrackStatistics } from '../../../core/models/track.model';
@@ -14,7 +15,14 @@ import type { ITrackDialogData } from '../../models/track-dialog.model';
 
 @Component({
   selector: 'app-track-statistics-modal',
-  imports: [ButtonComponent, SpinnerComponent, TranslatePipe, CompactNumberPipe, RelativeTimePipe],
+  imports: [
+    SvgIconComponent,
+    ButtonComponent,
+    SpinnerComponent,
+    TranslatePipe,
+    CompactNumberPipe,
+    RelativeTimePipe,
+  ],
   templateUrl: './track-statistics-modal.component.html',
   styleUrl: './track-statistics-modal.component.scss',
 })

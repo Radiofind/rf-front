@@ -152,7 +152,7 @@ describe('ModerationReportsPageComponent', () => {
       expect.objectContaining({ messageParams: { title: 'Neon Pulse' } }),
       {
         title: 'moderationReports.dismissTitle',
-        iconClass: 'bx bx-x-circle',
+        icon: 'bx-x-circle',
       },
     );
   });

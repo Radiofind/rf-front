@@ -6,6 +6,7 @@ import {
   NO_STATUS_MATCH_DESCRIPTIONS,
   NO_STATUS_MATCH_TITLES,
 } from '../../../constants/my-uploads.constant';
+import { SvgIconComponent } from '../../../../shared/components/svg-icon/svg-icon.component';
 
 import type { InputSignal, OutputEmitterRef, Signal } from '@angular/core';
 import type { TrackStatus } from '../../../../core/types/track-status.type';
@@ -15,7 +16,7 @@ import type { TranslationKey } from '../../../../core/types/translation.type';
   selector: 'app-uploads-empty-state',
   templateUrl: './uploads-empty-state.component.html',
   styleUrl: './uploads-empty-state.component.scss',
-  imports: [EmptyStateComponent, TranslatePipe],
+  imports: [SvgIconComponent, EmptyStateComponent, TranslatePipe],
 })
 export class UploadsEmptyStateComponent {
   public readonly kind: InputSignal<UploadsEmptyStateEnum> =
