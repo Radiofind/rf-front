@@ -61,7 +61,7 @@
               [queryParams]="reviewParams(report)"
               [title]="'moderationReports.reviewTrack' | translate: { title: report.track.title }"
             >
-              <i class="bx bx-eye" aria-hidden="true"></i>
+              <i appIcon="bx-eye" aria-hidden="true"></i>
               {{ 'moderationReports.actions.review' | translate }}
             </a>
             @if (report.status === openStatus) {
@@ -73,7 +73,7 @@
                 "
                 (click)="dismissClicked.emit(report)"
               >
-                <i class="bx bx-x-circle" aria-hidden="true"></i>
+                <i appIcon="bx-x-circle" aria-hidden="true"></i>
                 {{ 'moderationReports.actions.dismiss' | translate }}
               </button>
             }

@@ -9,7 +9,7 @@
       [title]="toggleAriaLabel() | translate"
       (click)="onToggleCollapsed()"
     >
-      <i [class]="toggleIconClass()"></i>
+      <i [appIcon]="toggleIcon()"></i>
     </button>
   </div>
 
@@ -29,7 +29,7 @@
             [attr.aria-current]="itemLink.isActive ? 'page' : null"
             [title]="item.label | translate"
           >
-            <i class="sidebar__item-icon" [class]="item.iconClass"></i>
+            <i class="sidebar__item-icon" [appIcon]="item.icon"></i>
             <span class="sidebar__item-label">{{ item.label | translate }}</span>
           </a>
         </li>
@@ -51,7 +51,7 @@
           [alt]="'common.userAvatar' | translate"
         />
       } @else {
-        <i class="bxf bx-user"></i>
+        <i appIcon="bxf-user"></i>
       }
       @if (isUserOnline()) {
         <span class="sidebar__user-status"></span>
@@ -63,6 +63,6 @@
       <span class="sidebar__user-email">{{ userEmail() }}</span>
     </span>
 
-    <i class="sidebar__user-arrow bx bx-chevron-right"></i>
+    <i appIcon="bx-chevron-right" class="sidebar__user-arrow"></i>
   </button>
 </aside>

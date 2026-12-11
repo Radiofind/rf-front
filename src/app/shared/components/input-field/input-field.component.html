@@ -1,8 +1,8 @@
 <div
   class="field"
   [class.field--compact]="isCompact()"
-  [class.field--no-icon]="!iconClass()"
-  [class.field--trailing-icon]="trailingIconClass()"
+  [class.field--no-icon]="!icon()"
+  [class.field--trailing-icon]="trailingIcon()"
 >
   <div class="field-label" [class]="additionalClass()">
     <span class="label">
@@ -24,8 +24,8 @@
       >
     }
   </div>
-  @if (iconClass()) {
-    <i class="default" [class]="iconClass()"></i>
+  @if (icon(); as icon) {
+    <i class="default" [appIcon]="icon"></i>
   }
   @if (isTextareaField()) {
     <div class="field-textarea-wrapper">
@@ -63,12 +63,14 @@
       (blur)="touch.emit()"
     />
   }
-  @if (trailingIconClass()) {
-    <i class="trailing-icon" [class]="trailingIconClass()" aria-hidden="true"></i>
+  @if (trailingIcon(); as icon) {
+    <i class="trailing-icon" [appIcon]="icon" aria-hidden="true"></i>
   }
   @if (hasInputAction()) {
     <button class="action-icon" type="button" (click)="onHandleInputAction()">
-      <i [class]="inputActionIconClass()"></i>
+      @if (inputActionIcon(); as icon) {
+        <i [appIcon]="icon"></i>
+      }
     </button>
   }
   <div class="error-message">

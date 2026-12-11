@@ -1,6 +1,6 @@
 <form class="track-dialog reject" [formRoot]="rejectForm">
   <p class="track-dialog__note">
-    <i class="bx bx-message-x" aria-hidden="true"></i>
+    <i appIcon="bx-message-x" aria-hidden="true"></i>
     {{
       (data.isTakedown ? 'moderation.reject.takedownIntro' : 'moderation.reject.intro')
         | translate: { title: data.title, artist: data.artistName }
@@ -39,7 +39,7 @@
     <app-button
       additionalClass="button--danger button--compact"
       buttonType="submit"
-      contentIconClass="bx bx-x"
+      contentIcon="bx-x"
       [contentText]="
         (data.isTakedown ? 'moderation.actions.unpublish' : 'moderation.actions.reject') | translate
       "

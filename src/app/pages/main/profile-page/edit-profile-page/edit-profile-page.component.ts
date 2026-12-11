@@ -28,6 +28,7 @@ import { GENRE_OPTIONS } from '../../../../features/constants/genre.constant';
 import { Constants } from '../../../../core/constants/constants';
 import { Links } from '../../../../core/constants/links';
 import { EditProfilePageActions } from '../../../../store/ui/edit-profile-page.actions';
+import { SvgIconComponent } from '../../../../shared/components/svg-icon/svg-icon.component';
 
 import type { OnInit, Signal, WritableSignal } from '@angular/core';
 import type { FieldTree, ValidationError } from '@angular/forms/signals';
@@ -54,6 +55,7 @@ import type { IArtistTypeTexts } from '../../../../features/models/artist-type-t
   templateUrl: './edit-profile-page.component.html',
   styleUrl: './edit-profile-page.component.scss',
   imports: [
+    SvgIconComponent,
     FormRoot,
     FormField,
     ButtonComponent,

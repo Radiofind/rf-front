@@ -1,4 +1,4 @@
-<i class="bx bx-search tracks-search__icon" aria-hidden="true"></i>
+<i appIcon="bx-search" class="tracks-search__icon" aria-hidden="true"></i>
 <input
   class="tracks-search__input"
   type="search"
@@ -16,6 +16,6 @@
     [title]="'myUploads.clearSearch' | translate"
     (click)="searchChanged.emit('')"
   >
-    <i class="bx bx-x" aria-hidden="true"></i>
+    <i appIcon="bx-x" aria-hidden="true"></i>
   </button>
 }

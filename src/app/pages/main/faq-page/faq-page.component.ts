@@ -13,6 +13,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
 import { TranslatePipe } from '../../../shared/pipes/translate/translate.pipe';
 import { TranslationService } from '../../../shared/services/translation-service/translation.service';
+import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.component';
 
 import type { Signal, WritableSignal } from '@angular/core';
 import type { ParamMap } from '@angular/router';
@@ -30,6 +31,7 @@ const FAQ_CATEGORIES: ReadonlySet<string> = new Set<string>(Object.values(FaqCat
   templateUrl: './faq-page.component.html',
   styleUrl: './faq-page.component.scss',
   imports: [
+    SvgIconComponent,
     RouterLink,
     FaqAccordionComponent,
     TracksSearchComponent,

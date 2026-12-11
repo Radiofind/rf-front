@@ -1,9 +1,9 @@
-<div class="field" [class.field--compact]="isCompact()" [class.field--no-icon]="!iconClass()">
+<div class="field" [class.field--compact]="isCompact()" [class.field--no-icon]="!icon()">
   <div class="field-label">
     <span class="label">{{ fieldLabel() }}</span>
   </div>
-  @if (iconClass()) {
-    <i class="default" [class]="iconClass()"></i>
+  @if (icon(); as icon) {
+    <i class="default" [appIcon]="icon"></i>
   }
   <input
     class="field-input"

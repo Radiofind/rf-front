@@ -20,6 +20,7 @@ import { TranslatePipe } from '../../../shared/pipes/translate/translate.pipe';
 import { TranslationService } from '../../../shared/services/translation-service/translation.service';
 import { trackManagementFeature } from '../../../store/track-management/track-management.feature';
 import { TrackManagementPageActions } from '../../../store/ui/track-management-page.actions';
+import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.component';
 
 import type { OnInit, Signal } from '@angular/core';
 import type { ModerationTrackSortEnum } from '../../../core/enums/moderation-track-sort.enum';
@@ -43,6 +44,7 @@ import type { ISelectOption } from '../../../shared/models/select-option.model';
   templateUrl: './track-management-page.component.html',
   styleUrl: './track-management-page.component.scss',
   imports: [
+    SvgIconComponent,
     ModerationTracksTableComponent,
     TrackReviewPanelComponent,
     TracksPaginationComponent,

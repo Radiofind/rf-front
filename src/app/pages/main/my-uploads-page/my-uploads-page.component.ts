@@ -20,6 +20,7 @@ import { MyUploadsPageActions } from '../../../store/ui/my-uploads-page.actions'
 import { myUploadsFeature } from '../../../store/my-uploads/my-uploads.feature';
 import { playerFeature } from '../../../store/player/player.feature';
 import { settingsFeature } from '../../../store/settings/settings.feature';
+import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.component';
 
 import type { OnInit, Signal } from '@angular/core';
 import type { OwnTracksSortEnum } from '../../../core/enums/own-tracks-sort.enum';
@@ -37,6 +38,7 @@ import type { ITracksTableConfig } from '../../../features/models/tracks-table.m
   templateUrl: './my-uploads-page.component.html',
   styleUrl: './my-uploads-page.component.scss',
   imports: [
+    SvgIconComponent,
     TracksTableComponent,
     TracksSearchComponent,
     TracksSkeletonComponent,

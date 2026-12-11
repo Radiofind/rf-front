@@ -1,5 +1,6 @@
 import type { FaqCategoryEnum } from '../../core/enums/faq-category.enum';
 import type { TranslationKey } from '../../core/types/translation.type';
+import type { IconName } from '../../core/types/icon-name.type';
 
 export interface IFaqItem {
   id: string;
@@ -11,7 +12,7 @@ export interface IFaqItem {
 export interface ISupportTopic {
   id: string;
   label: TranslationKey;
-  iconClass: string;
+  icon: IconName;
   category: FaqCategoryEnum | null;
 }
 

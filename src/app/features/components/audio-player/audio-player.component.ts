@@ -16,18 +16,20 @@ import { ModalService } from '../../../shared/services/modal-service/modal.servi
 import { TRACK_ACTION_OPTIONS } from '../../constants/my-uploads.constant';
 import { TrackDetailsSourceEnum } from '../../enums/track-details-source.enum';
 import { TrackDetailsModalComponent } from '../../dialogs/track-details-modal/track-details-modal.component';
+import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.component';
 
 import type { Signal, WritableSignal } from '@angular/core';
 import type { IPlayerTrack } from '../../../core/models/player.model';
 import type { IGeneralSettings } from '../../../core/models/settings.model';
 import type { TranslationKey } from '../../../core/types/translation.type';
 import type { ITrackDetailsDialogData } from '../../models/track-dialog.model';
+import type { IconName } from '../../../core/types/icon-name.type';
 
 @Component({
   selector: 'app-audio-player',
   templateUrl: './audio-player.component.html',
   styleUrl: './audio-player.component.scss',
-  imports: [TranslatePipe, TooltipDirective],
+  imports: [SvgIconComponent, TranslatePipe, TooltipDirective],
 })
 export class AudioPlayerComponent {
   private readonly store: Store = inject(Store);
@@ -107,8 +109,8 @@ export class AudioPlayerComponent {
       : Constants.ZERO,
   );
 
-  protected readonly playIconClass: Signal<string> = computed<string>(() =>
-    this.isPlaying() ? Constants.PLAYER_PAUSE_ICON_CLASS : Constants.PLAYER_PLAY_ICON_CLASS,
+  protected readonly playIcon: Signal<IconName> = computed<IconName>(() =>
+    this.isPlaying() ? Constants.PLAYER_PAUSE_ICON : Constants.PLAYER_PLAY_ICON,
   );
 
   protected readonly playLabel: Signal<TranslationKey> = computed<TranslationKey>(() =>
@@ -135,8 +137,8 @@ export class AudioPlayerComponent {
     () => this.track() !== null && !this.canLike(),
   );
 
-  protected readonly likeIconClass: Signal<string> = computed<string>(() =>
-    this.isLiked() ? Constants.PLAYER_LIKED_ICON_CLASS : Constants.PLAYER_LIKE_ICON_CLASS,
+  protected readonly likeIcon: Signal<IconName> = computed<IconName>(() =>
+    this.isLiked() ? Constants.PLAYER_LIKED_ICON : Constants.PLAYER_LIKE_ICON,
   );
 
   public onPlayToggle(): void {
@@ -191,7 +193,7 @@ export class AudioPlayerComponent {
       TrackDetailsModalComponent,
       {
         title: TRACK_ACTION_OPTIONS[TrackActionEnum.DETAILS].label,
-        iconClass: TRACK_ACTION_OPTIONS[TrackActionEnum.DETAILS].iconClass,
+        icon: TRACK_ACTION_OPTIONS[TrackActionEnum.DETAILS].icon,
         size: ModalSizeEnum.LARGE,
         data: { trackId: track.id, isEditing: false, source: TrackDetailsSourceEnum.LISTENER },
       },

@@ -1,7 +1,8 @@
 import type { TranslationKey } from '../../core/types/translation.type';
+import type { IconName } from '../../core/types/icon-name.type';
 
 export interface ISettingsNavItem {
   label: TranslationKey;
-  iconClass: string;
+  icon: IconName;
   link: string;
 }

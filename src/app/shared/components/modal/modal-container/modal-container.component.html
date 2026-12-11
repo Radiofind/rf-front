@@ -1,9 +1,9 @@
 <div class="modal modal--{{ size }}" [class.modal--headless]="!hasHeader">
   @if (hasHeader) {
     <header class="modal__header">
-      @if (iconClass) {
+      @if (icon) {
         <app-icon
-          [iconClass]="iconClass"
+          [icon]="icon"
           [iconMinWidth]="'44px'"
           [iconHeight]="'44px'"
           [iconBorderRadius]="'12px'"
@@ -27,7 +27,7 @@
           [attr.aria-label]="'common.closeModal' | translate"
           (click)="onClose()"
         >
-          <i class="bx bx-x"></i>
+          <i appIcon="bx-x"></i>
         </button>
       }
     </header>
@@ -38,7 +38,7 @@
       [attr.aria-label]="'common.closeModal' | translate"
       (click)="onClose()"
     >
-      <i class="bx bx-x"></i>
+      <i appIcon="bx-x"></i>
     </button>
   }
 

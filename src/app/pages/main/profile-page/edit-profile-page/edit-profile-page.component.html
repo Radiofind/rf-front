@@ -7,7 +7,7 @@
       [title]="'editProfile.back' | translate"
       (click)="onBack()"
     >
-      <i class="bx bx-chevron-left" aria-hidden="true"></i>
+      <i appIcon="bx-chevron-left" aria-hidden="true"></i>
     </button>
 
     <div class="edit-profile__heading">
@@ -150,7 +150,7 @@
         @for (link of socialLinks(); track link.key) {
           <li class="edit-profile__social">
             <span class="edit-profile__social-icon" aria-hidden="true">
-              <i [class]="link.iconClass"></i>
+              <i [appIcon]="link.icon"></i>
             </span>
             <app-input-field
               class="edit-profile__social-field"

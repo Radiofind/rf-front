@@ -19,7 +19,7 @@ describe('StatisticsKpiCardComponent', () => {
     const kpi: IStatisticsKpi = {
       metric: 'plays',
       label: 'statistics.kpis.plays',
-      iconClass: 'bx bx-play',
+      icon: 'bx-play',
       value: 48200,
       change: change,
     };

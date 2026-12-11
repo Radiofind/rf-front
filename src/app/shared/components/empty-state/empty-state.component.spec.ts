@@ -26,14 +26,14 @@ describe('EmptyStateComponent', () => {
   it('renders the icon and the description when they are provided', async () => {
     const fixture: ComponentFixture<EmptyStateComponent> = await createFixture();
 
-    fixture.componentRef.setInput('emptyIconClass', 'bx bx-inbox');
+    fixture.componentRef.setInput('emptyIcon', 'bx-inbox');
     fixture.componentRef.setInput('emptyTitle', 'No messages yet');
     fixture.componentRef.setInput('emptyDescription', 'Nothing here for now');
     await fixture.whenStable();
 
     const icon: HTMLElement = fixture.nativeElement.querySelector('.icon');
 
-    expect(icon.querySelector('i')?.className).toBe('bx bx-inbox');
+    expect(icon.querySelector('use')?.getAttribute('href')).toMatch(/#bx-inbox$/);
     expect(icon.style.height).toBe('64px');
     expect(fixture.nativeElement.querySelector('.empty__description').textContent).toBe(
       'Nothing here for now',

@@ -2,6 +2,7 @@ import { Component, computed, input, output } from '@angular/core';
 import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
 import { TRACK_ACTION_OPTIONS } from '../../../constants/my-uploads.constant';
 import { TranslatePipe } from '../../../../shared/pipes/translate/translate.pipe';
+import { SvgIconComponent } from '../../../../shared/components/svg-icon/svg-icon.component';
 
 import type { InputSignal, OutputEmitterRef, Signal } from '@angular/core';
 import type { ConnectedPosition } from '@angular/cdk/overlay';
@@ -12,7 +13,7 @@ const MENU_OFFSET: number = 6;
 
 @Component({
   selector: 'app-track-actions-menu',
-  imports: [CdkMenu, CdkMenuItem, CdkMenuTrigger, TranslatePipe],
+  imports: [SvgIconComponent, CdkMenu, CdkMenuItem, CdkMenuTrigger, TranslatePipe],
   templateUrl: './track-actions-menu.component.html',
   styleUrl: './track-actions-menu.component.scss',
 })

@@ -117,7 +117,7 @@ export class TrackActionsService {
         TrackDetailsModalComponent,
         {
           title: TRACK_ACTION_OPTIONS[action].label,
-          iconClass: TRACK_ACTION_OPTIONS[action].iconClass,
+          icon: TRACK_ACTION_OPTIONS[action].icon,
           size: ModalSizeEnum.LARGE,
           data: { trackId: track.id, isEditing: isEditing, source: TrackDetailsSourceEnum.OWN },
         },
@@ -137,7 +137,7 @@ export class TrackActionsService {
     this.modalService
       .open<boolean, ITrackDialogData, C>(component, {
         title: TRACK_ACTION_OPTIONS[action].label,
-        iconClass: TRACK_ACTION_OPTIONS[action].iconClass,
+        icon: TRACK_ACTION_OPTIONS[action].icon,
         size: ModalSizeEnum.MEDIUM,
         data: { trackId: track.id },
       })
@@ -160,7 +160,7 @@ export class TrackActionsService {
         { ...data, messageParams: { title: track.title } },
         {
           title: TRACK_ACTION_OPTIONS[action].label,
-          iconClass: TRACK_ACTION_OPTIONS[action].iconClass,
+          icon: TRACK_ACTION_OPTIONS[action].icon,
         },
       )
       .pipe(filter(Boolean), takeUntilDestroyed(this.destroyRef))

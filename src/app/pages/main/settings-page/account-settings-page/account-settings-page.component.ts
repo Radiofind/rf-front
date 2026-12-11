@@ -16,6 +16,7 @@ import { ModalService } from '../../../../shared/services/modal-service/modal.se
 import { accountSettingsFeature } from '../../../../store/account-settings/account-settings.feature';
 import { authFeature } from '../../../../store/auth/auth.feature';
 import { AccountSettingsPageActions } from '../../../../store/ui/account-settings-page.actions';
+import { SvgIconComponent } from '../../../../shared/components/svg-icon/svg-icon.component';
 
 import type { OnInit, Signal } from '@angular/core';
 import type { Observable } from 'rxjs';
@@ -30,12 +31,19 @@ import type {
   IPasswordConfirmModalData,
   ITwoFactorMethodModalData,
 } from '../../../../features/models/account-settings-dialog.model';
+import type { IconName } from '../../../../core/types/icon-name.type';
 
 @Component({
   selector: 'app-account-settings-page',
   templateUrl: './account-settings-page.component.html',
   styleUrl: './account-settings-page.component.scss',
-  imports: [SettingsRowComponent, ToggleSwitchComponent, ButtonComponent, TranslatePipe],
+  imports: [
+    SvgIconComponent,
+    SettingsRowComponent,
+    ToggleSwitchComponent,
+    ButtonComponent,
+    TranslatePipe,
+  ],
 })
 export class AccountSettingsPageComponent implements OnInit {
   private readonly store: Store = inject(Store);
@@ -102,7 +110,7 @@ export class AccountSettingsPageComponent implements OnInit {
         TwoFactorMethodModalComponent,
         {
           title: 'accountSettings.twoFactorTitle',
-          iconClass: 'bx bx-check-shield',
+          icon: 'bx-check-shield',
           size: ModalSizeEnum.MEDIUM,
           data: { security: security },
         },
@@ -114,7 +122,7 @@ export class AccountSettingsPageComponent implements OnInit {
   }
 
   public onGenerateBackupCodes(): void {
-    this.confirmWithPassword<IBackupCodes>('accountSettings.backupCodesTitle', 'bx bx-key', {
+    this.confirmWithPassword<IBackupCodes>('accountSettings.backupCodesTitle', 'bx-key', {
       message: 'accountSettings.generateBackupCodesMessage',
       description: 'accountSettings.generateBackupCodesDescription',
       confirmText: 'accountSettings.generate',
@@ -138,7 +146,7 @@ export class AccountSettingsPageComponent implements OnInit {
           BackupCodesModalComponent,
           {
             title: 'accountSettings.backupCodesTitle',
-            iconClass: 'bx bx-key',
+            icon: 'bx-key',
             size: ModalSizeEnum.MEDIUM,
             disableClose: true,
             hasCloseButton: false,
@@ -149,7 +157,7 @@ export class AccountSettingsPageComponent implements OnInit {
   }
 
   public onDeleteAccount(): void {
-    this.confirmWithPassword<boolean>('accountSettings.deleteAccountTitle', 'bx bx-trash', {
+    this.confirmWithPassword<boolean>('accountSettings.deleteAccountTitle', 'bx-trash', {
       message: 'accountSettings.deleteAccountMessage',
       description: 'accountSettings.deleteAccountWarning',
       confirmText: 'accountSettings.deleteAccount',
@@ -162,7 +170,7 @@ export class AccountSettingsPageComponent implements OnInit {
 
   private confirmWithPassword<R>(
     title: TranslationKey,
-    iconClass: string,
+    icon: IconName,
     data: IPasswordConfirmModalData<R>,
   ): Observable<R> {
     return this.modalService
@@ -170,7 +178,7 @@ export class AccountSettingsPageComponent implements OnInit {
         R,
         IPasswordConfirmModalData<R>,
         PasswordConfirmModalComponent<R>
-      >(PasswordConfirmModalComponent<R>, { title: title, iconClass: iconClass, size: ModalSizeEnum.SMALL, data: data })
+      >(PasswordConfirmModalComponent<R>, { title: title, icon: icon, size: ModalSizeEnum.SMALL, data: data })
       .closed.pipe(
         filter((result: R | undefined): result is R => result !== undefined),
         takeUntilDestroyed(this.destroyRef),

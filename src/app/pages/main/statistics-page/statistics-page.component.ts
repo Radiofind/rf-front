@@ -18,6 +18,7 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
 import { TranslatePipe } from '../../../shared/pipes/translate/translate.pipe';
 import { StatisticsPageActions } from '../../../store/ui/statistics-page.actions';
 import { statisticsFeature } from '../../../store/statistics/statistics.feature';
+import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.component';
 
 import type { OnInit, Signal } from '@angular/core';
 import type { StatisticsGranularityEnum } from '../../../core/enums/statistics-granularity.enum';
@@ -36,6 +37,7 @@ import type {
   templateUrl: './statistics-page.component.html',
   styleUrl: './statistics-page.component.scss',
   imports: [
+    SvgIconComponent,
     StatisticsKpiCardComponent,
     PlaysTimelineChartComponent,
     GenreShareListComponent,

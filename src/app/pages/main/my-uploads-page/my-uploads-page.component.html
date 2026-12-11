@@ -1,7 +1,7 @@
 <section class="my-uploads" aria-labelledby="my-uploads-title">
   <header class="my-uploads__header">
     <span class="my-uploads__header-icon" aria-hidden="true">
-      <i class="bx bx-folder-open"></i>
+      <i appIcon="bx-folder-open"></i>
     </span>
 
     <div class="my-uploads__heading">
@@ -82,7 +82,7 @@
 
   @if (!canPlay() && tracks()?.length) {
     <p class="my-uploads__radio-hint" role="note">
-      <i class="bx bx-broadcast" aria-hidden="true"></i>
+      <i appIcon="bx-broadcast" aria-hidden="true"></i>
       {{ 'myUploads.radioModeHint' | translate }}
     </p>
   }

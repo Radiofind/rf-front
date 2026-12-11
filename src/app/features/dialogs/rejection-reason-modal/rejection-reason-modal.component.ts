@@ -7,6 +7,7 @@ import { TranslatePipe } from '../../../shared/pipes/translate/translate.pipe';
 import { DateTimePipe } from '../../../shared/pipes/date-time/date-time.pipe';
 import { TrackService } from '../../services/track-service/track.service';
 import { REJECTION_REASON_LABELS } from '../../constants/moderation.constant';
+import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.component';
 
 import type { ResourceRef } from '@angular/core';
 import type { IRejectionReason } from '../../../core/models/track.model';
@@ -16,7 +17,7 @@ import type { TranslationKey } from '../../../core/types/translation.type';
 
 @Component({
   selector: 'app-rejection-reason-modal',
-  imports: [ButtonComponent, SpinnerComponent, TranslatePipe, DateTimePipe],
+  imports: [SvgIconComponent, ButtonComponent, SpinnerComponent, TranslatePipe, DateTimePipe],
   templateUrl: './rejection-reason-modal.component.html',
   styleUrl: './rejection-reason-modal.component.scss',
 })

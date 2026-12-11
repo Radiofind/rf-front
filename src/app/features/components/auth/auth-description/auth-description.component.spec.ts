@@ -51,7 +51,7 @@ describe('AuthDescriptionComponent', () => {
       expect(block.querySelector('.description-content__text--overview')?.textContent).toBe(
         entry && translate(entry.overview),
       );
-      expect(block.querySelector('.icon i')?.className).toBe(entry?.iconClass);
+      expect(block.querySelector('.icon use')?.getAttribute('href')).toContain(`#${entry!.icon}`);
     });
   });
 

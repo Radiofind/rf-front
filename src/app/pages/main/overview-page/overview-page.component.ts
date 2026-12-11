@@ -15,6 +15,7 @@ import { OverviewPageActions } from '../../../store/ui/overview-page.actions';
 import { overviewFeature } from '../../../store/overview/overview.feature';
 import { playerFeature } from '../../../store/player/player.feature';
 import { settingsFeature } from '../../../store/settings/settings.feature';
+import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.component';
 
 import type { OnInit, Signal } from '@angular/core';
 import type { CatalogSortEnum } from '../../../core/enums/catalog-sort.enum';
@@ -30,6 +31,7 @@ import type { ITracksTableConfig } from '../../../features/models/tracks-table.m
   templateUrl: './overview-page.component.html',
   styleUrl: './overview-page.component.scss',
   imports: [
+    SvgIconComponent,
     TracksTableComponent,
     TracksSearchComponent,
     TracksSkeletonComponent,

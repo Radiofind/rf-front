@@ -5,7 +5,7 @@
         <img class="avatar-modal__image" [src]="avatarUrl" [alt]="'avatar.preview' | translate" />
       } @else {
         <div class="avatar-modal__placeholder">
-          <i class="bxf bx-user"></i>
+          <i appIcon="bxf-user"></i>
         </div>
       }
     </div>
@@ -17,7 +17,7 @@
         [disabled]="isPending()"
         (click)="onRemove()"
       >
-        <i class="bx bx-trash"></i>
+        <i appIcon="bx-trash"></i>
         <span>{{ 'avatar.removePhoto' | translate }}</span>
       </button>
     }
@@ -43,7 +43,7 @@
       (change)="onFileChange($event)"
     />
 
-    <i class="avatar-modal__dropzone-icon bx bx-image-plus"></i>
+    <i appIcon="bx-image-plus" class="avatar-modal__dropzone-icon"></i>
 
     @if (selectedFile(); as file) {
       <span class="avatar-modal__dropzone-title">{{ file.name }}</span>
@@ -63,7 +63,7 @@
 
   @if (errorMessage(); as error) {
     <p class="avatar-modal__error" role="alert">
-      <i class="bx bx-alert-circle"></i>
+      <i appIcon="bx-alert-circle"></i>
       <span>{{ error | translate: { size: maxSizeMb } }}</span>
     </p>
   }

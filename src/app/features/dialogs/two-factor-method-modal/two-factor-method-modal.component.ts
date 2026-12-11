@@ -11,6 +11,7 @@ import { InputFieldComponent } from '../../../shared/components/input-field/inpu
 import { TranslatePipe } from '../../../shared/pipes/translate/translate.pipe';
 import { TWO_FACTOR_METHOD_OPTIONS } from '../../constants/settings.constant';
 import { UserService } from '../../services/user-service/user.service';
+import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.component';
 
 import type { Signal, WritableSignal } from '@angular/core';
 import type { ValidationError } from '@angular/forms/signals';
@@ -24,7 +25,13 @@ import type {
 
 @Component({
   selector: 'app-two-factor-method-modal',
-  imports: [ButtonComponent, CodeFieldComponent, InputFieldComponent, TranslatePipe],
+  imports: [
+    SvgIconComponent,
+    ButtonComponent,
+    CodeFieldComponent,
+    InputFieldComponent,
+    TranslatePipe,
+  ],
   templateUrl: './two-factor-method-modal.component.html',
   styleUrl: './two-factor-method-modal.component.scss',
 })

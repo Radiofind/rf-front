@@ -55,14 +55,16 @@ describe('ModalContainerComponent', () => {
     const container: HTMLElement = openModal({
       title: 'avatar.title',
       subtitle: 'avatar.subtitle',
-      iconClass: 'bx bx-shield',
+      icon: 'bx-shield',
     });
 
     expect(container.querySelector('.modal__title')?.textContent).toBe('Profile Photo');
     expect(container.querySelector('.modal__subtitle')?.textContent).toBe(
       'Upload a new avatar or remove the current one',
     );
-    expect(container.querySelector('.modal__header .icon i')?.className).toBe('bx bx-shield');
+    expect(container.querySelector('.modal__header .icon use')?.getAttribute('href')).toMatch(
+      /#bx-shield$/,
+    );
   });
 
   it('omits the subtitle and icon when they are not configured', () => {

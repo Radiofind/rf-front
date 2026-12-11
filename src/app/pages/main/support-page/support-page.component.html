@@ -2,13 +2,13 @@
   <header class="support__hero">
     <div class="support__visual" aria-hidden="true">
       <span class="support__orb">
-        <i class="bx bx-headphone"></i>
+        <i appIcon="bx-headphone"></i>
       </span>
     </div>
 
     <div class="support__heading">
       <h1 class="support__title" id="support-title">
-        <i class="bx bx-headphone-mic" aria-hidden="true"></i>
+        <i appIcon="bx-headphone-mic" aria-hidden="true"></i>
         {{ 'support.title' | translate }}
       </h1>
       <p class="support__subtitle">{{ 'support.subtitle' | translate }}</p>
@@ -18,9 +18,9 @@
   <nav class="support__topics" [attr.aria-label]="'support.topicsLabel' | translate">
     @for (topic of topics; track topic.id) {
       <a class="support__topic" [routerLink]="faqLink" [queryParams]="topicQueryParams(topic)">
-        <i class="support__topic-icon" [class]="topic.iconClass" aria-hidden="true"></i>
+        <i class="support__topic-icon" [appIcon]="topic.icon" aria-hidden="true"></i>
         <span class="support__topic-label">{{ topic.label | translate }}</span>
-        <i class="bx bx-chevron-right support__topic-arrow" aria-hidden="true"></i>
+        <i appIcon="bx-chevron-right" class="support__topic-arrow" aria-hidden="true"></i>
       </a>
     }
   </nav>
@@ -33,7 +33,7 @@
         </h2>
         <a class="support__view-all" [routerLink]="faqLink">
           {{ 'support.faq.viewAll' | translate }}
-          <i class="bx bx-arrow-right-stroke" aria-hidden="true"></i>
+          <i appIcon="bx-arrow-right-stroke" aria-hidden="true"></i>
         </a>
       </header>
       <app-faq-accordion [items]="featuredFaq" />
@@ -41,7 +41,7 @@
 
     <section class="support__card support__contact" aria-labelledby="support-contact-title">
       <header class="support__contact-header">
-        <i class="bx bx-envelope support__contact-icon" aria-hidden="true"></i>
+        <i appIcon="bx-envelope" class="support__contact-icon" aria-hidden="true"></i>
         <h2 class="support__card-title" id="support-contact-title">
           {{ 'support.contact.title' | translate }}
         </h2>
@@ -50,7 +50,7 @@
 
       <app-button
         class="support__send"
-        contentIconClass="bx bx-send"
+        contentIcon="bx-send"
         [contentText]="'support.contact.sendMessage' | translate"
         (clickAction)="onSendMessage()"
       />

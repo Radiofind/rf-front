@@ -11,6 +11,7 @@ import {
   findSelectOption,
   hasSelectOptionChildren,
 } from '../../helpers/select-option/select-option.helpers';
+import { SvgIconComponent } from '../svg-icon/svg-icon.component';
 
 import type {
   InputSignal,
@@ -26,7 +27,14 @@ import type { ISelectOption } from '../../models/select-option.model';
 @Component({
   selector: 'app-dropdown-menu',
   exportAs: 'appDropdownMenu',
-  imports: [CdkMenu, CdkMenuItem, CdkMenuItemRadio, CdkMenuTrigger, CdkTargetMenuAim],
+  imports: [
+    SvgIconComponent,
+    CdkMenu,
+    CdkMenuItem,
+    CdkMenuItemRadio,
+    CdkMenuTrigger,
+    CdkTargetMenuAim,
+  ],
   templateUrl: './dropdown-menu.component.html',
   styleUrl: './dropdown-menu.component.scss',
 })

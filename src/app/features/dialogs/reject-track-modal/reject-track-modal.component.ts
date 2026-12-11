@@ -13,6 +13,7 @@ import {
   REJECTION_REASON_OPTIONS,
 } from '../../constants/moderation.constant';
 import { Constants } from '../../../core/constants/constants';
+import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.component';
 
 import type { Signal, WritableSignal } from '@angular/core';
 import type { FieldTree } from '@angular/forms/signals';
@@ -27,6 +28,7 @@ import type {
 @Component({
   selector: 'app-reject-track-modal',
   imports: [
+    SvgIconComponent,
     FormRoot,
     FormField,
     ButtonComponent,

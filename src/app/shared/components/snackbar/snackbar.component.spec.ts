@@ -16,33 +16,33 @@ describe('SnackbarComponent', () => {
     const fixture: ComponentFixture<SnackbarComponent> = await createFixture();
     await fixture.whenStable();
 
-    expect(fixture.componentInstance.iconClass()).toBe(Constants.SNACKBAR_SUCCESS_ICON_CLASS);
+    expect(fixture.componentInstance.icon()).toBe(Constants.SNACKBAR_SUCCESS_ICON);
     expect(fixture.nativeElement.querySelector('.snackbar').classList).toContain(
       'snackbar--success',
     );
   });
 
   it.each([
-    [SnackbarTypeEnum.ERROR, Constants.SNACKBAR_ERROR_ICON_CLASS],
-    [SnackbarTypeEnum.WARNING, Constants.SNACKBAR_WARNING_ICON_CLASS],
-    [SnackbarTypeEnum.INFO, Constants.SNACKBAR_INFO_ICON_CLASS],
+    [SnackbarTypeEnum.ERROR, Constants.SNACKBAR_ERROR_ICON],
+    [SnackbarTypeEnum.WARNING, Constants.SNACKBAR_WARNING_ICON],
+    [SnackbarTypeEnum.INFO, Constants.SNACKBAR_INFO_ICON],
   ])('maps the %s type to its icon', async (type, expectedIcon) => {
     const fixture: ComponentFixture<SnackbarComponent> = await createFixture();
 
     fixture.componentRef.setInput('snackbarType', type);
     await fixture.whenStable();
 
-    expect(fixture.componentInstance.iconClass()).toBe(expectedIcon);
+    expect(fixture.componentInstance.icon()).toBe(expectedIcon);
   });
 
   it('prefers an explicit icon class over the type icon', async () => {
     const fixture: ComponentFixture<SnackbarComponent> = await createFixture();
 
     fixture.componentRef.setInput('snackbarType', SnackbarTypeEnum.ERROR);
-    fixture.componentRef.setInput('snackbarIconClass', 'bx bx-custom');
+    fixture.componentRef.setInput('snackbarIcon', 'bx-music');
     await fixture.whenStable();
 
-    expect(fixture.componentInstance.iconClass()).toBe('bx bx-custom');
+    expect(fixture.componentInstance.icon()).toBe('bx-music');
   });
 
   it('renders the content text', async () => {

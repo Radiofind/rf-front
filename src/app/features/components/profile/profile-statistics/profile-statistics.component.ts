@@ -10,6 +10,7 @@ import {
   PROFILE_STATISTICS_PERIOD_TABS,
   STATISTICS_KPIS,
 } from '../../../constants/statistics.constant';
+import { SvgIconComponent } from '../../../../shared/components/svg-icon/svg-icon.component';
 
 import type { InputSignal, OutputEmitterRef, Signal } from '@angular/core';
 import type { Params } from '@angular/router';
@@ -25,6 +26,7 @@ import type {
   templateUrl: './profile-statistics.component.html',
   styleUrl: './profile-statistics.component.scss',
   imports: [
+    SvgIconComponent,
     StatisticsKpiCardComponent,
     ButtonComponent,
     EmptyStateComponent,

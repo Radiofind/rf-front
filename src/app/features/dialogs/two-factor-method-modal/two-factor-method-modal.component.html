@@ -24,7 +24,7 @@
             [disabled]="isUnavailable(option.value)"
             (change)="onMethodChange(option.value)"
           />
-          <i class="method-modal__icon" [class]="option.iconClass" aria-hidden="true"></i>
+          <i class="method-modal__icon" [appIcon]="option.icon" aria-hidden="true"></i>
           <span class="method-modal__text">
             <span class="method-modal__label">
               {{ option.label | translate }}
@@ -52,12 +52,12 @@
     <app-input-field
       class="method-modal__field"
       name="current-password"
-      iconClass="bx bx-lock"
+      icon="bx-lock"
       [fieldLabel]="'accountSettings.passwordLabel' | translate"
       [inputPlaceholder]="'auth.fields.passwordPlaceholder' | translate"
       [inputType]="isPasswordVisible() ? 'text' : 'password'"
       [hasInputAction]="true"
-      [inputActionIconClass]="isPasswordVisible() ? 'bx bx-eye' : 'bx bx-eye-slash'"
+      [inputActionIcon]="isPasswordVisible() ? 'bx-eye' : 'bx-eye-slash'"
       [value]="password()"
       [errors]="errors()"
       [touched]="hasError()"

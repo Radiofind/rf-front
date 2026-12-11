@@ -4,6 +4,7 @@ import { CompactNumberPipe } from '../../../../shared/pipes/compact-number/compa
 import { PercentValuePipe } from '../../../../shared/pipes/percent-value/percent-value.pipe';
 import { donutSegments } from '../../../../shared/helpers/chart/chart.helpers';
 import { DONUT_SEGMENT_GAP } from '../../../constants/statistics.constant';
+import { SvgIconComponent } from '../../../../shared/components/svg-icon/svg-icon.component';
 
 import type { InputSignal, Signal, WritableSignal } from '@angular/core';
 import type { IDonutSegment } from '../../../../shared/models/chart.model';
@@ -11,7 +12,7 @@ import type { ITrackShare } from '../../../models/statistics-view.model';
 
 @Component({
   selector: 'app-track-share-donut',
-  imports: [TranslatePipe, CompactNumberPipe, PercentValuePipe],
+  imports: [SvgIconComponent, TranslatePipe, CompactNumberPipe, PercentValuePipe],
   templateUrl: './track-share-donut.component.html',
   styleUrl: './track-share-donut.component.scss',
 })

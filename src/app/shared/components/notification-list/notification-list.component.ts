@@ -2,6 +2,7 @@ import { Component, input, signal } from '@angular/core';
 import { TranslatePipe } from '../../pipes/translate/translate.pipe';
 import { RelativeTimePipe } from '../../pipes/relative-time/relative-time.pipe';
 import { NOTIFICATION_MESSAGES } from '../../constants/notification-messages.constant';
+import { SvgIconComponent } from '../svg-icon/svg-icon.component';
 
 import type { InputSignal, WritableSignal } from '@angular/core';
 import type { INotification } from '../../../core/models/notification.model';
@@ -10,7 +11,7 @@ import type { TranslationKey } from '../../../core/types/translation.type';
 
 @Component({
   selector: 'app-notification-list',
-  imports: [TranslatePipe, RelativeTimePipe],
+  imports: [SvgIconComponent, TranslatePipe, RelativeTimePipe],
   templateUrl: './notification-list.component.html',
   styleUrl: './notification-list.component.scss',
 })

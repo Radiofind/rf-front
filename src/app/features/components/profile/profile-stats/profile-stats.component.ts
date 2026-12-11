@@ -1,6 +1,7 @@
 import { Component, input } from '@angular/core';
 import { Constants } from '../../../../core/constants/constants';
 import { TranslatePipe } from '../../../../shared/pipes/translate/translate.pipe';
+import { SvgIconComponent } from '../../../../shared/components/svg-icon/svg-icon.component';
 
 import type { InputSignal } from '@angular/core';
 import type { TranslationKey } from '../../../../core/types/translation.type';
@@ -9,7 +10,7 @@ import type { TranslationKey } from '../../../../core/types/translation.type';
   selector: 'app-profile-stats',
   templateUrl: './profile-stats.component.html',
   styleUrl: './profile-stats.component.scss',
-  imports: [TranslatePipe],
+  imports: [SvgIconComponent, TranslatePipe],
 })
 export class ProfileStatsComponent {
   public readonly registeredAt: InputSignal<string> = input<string>(Constants.DASH);

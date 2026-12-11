@@ -11,6 +11,7 @@ import type { ISelectOption } from '../../shared/models/select-option.model';
 import type { IUploadsStatusTab } from '../models/uploads-status-tab.model';
 import type { ITrackActionOption } from '../models/track-action-option.model';
 import type { ITracksTableConfig } from '../models/tracks-table.model';
+import type { IconName } from '../../core/types/icon-name.type';
 
 export const DEFAULT_UPLOADS_PAGE_SIZE: number = 10;
 
@@ -36,12 +37,12 @@ export const FIRST_SORT_DIRECTION: Readonly<Record<OwnTracksSortEnum, SortDirect
   [OwnTracksSortEnum.UPLOADED]: SortDirectionEnum.DESC,
 };
 
-export const SORT_ICON_CLASSES: Readonly<Record<SortDirectionEnum, string>> = {
-  [SortDirectionEnum.ASC]: 'bx bx-caret-up',
-  [SortDirectionEnum.DESC]: 'bx bx-caret-down',
+export const SORT_ICONS: Readonly<Record<SortDirectionEnum, IconName>> = {
+  [SortDirectionEnum.ASC]: 'bx-caret-up',
+  [SortDirectionEnum.DESC]: 'bx-caret-down',
 };
 
-export const UNSORTED_ICON_CLASS: string = 'bx bx-carets-up-down';
+export const UNSORTED_ICON: IconName = 'bx-carets-up-down';
 
 export const MY_UPLOADS_SKELETON_ROWS: readonly number[] = [1, 2, 3, 4, 5];
 
@@ -97,91 +98,91 @@ export const TRACK_ACTION_OPTIONS: Readonly<Record<TrackActionEnum, ITrackAction
   [TrackActionEnum.DETAILS]: {
     action: TrackActionEnum.DETAILS,
     label: 'myUploads.actions.details',
-    iconClass: 'bx bx-info-circle',
+    icon: 'bx-info-circle',
     isDanger: false,
   },
   [TrackActionEnum.GO_TO_ARTIST_PROFILE]: {
     action: TrackActionEnum.GO_TO_ARTIST_PROFILE,
     label: 'mediaLibrary.actions.goToArtistProfile',
-    iconClass: 'bx bx-user',
+    icon: 'bx-user',
     isDanger: false,
   },
   [TrackActionEnum.EDIT]: {
     action: TrackActionEnum.EDIT,
     label: 'myUploads.actions.edit',
-    iconClass: 'bx bx-edit',
+    icon: 'bx-edit',
     isDanger: false,
   },
   [TrackActionEnum.STATISTICS]: {
     action: TrackActionEnum.STATISTICS,
     label: 'myUploads.actions.statistics',
-    iconClass: 'bx bx-bar-chart',
+    icon: 'bx-bar-chart',
     isDanger: false,
   },
   [TrackActionEnum.SCHEDULE]: {
     action: TrackActionEnum.SCHEDULE,
     label: 'myUploads.actions.schedule',
-    iconClass: 'bx bx-calendar-event',
+    icon: 'bx-calendar-event',
     isDanger: false,
   },
   [TrackActionEnum.REQUEST_SCHEDULE_CHANGE]: {
     action: TrackActionEnum.REQUEST_SCHEDULE_CHANGE,
     label: 'myUploads.actions.requestScheduleChange',
-    iconClass: 'bx bx-clock',
+    icon: 'bx-clock',
     isDanger: false,
   },
   [TrackActionEnum.REJECTION_REASON]: {
     action: TrackActionEnum.REJECTION_REASON,
     label: 'myUploads.actions.rejectionReason',
-    iconClass: 'bx bx-message-x',
+    icon: 'bx-message-x',
     isDanger: false,
   },
   [TrackActionEnum.SUBMIT]: {
     action: TrackActionEnum.SUBMIT,
     label: 'myUploads.actions.submit',
-    iconClass: 'bx bx-send',
+    icon: 'bx-send',
     isDanger: false,
   },
   [TrackActionEnum.RESUBMIT]: {
     action: TrackActionEnum.RESUBMIT,
     label: 'myUploads.actions.resubmit',
-    iconClass: 'bx bx-refresh-cw',
+    icon: 'bx-refresh-cw',
     isDanger: false,
   },
   [TrackActionEnum.CANCEL_SUBMISSION]: {
     action: TrackActionEnum.CANCEL_SUBMISSION,
     label: 'myUploads.actions.cancelSubmission',
-    iconClass: 'bx bx-undo',
+    icon: 'bx-undo',
     isDanger: false,
   },
   [TrackActionEnum.DOWNLOAD]: {
     action: TrackActionEnum.DOWNLOAD,
     label: 'myUploads.actions.download',
-    iconClass: 'bx bx-arrow-down-circle',
+    icon: 'bx-arrow-down-circle',
     isDanger: false,
   },
   [TrackActionEnum.DELETE]: {
     action: TrackActionEnum.DELETE,
     label: 'myUploads.actions.delete',
-    iconClass: 'bx bx-trash',
+    icon: 'bx-trash',
     isDanger: true,
   },
   [TrackActionEnum.REPORT]: {
     action: TrackActionEnum.REPORT,
     label: 'mediaLibrary.actions.report',
-    iconClass: 'bx bx-flag',
+    icon: 'bx-flag',
     isDanger: false,
   },
   [TrackActionEnum.ADD_TO_LIBRARY]: {
     action: TrackActionEnum.ADD_TO_LIBRARY,
     label: 'overview.actions.addToLibrary',
-    iconClass: 'bx bx-heart-plus',
+    icon: 'bx-heart-plus',
     isDanger: false,
   },
   [TrackActionEnum.REMOVE_FROM_LIBRARY]: {
     action: TrackActionEnum.REMOVE_FROM_LIBRARY,
     label: 'mediaLibrary.actions.remove',
-    iconClass: 'bx bx-heart-break',
+    icon: 'bx-heart-break',
     isDanger: true,
   },
 };

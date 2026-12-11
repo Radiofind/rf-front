@@ -4,6 +4,7 @@ import { ArtistTypeRequestEnum } from '../../../../core/enums/artist-type.enum';
 import { ARTIST_TYPE_LABELS, ARTIST_TYPE_TEXTS } from '../../../constants/artist-type.constant';
 import { TranslatePipe } from '../../../../shared/pipes/translate/translate.pipe';
 import { SOCIAL_LINKS } from '../../../constants/edit-profile.constant';
+import { SvgIconComponent } from '../../../../shared/components/svg-icon/svg-icon.component';
 
 import type { InputSignal, OutputEmitterRef, Signal } from '@angular/core';
 import type { ArtistTypeRequest } from '../../../../core/types/artist-type-request.type';
@@ -15,7 +16,7 @@ import type { ISocialLinkConfig, ISocialLinkItem } from '../../../models/edit-pr
   selector: 'app-profile-hero',
   templateUrl: './profile-hero.component.html',
   styleUrl: './profile-hero.component.scss',
-  imports: [TranslatePipe],
+  imports: [SvgIconComponent, TranslatePipe],
 })
 export class ProfileHeroComponent {
   public readonly userFullName: InputSignal<string> = input<string>(Constants.DASH);
@@ -57,7 +58,7 @@ export class ProfileHeroComponent {
 
     return SOCIAL_LINKS.flatMap((link: ISocialLinkConfig) => {
       const url: string | undefined = socialLinks[link.key]?.trim();
-      return url ? [{ key: link.key, label: link.label, iconClass: link.iconClass, url: url }] : [];
+      return url ? [{ key: link.key, label: link.label, icon: link.icon, url: url }] : [];
     });
   });
 

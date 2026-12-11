@@ -108,8 +108,10 @@ describe('ProfileTracksComponent', () => {
     await fixture.whenStable();
     const item: HTMLElement = fixture.nativeElement.querySelector('.tracks__item');
 
-    expect(item.querySelector('.tracks__play i')?.className).toContain('bx-pause');
-    expect(item.querySelectorAll('.tracks__stat i')[1]?.classList.contains('bxf')).toBe(true);
+    expect(item.querySelector('.tracks__play use')?.getAttribute('href')).toMatch(/#bxf-pause$/);
+    expect(item.querySelectorAll('.tracks__stat use')[1]?.getAttribute('href')).toMatch(
+      /#bxf-heart$/,
+    );
   });
 
   it('shows a dash when the length is unknown', async () => {

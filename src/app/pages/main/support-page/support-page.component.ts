@@ -7,6 +7,7 @@ import { SupportContactService } from '../../../features/services/support-contac
 import { FEATURED_FAQ_ITEMS, SUPPORT_TOPICS } from '../../../features/constants/support.constant';
 import { ButtonComponent } from '../../../shared/components/button/button.component';
 import { TranslatePipe } from '../../../shared/pipes/translate/translate.pipe';
+import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.component';
 
 import type { Params } from '@angular/router';
 import type { IFaqItem, ISupportTopic } from '../../../features/models/support.model';
@@ -15,7 +16,7 @@ import type { IFaqItem, ISupportTopic } from '../../../features/models/support.m
   selector: 'app-support-page',
   templateUrl: './support-page.component.html',
   styleUrl: './support-page.component.scss',
-  imports: [RouterLink, FaqAccordionComponent, ButtonComponent, TranslatePipe],
+  imports: [SvgIconComponent, RouterLink, FaqAccordionComponent, ButtonComponent, TranslatePipe],
 })
 export class SupportPageComponent {
   private readonly supportContactService: SupportContactService = inject(SupportContactService);

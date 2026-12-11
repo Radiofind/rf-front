@@ -6,15 +6,17 @@ import { IconComponent } from '../../icon/icon.component';
 import { ModalSizeEnum } from '../../../../core/enums/modal-size.enum';
 import { TranslatePipe } from '../../../pipes/translate/translate.pipe';
 import { TranslationService } from '../../../services/translation-service/translation.service';
+import { SvgIconComponent } from '../../svg-icon/svg-icon.component';
 
 import type { Signal, WritableSignal } from '@angular/core';
 import type { ModalSize } from '../../../../core/types/modal-size.type';
 import type { TranslationKey } from '../../../../core/types/translation.type';
 import type { IModalDialogConfig } from '../../../models/modal.model';
+import type { IconName } from '../../../../core/types/icon-name.type';
 
 @Component({
   selector: 'app-modal-container',
-  imports: [CdkPortalOutlet, IconComponent, TranslatePipe],
+  imports: [SvgIconComponent, CdkPortalOutlet, IconComponent, TranslatePipe],
   templateUrl: './modal-container.component.html',
   styleUrl: './modal-container.component.scss',
   host: {
@@ -64,8 +66,8 @@ export class ModalContainerComponent extends CdkDialogContainer<IModalDialogConf
     return this._config.subtitle ?? null;
   }
 
-  public get iconClass(): string | null {
-    return this._config.iconClass ?? null;
+  public get icon(): IconName | null {
+    return this._config.icon ?? null;
   }
 
   public get size(): ModalSize {
