@@ -75,6 +75,10 @@
 
   &-input[type='date'] {
     color-scheme: dark;
+
+    &::-webkit-calendar-picker-indicator {
+      display: none;
+    }
   }
 
   &-textarea {
@@ -188,12 +192,6 @@
     margin-top: 6px;
     margin-bottom: 16px;
     font-size: 13px;
-  }
-}
-
-.field--compact .field-input[type='date'] {
-  &::-webkit-calendar-picker-indicator {
-    display: none;
   }
 }
 
