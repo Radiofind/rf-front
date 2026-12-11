@@ -58,6 +58,7 @@ export const IT_TRANSLATIONS: Translations = {
     collapse: 'Comprimi menu',
     expand: 'Espandi menu',
     openAccountSettings: "Apri le impostazioni dell'account",
+    overview: 'Panoramica',
     mediaLibrary: 'Libreria multimediale',
     uploadTrack: 'Carica brano',
     myUploads: 'I miei caricamenti',
@@ -388,6 +389,22 @@ export const IT_TRANSLATIONS: Translations = {
       loadFailedTitle: 'Impossibile caricare i tuoi caricamenti',
       loadFailedDescription: 'Controlla la connessione e riprova.',
       retry: 'Riprova',
+    },
+  },
+  overview: {
+    title: 'Panoramica',
+    subtitle: 'Tutti i brani pubblicati su Radiofind, in un unico posto.',
+    searchPlaceholder: 'Cerca tra tutti i brani...',
+    pagination: 'Pagine della panoramica',
+    radioModeHint:
+      'La modalità radio è attiva. Disattivala nelle Impostazioni per ascoltare i brani qui.',
+    actions: {
+      addToLibrary: 'Aggiungi alla libreria',
+    },
+    empty: {
+      emptyTitle: 'Nessun brano è ancora stato pubblicato',
+      emptyDescription: 'I brani pubblicati compaiono qui non appena i moderatori li approvano.',
+      loadFailedTitle: 'Impossibile caricare i brani',
     },
   },
   mediaLibrary: {
@@ -1403,6 +1420,7 @@ export const IT_TRANSLATIONS: Translations = {
   },
   messages: {
     accountDeleted: 'Il tuo account è stato eliminato',
+    trackAddedToLibrary: 'Brano aggiunto alla tua libreria',
     trackRemovedFromLibrary: 'Brano rimosso dalla tua mediateca',
     trackReported: 'Grazie! La tua segnalazione è stata inviata ai moderatori.',
     trackAlreadyReported: 'Hai già segnalato questo brano',

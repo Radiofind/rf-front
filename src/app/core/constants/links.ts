@@ -18,6 +18,8 @@ export class Links {
 
   public static readonly WILDCARD_PATH: string = '**';
 
+  public static readonly OVERVIEW_URL: string = 'overview';
+
   public static readonly MEDIA_LIBRARY_URL: string = 'media-library';
 
   public static readonly UPLOAD_TRACK_URL: string = 'upload-track';

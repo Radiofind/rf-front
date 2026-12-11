@@ -1,4 +1,5 @@
 export enum SidebarMenuItemEnum {
+  OVERVIEW = 'overview',
   MEDIA_LIBRARY = 'media-library',
   UPLOAD_TRACK = 'upload-track',
   MY_UPLOADS = 'my-uploads',

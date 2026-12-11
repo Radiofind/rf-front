@@ -172,6 +172,12 @@ export const TRACK_ACTION_OPTIONS: Readonly<Record<TrackActionEnum, ITrackAction
     iconClass: 'bx bx-flag',
     isDanger: false,
   },
+  [TrackActionEnum.ADD_TO_LIBRARY]: {
+    action: TrackActionEnum.ADD_TO_LIBRARY,
+    label: 'overview.actions.addToLibrary',
+    iconClass: 'bx bx-heart-plus',
+    isDanger: false,
+  },
   [TrackActionEnum.REMOVE_FROM_LIBRARY]: {
     action: TrackActionEnum.REMOVE_FROM_LIBRARY,
     label: 'mediaLibrary.actions.remove',

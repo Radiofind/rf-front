@@ -57,6 +57,7 @@ export const DE_TRANSLATIONS: Translations = {
     collapse: 'Menü einklappen',
     expand: 'Menü ausklappen',
     openAccountSettings: 'Kontoeinstellungen öffnen',
+    overview: 'Übersicht',
     mediaLibrary: 'Mediathek',
     uploadTrack: 'Track hochladen',
     myUploads: 'Meine Uploads',
@@ -389,6 +390,22 @@ export const DE_TRANSLATIONS: Translations = {
       loadFailedTitle: 'Deine Uploads konnten nicht geladen werden',
       loadFailedDescription: 'Prüfe deine Verbindung und versuche es erneut.',
       retry: 'Erneut versuchen',
+    },
+  },
+  overview: {
+    title: 'Übersicht',
+    subtitle: 'Alle veröffentlichten Tracks auf Radiofind an einem Ort.',
+    searchPlaceholder: 'Alle Tracks durchsuchen...',
+    pagination: 'Übersichtsseiten',
+    radioModeHint:
+      'Der Radiomodus ist aktiv. Deaktiviere ihn in den Einstellungen, um Tracks hier anzuhören.',
+    actions: {
+      addToLibrary: 'Zur Bibliothek hinzufügen',
+    },
+    empty: {
+      emptyTitle: 'Noch keine Tracks veröffentlicht',
+      emptyDescription: 'Veröffentlichte Tracks erscheinen hier, sobald Moderatoren sie freigeben.',
+      loadFailedTitle: 'Die Tracks konnten nicht geladen werden',
     },
   },
   mediaLibrary: {
@@ -1408,6 +1425,7 @@ export const DE_TRANSLATIONS: Translations = {
   },
   messages: {
     accountDeleted: 'Dein Konto wurde gelöscht',
+    trackAddedToLibrary: 'Track zu deiner Bibliothek hinzugefügt',
     trackRemovedFromLibrary: 'Track aus deiner Mediathek entfernt',
     trackReported: 'Danke! Deine Meldung wurde an unsere Moderatoren gesendet.',
     trackAlreadyReported: 'Du hast diesen Track bereits gemeldet',

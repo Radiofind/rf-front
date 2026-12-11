@@ -11,6 +11,7 @@ import { notificationsFeature } from './notifications/notifications.feature';
 import { playerFeature } from './player/player.feature';
 import { myUploadsFeature } from './my-uploads/my-uploads.feature';
 import { mediaLibraryFeature } from './media-library/media-library.feature';
+import { overviewFeature } from './overview/overview.feature';
 import { accountSettingsFeature } from './account-settings/account-settings.feature';
 import { statisticsFeature } from './statistics/statistics.feature';
 import { publicProfileFeature } from './public-profile/public-profile.feature';
@@ -27,6 +28,7 @@ import * as notificationsEffects from './notifications/notifications.effects';
 import * as playerEffects from './player/player.effects';
 import * as myUploadsEffects from './my-uploads/my-uploads.effects';
 import * as mediaLibraryEffects from './media-library/media-library.effects';
+import * as overviewEffects from './overview/overview.effects';
 import * as accountSettingsEffects from './account-settings/account-settings.effects';
 import * as statisticsEffects from './statistics/statistics.effects';
 import * as publicProfileEffects from './public-profile/public-profile.effects';
@@ -61,6 +63,7 @@ export function provideMainLayoutStore(): EnvironmentProviders[] {
     provideState(playerFeature),
     provideState(myUploadsFeature),
     provideState(mediaLibraryFeature),
+    provideState(overviewFeature),
     provideState(accountSettingsFeature),
     provideState(statisticsFeature),
     provideState(publicProfileFeature),
@@ -76,6 +79,7 @@ export function provideMainLayoutStore(): EnvironmentProviders[] {
       playerEffects,
       myUploadsEffects,
       mediaLibraryEffects,
+      overviewEffects,
       accountSettingsEffects,
       statisticsEffects,
       publicProfileEffects,

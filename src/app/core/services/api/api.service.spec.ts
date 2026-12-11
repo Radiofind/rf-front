@@ -15,6 +15,7 @@ import { RejectionReasonEnum } from '../../enums/rejection-reason.enum';
 import { TrackReportStatusEnum } from '../../enums/track-report-status.enum';
 import { OwnTracksSortEnum } from '../../enums/own-tracks-sort.enum';
 import { LibrarySortEnum } from '../../enums/library-sort.enum';
+import { CatalogSortEnum } from '../../enums/catalog-sort.enum';
 import { TwoFactorMethodEnum } from '../../enums/two-factor-method.enum';
 import { TrackReportReasonEnum } from '../../enums/track-report-reason.enum';
 
@@ -1097,6 +1098,31 @@ describe('ApiService', () => {
       expect(request.request.params.toString()).toBe(params);
 
       request.flush({ items: [], page: 0, size: 10, totalElements: 0, hasNext: false });
+    });
+
+    it.each([
+      ['neon', 'page=1&size=20&sort=TITLE&direction=ASC&search=neon'],
+      ['', 'page=1&size=20&sort=TITLE&direction=ASC'],
+    ])('asks for the published tracks with the search %j', (search: string, params: string) => {
+      service
+        .getCatalog({
+          search: search,
+          sort: CatalogSortEnum.TITLE,
+          direction: SortDirectionEnum.ASC,
+          page: 1,
+          size: 20,
+        })
+        .subscribe();
+
+      const request: TestRequest = httpMock.expectOne(
+        (candidate) => candidate.url === '/api/tracks',
+      );
+
+      expect(request.request.method).toBe('GET');
+      expect(request.request.params.toString()).toBe(params);
+      expect(request.request.context.get(SKIP_GLOBAL_LOADER)).toBe(true);
+
+      request.flush({ items: [], page: 1, size: 20, totalElements: 0, hasNext: false });
     });
 
     it('reads the details of a library track', () => {

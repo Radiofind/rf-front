@@ -5,7 +5,7 @@ import { provideEffects } from '@ngrx/effects';
 import { of, Subject, throwError } from 'rxjs';
 import { playerFeature } from './player.feature';
 import * as playerEffects from './player.effects';
-import { PlayerActions } from './player.actions';
+import { PlayerActions, PlayerApiActions } from './player.actions';
 import { TrackService } from '../../features/services/track-service/track.service';
 import { settingsFeature } from '../settings/settings.feature';
 import { SettingsApiActions } from '../settings/settings.actions';
@@ -13,6 +13,7 @@ import { AudioPlayerActions } from '../ui/audio-player.actions';
 import { GeneralSettingsPageActions } from '../ui/general-settings-page.actions';
 import { MainLayoutActions } from '../ui/main-layout.actions';
 import { MyUploadsPageActions } from '../ui/my-uploads-page.actions';
+import { OverviewPageActions } from '../ui/overview-page.actions';
 import { MyUploadsApiActions } from '../my-uploads/my-uploads.actions';
 import { AudioPlayerService } from '../../features/services/audio-player-service/audio-player.service';
 import { SnackbarService } from '../../shared/services/snackbar-service/snackbar.service';
@@ -282,6 +283,23 @@ describe('player state', () => {
     expect(store.selectSignal(playerFeature.selectCurrentTrack)()).toBe(third);
     expect(store.selectSignal(playerFeature.selectOrder)()[0]).toBe(2);
   });
+  it('plays a track picked on the overview and pauses it when its cover is clicked again', () => {
+    store.dispatch(OverviewPageActions.trackPlayed({ queue: [first, second], startIndex: 1 }));
+
+    store.dispatch(OverviewPageActions.playbackToggled());
+
+    expect(store.selectSignal(playerFeature.selectCurrentTrack)()).toEqual(second);
+    expect(store.selectSignal(playerFeature.selectIsPlaying)()).toBe(false);
+  });
+
+  it('shows the like of the current track once it was saved outside the player', () => {
+    store.dispatch(PlayerActions.queueStarted({ queue: [first], startIndex: 0 }));
+
+    store.dispatch(PlayerApiActions.likeSaved({ trackId: 1, liked: true }));
+
+    expect(store.selectSignal(playerFeature.selectIsCurrentTrackLiked)()).toBe(true);
+  });
+
   it('saves a like of the current track on the server', () => {
     store.dispatch(PlayerActions.queueStarted({ queue: [first], startIndex: 0 }));
 

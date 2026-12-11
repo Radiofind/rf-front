@@ -59,6 +59,7 @@ export const FR_TRANSLATIONS: Translations = {
     collapse: 'Réduire le menu',
     expand: 'Développer le menu',
     openAccountSettings: 'Ouvrir les paramètres du compte',
+    overview: 'Aperçu',
     mediaLibrary: 'Médiathèque',
     uploadTrack: 'Téléverser un titre',
     myUploads: 'Mes titres',
@@ -393,6 +394,23 @@ export const FR_TRANSLATIONS: Translations = {
       loadFailedTitle: 'Impossible de charger vos uploads',
       loadFailedDescription: 'Vérifiez votre connexion et réessayez.',
       retry: 'Réessayer',
+    },
+  },
+  overview: {
+    title: 'Aperçu',
+    subtitle: 'Tous les morceaux publiés sur Radiofind, au même endroit.',
+    searchPlaceholder: 'Rechercher dans tous les morceaux...',
+    pagination: "Pages de l'aperçu",
+    radioModeHint:
+      'Le mode radio est activé. Désactivez-le dans les paramètres pour écouter les morceaux ici.',
+    actions: {
+      addToLibrary: 'Ajouter à la bibliothèque',
+    },
+    empty: {
+      emptyTitle: "Aucun morceau n'est encore publié",
+      emptyDescription:
+        'Les morceaux publiés apparaissent ici dès que les modérateurs les approuvent.',
+      loadFailedTitle: 'Impossible de charger les morceaux',
     },
   },
   mediaLibrary: {
@@ -1418,6 +1436,7 @@ export const FR_TRANSLATIONS: Translations = {
   },
   messages: {
     accountDeleted: 'Votre compte a été supprimé',
+    trackAddedToLibrary: 'Morceau ajouté à votre bibliothèque',
     trackRemovedFromLibrary: 'Morceau retiré de votre médiathèque',
     trackReported: 'Merci ! Votre signalement a été transmis à nos modérateurs.',
     trackAlreadyReported: 'Vous avez déjà signalé ce morceau',
