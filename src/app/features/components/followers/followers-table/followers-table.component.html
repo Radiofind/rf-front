@@ -1,0 +1,139 @@
+<table
+  class="followers-table"
+  [class.followers-table--loading]="isLoading()"
+  [attr.aria-busy]="isLoading()"
+>
+  <thead>
+    <tr>
+      <th class="followers-table__head followers-table__head--position" scope="col">
+        {{ 'followers.columns.position' | translate }}
+      </th>
+      <th
+        class="followers-table__head followers-table__head--user"
+        scope="col"
+        [attr.aria-sort]="ariaSort(sorts.NAME)"
+      >
+        <ng-container
+          *ngTemplateOutlet="
+            sortButton;
+            context: { $implicit: sorts.NAME, label: 'followers.columns.user' }
+          "
+        />
+      </th>
+      <th class="followers-table__head followers-table__head--about" scope="col">
+        {{ 'followers.columns.about' | translate }}
+      </th>
+      <th class="followers-table__head followers-table__head--genres" scope="col">
+        {{ 'followers.columns.genres' | translate }}
+      </th>
+      <th
+        class="followers-table__head followers-table__head--since"
+        scope="col"
+        [attr.aria-sort]="ariaSort(sorts.FOLLOWED)"
+      >
+        <ng-container
+          *ngTemplateOutlet="
+            sortButton;
+            context: { $implicit: sorts.FOLLOWED, label: 'followers.columns.since' }
+          "
+        />
+      </th>
+      <th class="followers-table__head followers-table__head--action" scope="col">
+        {{ 'followers.columns.action' | translate }}
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (row of rows(); track row.publicId) {
+      @let hiddenGenreCount = row.genres.length - visibleGenres;
+
+      <tr class="followers-table__row">
+        <td class="followers-table__cell followers-table__cell--position">{{ row.position }}</td>
+
+        <td class="followers-table__cell">
+          <a
+            class="followers-table__user"
+            [routerLink]="profileLink(row)"
+            [title]="'followers.openProfile' | translate: { name: row.displayName }"
+          >
+            <span class="followers-table__avatar">
+              @if (row.avatarSrc) {
+                <img class="followers-table__avatar-image" [src]="row.avatarSrc" alt="" />
+              } @else {
+                <i class="bx bx-user" aria-hidden="true"></i>
+              }
+            </span>
+            <span class="followers-table__info">
+              <span class="followers-table__name">{{ row.displayName }}</span>
+              <span class="followers-table__since followers-table__since--inline">{{
+                row.followedAt | dateTime
+              }}</span>
+            </span>
+          </a>
+        </td>
+
+        <td class="followers-table__cell followers-table__cell--about">
+          <span class="followers-table__about" [title]="row.shortDescription ?? ''">{{
+            row.shortDescription ?? emptyValue
+          }}</span>
+        </td>
+
+        <td class="followers-table__cell followers-table__cell--genres">
+          @if (row.genres.length) {
+            <ul class="followers-table__genres">
+              @for (genre of row.genres.slice(0, visibleGenres); track genre) {
+                @let genreKey = genreLabel(genre);
+                <li class="followers-table__genre">
+                  {{ genreKey ? (genreKey | translate) : genre }}
+                </li>
+              }
+              @if (hiddenGenreCount > 0) {
+                <li
+                  class="followers-table__genre followers-table__genre--more"
+                  [title]="'followers.moreGenres' | translate: { genres: hiddenGenres(row) }"
+                >
+                  +{{ hiddenGenreCount }}
+                </li>
+              }
+            </ul>
+          } @else {
+            <span class="followers-table__empty">{{ emptyValue }}</span>
+          }
+        </td>
+
+        <td class="followers-table__cell followers-table__cell--since">
+          <span class="followers-table__since">{{ row.followedAt | dateTime }}</span>
+        </td>
+
+        <td class="followers-table__cell followers-table__cell--action">
+          @if (row.canFollow || row.following) {
+            <app-follow-button
+              [name]="row.displayName"
+              [following]="row.following"
+              [pending]="row.isFollowPending"
+              [followBack]="true"
+              (followClicked)="followClicked.emit(row.publicId)"
+              (unfollowClicked)="unfollowClicked.emit(row.publicId)"
+            />
+          } @else {
+            <span class="followers-table__empty">{{ emptyValue }}</span>
+          }
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<ng-template #sortButton let-sort let-label="label">
+  <button
+    type="button"
+    class="followers-table__sort"
+    [class.followers-table__sort--active]="sort === activeSort()"
+    [title]="'myUploads.sortBy' | translate: { column: (label | translate) }"
+    (click)="sortSelected.emit(sort)"
+  >
+    <span>{{ label | translate }}</span>
+    <i class="followers-table__sort-icon" [class]="sortIconClass(sort)" aria-hidden="true"></i>
+  </button>
+</ng-template>

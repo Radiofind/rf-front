@@ -30,6 +30,7 @@ describe('UserProfilePageComponent', () => {
     canFollow: true,
     details: {
       artistType: 'BAND',
+      artistName: 'Neon Engines',
       mainGenres: [],
       additionalGenres: [],
       shortDescription: 'Analytical soundscapes',
@@ -177,6 +178,25 @@ describe('UserProfilePageComponent', () => {
 
     expect(values).toEqual(['4', '2', '9', 'Mar 2025']);
     expect(element(fixture).textContent).not.toContain('Date of Birth');
+  });
+
+  it('names the person in the hero and their band only in the details', async () => {
+    const fixture: ComponentFixture<UserProfilePageComponent> = await createFixture({
+      profile: visible,
+    });
+
+    expect(element(fixture).querySelector('.hero__name')?.textContent.trim()).toBe('Nova');
+    expect(element(fixture).querySelector('.details__value')?.textContent.trim()).toBe(
+      'Neon Engines',
+    );
+  });
+
+  it('shows a dash for a person without an artist name', async () => {
+    const fixture: ComponentFixture<UserProfilePageComponent> = await createFixture({
+      profile: { ...visible, details: { ...visible.details!, artistName: null } },
+    });
+
+    expect(element(fixture).querySelector('.details__value')?.textContent.trim()).toBe('-');
   });
 
   it('offers no statistics on the profile of another user', async () => {

@@ -8,6 +8,7 @@ describe('FollowButtonComponent', () => {
   const createFixture = async (inputs: {
     following?: boolean;
     pending?: boolean;
+    followBack?: boolean;
   }): Promise<ComponentFixture<FollowButtonComponent>> => {
     await TestBed.configureTestingModule({ imports: [FollowButtonComponent] }).compileComponents();
     const fixture: ComponentFixture<FollowButtonComponent> =
@@ -15,6 +16,7 @@ describe('FollowButtonComponent', () => {
     fixture.componentRef.setInput('name', 'Nova');
     fixture.componentRef.setInput('following', inputs.following ?? false);
     fixture.componentRef.setInput('pending', inputs.pending ?? false);
+    fixture.componentRef.setInput('followBack', inputs.followBack ?? false);
     await fixture.whenStable();
     return fixture;
   };
@@ -37,6 +39,25 @@ describe('FollowButtonComponent', () => {
 
     expect(button(fixture).textContent.trim()).toBe('Unfollow');
     expect(button(fixture).getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('offers to follow back someone who follows the user', async () => {
+    const fixture: ComponentFixture<FollowButtonComponent> = await createFixture({
+      followBack: true,
+    });
+
+    expect(button(fixture).textContent.trim()).toBe('Follow back');
+    expect(button(fixture).getAttribute('aria-label')).toBe('Follow Nova back');
+  });
+
+  it('offers to unfollow a follower the user already follows back', async () => {
+    const fixture: ComponentFixture<FollowButtonComponent> = await createFixture({
+      following: true,
+      followBack: true,
+    });
+
+    expect(button(fixture).textContent.trim()).toBe('Unfollow');
+    expect(button(fixture).getAttribute('aria-label')).toBe('Unfollow Nova');
   });
 
   it('asks to follow on click', async () => {

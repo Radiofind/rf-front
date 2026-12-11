@@ -1,0 +1,83 @@
+@switch (kind()) {
+  @case (kinds.NO_FOLLOWERS) {
+    <section class="no-followers" aria-labelledby="no-followers-title">
+      <div class="no-followers__glow" aria-hidden="true">
+        <i class="bx bx-group"></i>
+      </div>
+
+      <h2 class="no-followers__title" id="no-followers-title">
+        {{ 'followers.empty.noFollowersTitle' | translate }}
+      </h2>
+      <p class="no-followers__description">
+        {{ 'followers.empty.noFollowersDescription' | translate }}
+      </p>
+
+      <ol
+        class="no-followers__steps"
+        [attr.aria-label]="'followers.empty.journeyLabel' | translate"
+      >
+        <li class="no-followers__step no-followers__step--publish">
+          <span class="no-followers__step-icon" aria-hidden="true">
+            <i class="bx bx-arrow-up-circle"></i>
+          </span>
+          <span class="no-followers__step-title">{{
+            'followers.empty.stepPublishTitle' | translate
+          }}</span>
+          <span class="no-followers__step-text">{{
+            'followers.empty.stepPublishText' | translate
+          }}</span>
+        </li>
+        <li class="no-followers__step">
+          <span class="no-followers__step-icon" aria-hidden="true">
+            <i class="bx bx-share"></i>
+          </span>
+          <span class="no-followers__step-title">{{
+            'followers.empty.stepShareTitle' | translate
+          }}</span>
+          <span class="no-followers__step-text">{{
+            'followers.empty.stepShareText' | translate
+          }}</span>
+        </li>
+        <li class="no-followers__step no-followers__step--grow">
+          <span class="no-followers__step-icon" aria-hidden="true">
+            <i class="bx bx-group"></i>
+          </span>
+          <span class="no-followers__step-title">{{
+            'followers.empty.stepGrowTitle' | translate
+          }}</span>
+          <span class="no-followers__step-text">{{
+            'followers.empty.stepGrowText' | translate
+          }}</span>
+        </li>
+      </ol>
+    </section>
+  }
+
+  @case (kinds.NO_SEARCH_MATCH) {
+    <div class="no-match">
+      <app-empty-state
+        emptyIconClass="bx bx-search-x"
+        [emptyTitle]="'myUploads.empty.noSearchTitle' | translate: { query: search().trim() }"
+        [emptyDescription]="'myUploads.empty.noSearchDescription' | translate"
+      />
+      <button class="no-match__action" type="button" (click)="resetClicked.emit()">
+        <i class="bx bx-x" aria-hidden="true"></i>
+        <span>{{ 'mediaLibrary.empty.clearSearch' | translate }}</span>
+      </button>
+    </div>
+  }
+
+  @case (kinds.LOAD_FAILED) {
+    <div class="no-match" role="alert">
+      <app-empty-state
+        emptyIconClass="bx bx-alert-circle"
+        [emptyTitle]="'followers.empty.loadFailedTitle' | translate"
+        [emptyDescription]="'myUploads.empty.loadFailedDescription' | translate"
+      />
+      <button class="no-match__action" type="button" (click)="retryClicked.emit()">
+        <i class="bx bx-refresh-cw" aria-hidden="true"></i>
+        <span>{{ 'myUploads.empty.retry' | translate }}</span>
+      </button>
+    </div>
+  }
+}

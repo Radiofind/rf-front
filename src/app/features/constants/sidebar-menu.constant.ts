@@ -9,6 +9,13 @@ const OVERVIEW_ITEM: ISidebarMenuItem = {
   link: SidebarMenuItemEnum.OVERVIEW,
 };
 
+const FOLLOWERS_ITEM: ISidebarMenuItem = {
+  id: SidebarMenuItemEnum.FOLLOWERS,
+  label: 'sidebar.followers',
+  iconClass: 'bx bx-group',
+  link: SidebarMenuItemEnum.FOLLOWERS,
+};
+
 const MEDIA_LIBRARY_ITEM: ISidebarMenuItem = {
   id: SidebarMenuItemEnum.MEDIA_LIBRARY,
   label: 'sidebar.mediaLibrary',
@@ -65,6 +72,7 @@ export const ADMIN_SIDEBAR_MENU_ITEMS: readonly ISidebarMenuItem[] = [
 
 export const SIDEBAR_MENU_ITEMS: readonly ISidebarMenuItem[] = [
   OVERVIEW_ITEM,
+  FOLLOWERS_ITEM,
   MEDIA_LIBRARY_ITEM,
   UPLOAD_TRACK_ITEM,
   MY_UPLOADS_ITEM,
@@ -76,6 +84,7 @@ export const MOBILE_SIDEBAR_MENU_ITEMS: readonly ISidebarMenuItem[] = [
   MY_UPLOADS_ITEM,
   UPLOAD_TRACK_ITEM,
   OVERVIEW_ITEM,
+  FOLLOWERS_ITEM,
   MEDIA_LIBRARY_ITEM,
   STATISTICS_ITEM,
   SUPPORT_ITEM,

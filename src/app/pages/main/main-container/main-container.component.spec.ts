@@ -133,6 +133,7 @@ describe('MainContainerComponent', () => {
 
     expect(items).toEqual([
       'Overview',
+      'Followers',
       'Media Library',
       'Upload Track',
       'My Uploads',

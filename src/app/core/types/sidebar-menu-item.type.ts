@@ -1,5 +1,6 @@
 export type SidebarMenuItemType =
   | 'overview'
+  | 'followers'
   | 'media-library'
   | 'upload-track'
   | 'my-uploads'
