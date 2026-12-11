@@ -1429,6 +1429,7 @@ export const ES_TRANSLATIONS: Translations = {
     trackRemovedFromLibrary: 'Pista quitada de tu biblioteca',
     trackReported: '¡Gracias! Tu denuncia se envió a nuestros moderadores.',
     trackAlreadyReported: 'Ya denunciaste esta pista',
+    trackUnavailable: 'Esta pista ya no está disponible',
     submissionCancelled: 'Envío cancelado. La pista ahora es un borrador.',
     trackSubmitted: 'Pista enviada a revisión',
     trackResubmitted: 'Pista reenviada a revisión',

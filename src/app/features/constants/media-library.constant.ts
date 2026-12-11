@@ -81,5 +81,6 @@ export const MEDIA_LIBRARY_MESSAGES = {
   removed: 'messages.trackRemovedFromLibrary',
   reported: 'messages.trackReported',
   alreadyReported: 'messages.trackAlreadyReported',
+  unavailable: 'messages.trackUnavailable',
   actionFailed: 'messages.trackActionFailed',
 } as const satisfies Record<string, TranslationKey>;

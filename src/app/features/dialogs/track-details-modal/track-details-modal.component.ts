@@ -1,8 +1,9 @@
-import { Component, computed, inject, linkedSignal } from '@angular/core';
+import { Component, computed, effect, inject, linkedSignal } from '@angular/core';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { HttpErrorResponse } from '@angular/common/http';
 import { form, FormField, FormRoot } from '@angular/forms/signals';
+import { Store } from '@ngrx/store';
 import { firstValueFrom } from 'rxjs';
 import { Constants } from '../../../core/constants/constants';
 import { ButtonComponent } from '../../../shared/components/button/button.component';
@@ -15,9 +16,11 @@ import { TranslatePipe } from '../../../shared/pipes/translate/translate.pipe';
 import { DateTimePipe } from '../../../shared/pipes/date-time/date-time.pipe';
 import { formatPlaybackTime } from '../../../shared/helpers/player/player.helpers';
 import { formatFileSize } from '../../../shared/helpers/number/number.helpers';
+import { isNotFound } from '../../../shared/helpers/http/http.helpers';
 import { SnackbarService } from '../../../shared/services/snackbar-service/snackbar.service';
 import { TranslationService } from '../../../shared/services/translation-service/translation.service';
 import { TrackService } from '../../services/track-service/track.service';
+import { TrackAvailabilityActions } from '../../../store/track-availability/track-availability.actions';
 import { editTrackFormSchema } from '../../schemas/edit-track/edit-track.schema';
 import { GENRE_OPTIONS } from '../../constants/genre.constant';
 import {
@@ -68,6 +71,8 @@ import type { ITrackDetailsDialogData } from '../../models/track-dialog.model';
 export class TrackDetailsModalComponent {
   private readonly dialogRef: DialogRef<boolean, TrackDetailsModalComponent> =
     inject<DialogRef<boolean, TrackDetailsModalComponent>>(DialogRef);
+
+  private readonly store: Store = inject(Store);
 
   private readonly trackService: TrackService = inject(TrackService);
 
@@ -131,6 +136,15 @@ export class TrackDetailsModalComponent {
   protected readonly descriptionLimit: number = TRACK_DESCRIPTION_MAX_LENGTH;
 
   protected readonly descriptionRows: number = EDIT_DESCRIPTION_ROWS;
+
+  constructor() {
+    effect(() => {
+      if (isNotFound(this.details.error())) {
+        this.store.dispatch(TrackAvailabilityActions.trackUnavailable());
+        this.dialogRef.close(false);
+      }
+    });
+  }
 
   protected statusLabel(status: TrackStatus): TranslationKey {
     return TRACK_STATUS_LABELS[status];

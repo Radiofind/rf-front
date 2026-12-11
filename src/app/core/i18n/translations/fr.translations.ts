@@ -1445,6 +1445,7 @@ export const FR_TRANSLATIONS: Translations = {
     trackRemovedFromLibrary: 'Morceau retiré de votre médiathèque',
     trackReported: 'Merci ! Votre signalement a été transmis à nos modérateurs.',
     trackAlreadyReported: 'Vous avez déjà signalé ce morceau',
+    trackUnavailable: 'Ce morceau n’est plus disponible',
     submissionCancelled: 'Soumission annulée. Le morceau est maintenant un brouillon.',
     trackSubmitted: 'Morceau soumis à la vérification',
     trackResubmitted: 'Morceau soumis à nouveau',

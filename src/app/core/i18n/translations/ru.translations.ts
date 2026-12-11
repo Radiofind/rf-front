@@ -1419,6 +1419,7 @@ export const RU_TRANSLATIONS: Translations = {
     trackRemovedFromLibrary: 'Трек удалён из медиатеки',
     trackReported: 'Спасибо! Жалоба отправлена модераторам.',
     trackAlreadyReported: 'Вы уже жаловались на этот трек',
+    trackUnavailable: 'Этот трек больше недоступен',
     submissionCancelled: 'Отправка отменена. Трек сохранён как черновик.',
     trackSubmitted: 'Трек отправлен на проверку',
     trackResubmitted: 'Трек повторно отправлен на проверку',

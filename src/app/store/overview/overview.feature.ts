@@ -148,6 +148,10 @@ export const overviewFeature = createFeature({
     );
 
     return {
+      selectIsLoaded: createSelector(
+        selectTracks,
+        (tracks: readonly ITrack[] | null): boolean => tracks !== null,
+      ),
       selectQuery: createSelector(
         selectTrimmedSearch,
         selectSort,
