@@ -55,6 +55,7 @@ export const EN_TRANSLATIONS = {
     collapse: 'Collapse menu',
     expand: 'Expand menu',
     openAccountSettings: 'Open account settings',
+    overview: 'Overview',
     mediaLibrary: 'Media Library',
     uploadTrack: 'Upload Track',
     myUploads: 'My Uploads',
@@ -380,6 +381,21 @@ export const EN_TRANSLATIONS = {
       loadFailedTitle: 'We could not load your uploads',
       loadFailedDescription: 'Check your connection and try again.',
       retry: 'Try again',
+    },
+  },
+  overview: {
+    title: 'Overview',
+    subtitle: 'All published tracks on Radiofind, in one place.',
+    searchPlaceholder: 'Search all tracks...',
+    pagination: 'Overview pages',
+    radioModeHint: 'Radio mode is on. Turn it off in Settings to listen to tracks here.',
+    actions: {
+      addToLibrary: 'Add to Library',
+    },
+    empty: {
+      emptyTitle: 'No tracks are published yet',
+      emptyDescription: 'Published tracks appear here as soon as moderators approve them.',
+      loadFailedTitle: 'We could not load the tracks',
     },
   },
   mediaLibrary: {
@@ -1386,6 +1402,7 @@ export const EN_TRANSLATIONS = {
   },
   messages: {
     accountDeleted: 'Your account has been deleted',
+    trackAddedToLibrary: 'Track added to your library',
     trackRemovedFromLibrary: 'Track removed from your library',
     trackReported: 'Thank you. Your report was sent to our moderators.',
     trackAlreadyReported: 'You have already reported this track',

@@ -1,4 +1,5 @@
 import type { RejectionReasonEnum } from '../enums/rejection-reason.enum';
+import type { CatalogSortEnum } from '../enums/catalog-sort.enum';
 import type { LibrarySortEnum } from '../enums/library-sort.enum';
 import type { OwnTracksSortEnum } from '../enums/own-tracks-sort.enum';
 import type { SortDirectionEnum } from '../enums/sort-direction.enum';
@@ -118,6 +119,14 @@ export interface IOwnTracksQuery {
 export interface ILibraryQuery {
   search: string;
   sort: LibrarySortEnum;
+  direction: SortDirectionEnum;
+  page: number;
+  size: number;
+}
+
+export interface ICatalogQuery {
+  search: string;
+  sort: CatalogSortEnum;
   direction: SortDirectionEnum;
   page: number;
   size: number;

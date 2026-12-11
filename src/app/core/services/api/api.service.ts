@@ -38,6 +38,7 @@ import type {
   ITwoFactorEnrollment,
 } from '../../models/settings.model';
 import type {
+  ICatalogQuery,
   IEditTrackData,
   ILibraryQuery,
   IOwnTracksQuery,
@@ -324,6 +325,21 @@ export class ApiService {
     }
 
     return this.http.get<IPage<ITrack>>(this.libraryApi, {
+      params: params,
+      context: skipGlobalLoader(),
+    });
+  }
+
+  public getCatalog(query: ICatalogQuery): Observable<IPage<ITrack>> {
+    let params: HttpParams = this.pageParams(query.page, query.size)
+      .set(Constants.SORT_QUERY_PARAM, query.sort)
+      .set(Constants.DIRECTION_QUERY_PARAM, query.direction);
+
+    if (query.search) {
+      params = params.set(Constants.SEARCH_QUERY_PARAM, query.search);
+    }
+
+    return this.http.get<IPage<ITrack>>(this.tracksApi, {
       params: params,
       context: skipGlobalLoader(),
     });

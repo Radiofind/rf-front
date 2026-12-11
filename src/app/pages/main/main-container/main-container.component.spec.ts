@@ -131,7 +131,14 @@ describe('MainContainerComponent', () => {
       (label: Element) => label.textContent.trim(),
     );
 
-    expect(items).toEqual(['Media Library', 'Upload Track', 'My Uploads', 'Statistics', 'Support']);
+    expect(items).toEqual([
+      'Overview',
+      'Media Library',
+      'Upload Track',
+      'My Uploads',
+      'Statistics',
+      'Support',
+    ]);
     expect(element.querySelector('app-audio-player')).not.toBeNull();
   });
 });

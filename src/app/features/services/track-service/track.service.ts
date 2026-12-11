@@ -3,6 +3,7 @@ import { ApiService } from '../../../core/services/api/api.service';
 
 import type { Observable } from 'rxjs';
 import type {
+  ICatalogQuery,
   IEditTrackData,
   ILibraryQuery,
   IOwnTracksQuery,
@@ -32,6 +33,10 @@ export class TrackService {
 
   public getLibrary(query: ILibraryQuery): Observable<IPage<ITrack>> {
     return this.apiService.getLibrary(query);
+  }
+
+  public getCatalog(query: ICatalogQuery): Observable<IPage<ITrack>> {
+    return this.apiService.getCatalog(query);
   }
 
   public getLibraryDetails(trackId: number): Observable<ITrackDetails> {
