@@ -29,14 +29,6 @@ export const ES_TRANSLATIONS: Translations = {
     examplePlaceholder: 'p. ej. {example}',
   },
   header: {
-    searchLabel: 'Buscar artistas, canciones, géneros',
-    searchPlaceholder: 'Buscar artistas, canciones, géneros...',
-    clearSearch: 'Borrar búsqueda',
-    upgrade: 'Pásate a Premium',
-    messages: 'Mensajes',
-    noMessagesTitle: 'Aún no hay mensajes',
-    noMessagesDescription:
-      'Aquí aparecerán los mensajes de oyentes, sellos discográficos y emisoras de radio.',
     notifications: 'Notificaciones',
     caughtUpTitle: 'Estás al día',
     caughtUpDescription:
@@ -48,7 +40,6 @@ export const ES_TRANSLATIONS: Translations = {
   profileMenu: {
     account: 'Cuenta',
     profile: 'Perfil',
-    upgrade: 'Pásate a Premium',
     settings: 'Ajustes',
     logOut: 'Cerrar sesión',
   },
@@ -693,12 +684,6 @@ export const ES_TRANSLATIONS: Translations = {
       title: 'Contacto',
       subtitle: '¿No encuentras la respuesta? Ponte en contacto con nuestro equipo de soporte.',
       sendMessage: 'Enviar un mensaje',
-      or: 'o',
-      otherChannels: 'Otras formas de contactarnos',
-      liveChat: 'Chat en vivo',
-      liveChatStatus: 'Sin conexión',
-      discord: 'Únete a Discord',
-      comingSoon: 'Próximamente',
     },
     message: {
       title: 'Enviar un mensaje',
@@ -708,20 +693,6 @@ export const ES_TRANSLATIONS: Translations = {
       message: 'Mensaje',
       messagePlaceholder: 'Describe tu consulta o problema con el mayor detalle posible...',
       send: 'Enviar mensaje',
-    },
-    chat: {
-      title: 'Chat en vivo',
-      status: 'Sin conexión',
-      close: 'Cerrar chat',
-      messagesLabel: 'Mensajes del chat',
-      inputLabel: 'Tu mensaje',
-      placeholder: 'Escribe un mensaje...',
-      send: 'Enviar mensaje',
-      you: 'Tú',
-      team: 'Soporte de RADIOFIND',
-      greeting: '¡Hola! Este es el chat de soporte de RADIOFIND.',
-      offlineReply:
-        '¡Gracias por tu mensaje! El chat en vivo aún no está atendido, así que aquí nadie puede responderte. Usa «Enviar un mensaje» en su lugar. Nuestro equipo responde por correo electrónico.',
     },
   },
   trackDialogs: {

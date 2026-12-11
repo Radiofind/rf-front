@@ -54,45 +54,6 @@
         [contentText]="'support.contact.sendMessage' | translate"
         (clickAction)="onSendMessage()"
       />
-
-      <p class="support__divider">
-        <span>{{ 'support.contact.or' | translate }}</span>
-      </p>
-
-      <ul class="support__channels" [attr.aria-label]="'support.contact.otherChannels' | translate">
-        <li>
-          <button
-            type="button"
-            class="support__channel"
-            [attr.aria-expanded]="isChatOpen()"
-            (click)="onOpenChat()"
-          >
-            <span class="support__channel-icon" aria-hidden="true">
-              <i class="bx bx-message-circle-dots"></i>
-              <span class="support__channel-dot"></span>
-            </span>
-            <span class="support__channel-text">
-              {{ 'support.contact.liveChat' | translate }}
-              <small>{{ 'support.contact.liveChatStatus' | translate }}</small>
-            </span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="support__channel" disabled>
-            <span class="support__channel-icon" aria-hidden="true">
-              <i class="bxl bx-discord"></i>
-            </span>
-            <span class="support__channel-text">
-              {{ 'support.contact.discord' | translate }}
-              <small>{{ 'support.contact.comingSoon' | translate }}</small>
-            </span>
-          </button>
-        </li>
-      </ul>
     </section>
   </div>
 </section>
-
-@if (isChatOpen()) {
-  <app-live-chat (closed)="onCloseChat()" />
-}

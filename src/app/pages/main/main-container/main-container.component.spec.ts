@@ -120,7 +120,6 @@ describe('MainContainerComponent', () => {
 
     expect(items).toEqual(['Track Management', 'Reports']);
     expect(element.querySelector('app-audio-player')).toBeNull();
-    expect(element.querySelector('.header-premium')).toBeNull();
   });
 
   it('gives artists their menu and the player', () => {
