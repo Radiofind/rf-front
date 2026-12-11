@@ -27,14 +27,6 @@ describe('SupportPageComponent', () => {
   const element = (fixture: ComponentFixture<SupportPageComponent>): HTMLElement =>
     fixture.nativeElement as HTMLElement;
 
-  const channel = (
-    fixture: ComponentFixture<SupportPageComponent>,
-    label: string,
-  ): HTMLButtonElement | undefined =>
-    Array.from(element(fixture).querySelectorAll<HTMLButtonElement>('.support__channel')).find(
-      (button: HTMLButtonElement) => button.textContent.includes(label),
-    );
-
   it('links every help topic to its questions', async () => {
     const fixture: ComponentFixture<SupportPageComponent> = await createFixture();
 
@@ -78,26 +70,5 @@ describe('SupportPageComponent', () => {
     element(fixture).querySelector<HTMLButtonElement>('.support__send button')!.click();
 
     expect(openMessageForm).toHaveBeenCalledOnce();
-  });
-
-  it('opens and closes the live chat', async () => {
-    const fixture: ComponentFixture<SupportPageComponent> = await createFixture();
-
-    channel(fixture, 'Live Chat')!.click();
-    await fixture.whenStable();
-
-    expect(element(fixture).querySelector('app-live-chat')).not.toBeNull();
-
-    element(fixture).querySelector<HTMLButtonElement>('.chat__close')!.click();
-    await fixture.whenStable();
-
-    expect(element(fixture).querySelector('app-live-chat')).toBeNull();
-  });
-
-  it('offers Discord only as coming soon', async () => {
-    const fixture: ComponentFixture<SupportPageComponent> = await createFixture();
-
-    expect(channel(fixture, 'Join Discord')?.disabled).toBe(true);
-    expect(channel(fixture, 'Join Discord')?.textContent).toContain('Coming soon');
   });
 });

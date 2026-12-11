@@ -1,1 +1,1 @@
-export type ProfileMenuItemType = 'account' | 'profile' | 'upgrade' | 'settings' | 'log-out';
+export type ProfileMenuItemType = 'account' | 'profile' | 'settings' | 'log-out';

@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { TestBed } from '@angular/core/testing';
 import { HeaderComponent } from './header.component';
-import { Constants } from '../../../core/constants/constants';
 import { Router } from '@angular/router';
 import { Links } from '../../../core/constants/links';
 import { provideMockStore, MockStore } from '@ngrx/store/testing';
@@ -60,7 +59,7 @@ describe('HeaderComponent', () => {
     expect(logo.getAttribute('aria-label')).toBe('Logo');
   });
 
-  it('renders the search and the actions only for the main application', async () => {
+  it('renders the actions only for the main application', async () => {
     const fixture: ComponentFixture<HeaderComponent> = await createFixture();
     await fixture.whenStable();
 
@@ -69,40 +68,7 @@ describe('HeaderComponent', () => {
     fixture.componentRef.setInput('isMainApplication', true);
     await fixture.whenStable();
 
-    expect(fixture.nativeElement.querySelector('.header-search-input')).not.toBeNull();
-    expect(fixture.nativeElement.querySelectorAll('app-popover').length).toBe(3);
-  });
-
-  it('clears the search value with the clear action', async () => {
-    const fixture: ComponentFixture<HeaderComponent> = await createMainFixture();
-
-    const input: HTMLInputElement = fixture.nativeElement.querySelector('.header-search-input');
-
-    input.value = 'daft punk';
-    input.dispatchEvent(new Event('input'));
-    await fixture.whenStable();
-
-    expect(fixture.componentInstance.searchValue()).toBe('daft punk');
-
-    fixture.nativeElement.querySelector('.header-search-clear').click();
-    await fixture.whenStable();
-
-    expect(fixture.componentInstance.searchValue()).toBe(Constants.EMPTY_STRING);
-    expect(fixture.nativeElement.querySelector('.header-search-clear')).toBeNull();
-  });
-
-  it('opens the messages popover with its empty state', async () => {
-    const fixture: ComponentFixture<HeaderComponent> = await createMainFixture();
-
-    const trigger: HTMLButtonElement =
-      fixture.nativeElement.querySelector(`[aria-label="Messages"]`);
-
-    trigger.click();
-    await fixture.whenStable();
-
-    expect(popoverPanel()?.querySelector('.popover__title')?.textContent).toBe('Messages');
-    expect(popoverPanel()?.querySelector('.empty__title')?.textContent).toBe('No messages yet');
-    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    expect(fixture.nativeElement.querySelectorAll('app-popover').length).toBe(2);
   });
 
   it('opens the notifications popover with its empty state', async () => {
@@ -151,7 +117,7 @@ describe('HeaderComponent', () => {
     });
   });
 
-  it('places the account item before profile and the premium item after it', async () => {
+  it('places the account item before profile', async () => {
     const fixture: ComponentFixture<HeaderComponent> = await createMainFixture();
 
     fixture.nativeElement.querySelector(`[aria-label="Profile"]`).click();
@@ -162,26 +128,19 @@ describe('HeaderComponent', () => {
       (label) => label.textContent,
     );
 
-    expect(labels).toEqual(['Account', 'Profile', 'Upgrade to Premium', 'Settings', 'Log out']);
+    expect(labels).toEqual(['Account', 'Profile', 'Settings', 'Log out']);
     expect(document.querySelector('.header-menu-entry--mobile')?.textContent).toContain('Account');
-    expect(document.querySelector('.header-menu-entry--compact')?.textContent).toContain(
-      'Upgrade to Premium',
-    );
   });
 
-  it('emits the account and upgrade actions from the profile menu', async () => {
+  it('emits the account action from the profile menu', async () => {
     const fixture: ComponentFixture<HeaderComponent> = await createMainFixture();
 
     const accountSpy = vi.fn();
-    const upgradeSpy = vi.fn();
     fixture.componentInstance.openAccountAction.subscribe(accountSpy);
-    fixture.componentInstance.upgradeAction.subscribe(upgradeSpy);
 
     fixture.componentInstance.onProfileMenuItemSelect('account');
-    fixture.componentInstance.onProfileMenuItemSelect('upgrade');
 
     expect(accountSpy).toHaveBeenCalledTimes(1);
-    expect(upgradeSpy).toHaveBeenCalledTimes(1);
   });
 
   it('navigates to the profile page when the profile item is selected', async () => {
@@ -262,18 +221,7 @@ describe('HeaderComponent', () => {
     expect(dispatch).toHaveBeenCalledWith(HeaderActions.logOutClicked());
   });
 
-  it('hides the premium offer and messages from moderators', async () => {
-    const fixture: ComponentFixture<HeaderComponent> = await createFixture();
-    fixture.componentRef.setInput('isMainApplication', true);
-    fixture.componentRef.setInput('isModerator', true);
-    await fixture.whenStable();
-    const element: HTMLElement = fixture.nativeElement as HTMLElement;
-
-    expect(element.querySelector('.header-premium')).toBeNull();
-    expect(element.querySelector('[aria-label="Messages"]')).toBeNull();
-  });
-
-  it('keeps the artist profile and premium out of the account menu of moderators', async () => {
+  it('keeps the artist profile out of the account menu of moderators', async () => {
     const fixture: ComponentFixture<HeaderComponent> = await createFixture();
     fixture.componentRef.setInput('isModerator', true);
 
@@ -282,25 +230,5 @@ describe('HeaderComponent', () => {
       'settings',
       'log-out',
     ]);
-  });
-
-  it('offers the premium upgrade from the header button', async () => {
-    const fixture: ComponentFixture<HeaderComponent> = await createMainFixture();
-    const upgrade = vi.fn();
-    fixture.componentInstance.upgradeAction.subscribe(upgrade);
-
-    fixture.nativeElement.querySelector('.header-premium button').click();
-
-    expect(upgrade).toHaveBeenCalledTimes(1);
-  });
-
-  it('marks unread messages', async () => {
-    const fixture: ComponentFixture<HeaderComponent> = await createMainFixture();
-    fixture.componentRef.setInput('hasUnreadMessages', true);
-    await fixture.whenStable();
-
-    expect(
-      fixture.nativeElement.querySelector('[aria-label="Messages"] .header-action-badge'),
-    ).not.toBeNull();
   });
 });

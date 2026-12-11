@@ -6,70 +6,7 @@
 
   @if (isMainApplication()) {
     <div class="header-main">
-      <div class="header-search">
-        <i class="header-search-icon bx bx-search"></i>
-        <input
-          class="header-search-input"
-          type="text"
-          name="search"
-          [attr.aria-label]="'header.searchLabel' | translate"
-          [placeholder]="'header.searchPlaceholder' | translate"
-          [value]="searchValue()"
-          (input)="onSearchInput($event)"
-        />
-        @if (searchValue()) {
-          <button
-            class="header-search-clear"
-            type="button"
-            [attr.aria-label]="'header.clearSearch' | translate"
-            (click)="onClearSearch()"
-          >
-            <i class="bx bx-x"></i>
-          </button>
-        }
-      </div>
-
       <div class="header-actions">
-        @if (!isModerator()) {
-          <div class="header-premium">
-            <app-button
-              additionalClass="button--premium"
-              [contentText]="'header.upgrade' | translate"
-              contentIconClass="bxf bx-star"
-              (clickAction)="onUpgrade()"
-            />
-          </div>
-        }
-
-        @if (!isModerator()) {
-          <app-popover
-            #messagesPopover="appPopover"
-            [popoverTitle]="'header.messages' | translate"
-            (opened)="onMessages()"
-          >
-            <button
-              class="header-action"
-              type="button"
-              [attr.aria-label]="'header.messages' | translate"
-              aria-haspopup="dialog"
-              [attr.aria-expanded]="messagesPopover.isOpen()"
-            >
-              <i class="bx bx-envelope-alt"></i>
-              @if (hasUnreadMessages()) {
-                <span class="header-action-badge"></span>
-              }
-            </button>
-
-            <ng-template appPopoverContent>
-              <app-empty-state
-                emptyIconClass="bx bx-inbox"
-                [emptyTitle]="'header.noMessagesTitle' | translate"
-                [emptyDescription]="'header.noMessagesDescription' | translate"
-              />
-            </ng-template>
-          </app-popover>
-        }
-
         <app-popover
           #notificationsPopover="appPopover"
           [popoverTitle]="'header.notifications' | translate"

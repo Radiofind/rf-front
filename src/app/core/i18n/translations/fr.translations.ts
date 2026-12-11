@@ -29,14 +29,6 @@ export const FR_TRANSLATIONS: Translations = {
     examplePlaceholder: 'p. ex. {example}',
   },
   header: {
-    searchLabel: 'Rechercher des artistes, titres, genres',
-    searchPlaceholder: 'Rechercher des artistes, titres, genres...',
-    clearSearch: 'Effacer la recherche',
-    upgrade: 'Passer à Premium',
-    messages: 'Messages',
-    noMessagesTitle: 'Aucun message pour le moment',
-    noMessagesDescription:
-      "Les messages des auditeurs, labels et stations de radio s'afficheront ici.",
     notifications: 'Notifications',
     caughtUpTitle: 'Vous êtes à jour',
     caughtUpDescription:
@@ -48,7 +40,6 @@ export const FR_TRANSLATIONS: Translations = {
   profileMenu: {
     account: 'Compte',
     profile: 'Profil',
-    upgrade: 'Passer à Premium',
     settings: 'Paramètres',
     logOut: 'Se déconnecter',
   },
@@ -698,12 +689,6 @@ export const FR_TRANSLATIONS: Translations = {
       title: 'Nous contacter',
       subtitle: 'Vous ne trouvez pas la réponse ? Contactez notre équipe d’assistance.',
       sendMessage: 'Envoyer un message',
-      or: 'ou',
-      otherChannels: 'Autres moyens de nous joindre',
-      liveChat: 'Chat en direct',
-      liveChatStatus: 'Hors ligne',
-      discord: 'Rejoindre Discord',
-      comingSoon: 'Bientôt disponible',
     },
     message: {
       title: 'Envoyer un message',
@@ -714,20 +699,6 @@ export const FR_TRANSLATIONS: Translations = {
       messagePlaceholder:
         'Décrivez votre question ou votre problème le plus précisément possible...',
       send: 'Envoyer',
-    },
-    chat: {
-      title: 'Chat en direct',
-      status: 'Hors ligne',
-      close: 'Fermer le chat',
-      messagesLabel: 'Messages du chat',
-      inputLabel: 'Votre message',
-      placeholder: 'Écrivez un message...',
-      send: 'Envoyer le message',
-      you: 'Vous',
-      team: 'Assistance RADIOFIND',
-      greeting: 'Bonjour ! Ici le chat d’assistance RADIOFIND.',
-      offlineReply:
-        'Merci pour votre message ! Le chat en direct n’est pas encore assuré, personne ne peut donc vous répondre ici. Utilisez plutôt « Envoyer un message ». Notre équipe répond par e-mail.',
     },
   },
   trackDialogs: {
