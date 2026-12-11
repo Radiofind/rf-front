@@ -9,8 +9,10 @@ import { UploadsPreferencesService } from '../../features/services/uploads-prefe
 import { MY_UPLOADS_SEARCH_DEBOUNCE_MS } from '../../features/constants/my-uploads.constant';
 import { MEDIA_LIBRARY_MESSAGES } from '../../features/constants/media-library.constant';
 import { SnackbarService } from '../../shared/services/snackbar-service/snackbar.service';
+import { isNotFound } from '../../shared/helpers/http/http.helpers';
 import { PlayerApiActions } from '../player/player.actions';
 import { untilLayoutClosed } from '../shared/session.operators';
+import { TrackAvailabilityActions } from '../track-availability/track-availability.actions';
 import { MediaLibraryPageActions } from '../ui/media-library-page.actions';
 import { MediaLibraryApiActions } from './media-library.actions';
 import { mediaLibraryFeature } from './media-library.feature';
@@ -40,13 +42,13 @@ export const loadLibrary = createEffect(
       ofType(MediaLibraryPageActions.searchChanged),
       debounceTime(MY_UPLOADS_SEARCH_DEBOUNCE_MS),
     );
-    const likesChanged$ = actions$.pipe(
-      ofType(PlayerApiActions.likeSaved),
+    const listChanged$ = actions$.pipe(
+      ofType(PlayerApiActions.likeSaved, TrackAvailabilityActions.trackUnavailable),
       concatLatestFrom(() => store.select(mediaLibraryFeature.selectIsLoaded)),
       filter(([, isLoaded]: [Action, boolean]) => isLoaded),
     );
 
-    return merge(immediate$, typed$, likesChanged$).pipe(
+    return merge(immediate$, typed$, listChanged$).pipe(
       filter(() => isPlatformBrowser(platformId)),
       concatLatestFrom(() => store.select(mediaLibraryFeature.selectQuery)),
       switchMap(([, query]: [unknown, ILibraryQuery]) =>
@@ -83,7 +85,13 @@ export const removeFromLibrary = createEffect(
       concatMap(({ trackId }: { trackId: number }) =>
         trackService.setLiked(trackId, false).pipe(
           map(() => MediaLibraryApiActions.trackRemoved({ trackId: trackId })),
-          catchError(() => of(MediaLibraryApiActions.trackRemoveFailed())),
+          catchError((error: unknown) =>
+            of(
+              isNotFound(error)
+                ? TrackAvailabilityActions.trackUnavailable()
+                : MediaLibraryApiActions.trackRemoveFailed(),
+            ),
+          ),
         ),
       ),
     );

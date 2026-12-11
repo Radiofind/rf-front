@@ -9,12 +9,15 @@ import { UploadsPreferencesService } from '../../features/services/uploads-prefe
 import { MY_UPLOADS_SEARCH_DEBOUNCE_MS } from '../../features/constants/my-uploads.constant';
 import { OVERVIEW_MESSAGES } from '../../features/constants/overview.constant';
 import { SnackbarService } from '../../shared/services/snackbar-service/snackbar.service';
+import { isNotFound } from '../../shared/helpers/http/http.helpers';
 import { PlayerApiActions } from '../player/player.actions';
 import { untilLayoutClosed } from '../shared/session.operators';
+import { TrackAvailabilityActions } from '../track-availability/track-availability.actions';
 import { OverviewPageActions } from '../ui/overview-page.actions';
 import { OverviewApiActions } from './overview.actions';
 import { overviewFeature } from './overview.feature';
 
+import type { Action } from '@ngrx/store';
 import type { IPage } from '../../core/models/page.model';
 import type { ICatalogQuery, ITrack } from '../../core/models/track.model';
 
@@ -39,8 +42,13 @@ export const loadCatalog = createEffect(
       ofType(OverviewPageActions.searchChanged),
       debounceTime(MY_UPLOADS_SEARCH_DEBOUNCE_MS),
     );
+    const trackVanished$ = actions$.pipe(
+      ofType(TrackAvailabilityActions.trackUnavailable),
+      concatLatestFrom(() => store.select(overviewFeature.selectIsLoaded)),
+      filter(([, isLoaded]: [Action, boolean]) => isLoaded),
+    );
 
-    return merge(immediate$, typed$).pipe(
+    return merge(immediate$, typed$, trackVanished$).pipe(
       filter(() => isPlatformBrowser(platformId)),
       concatLatestFrom(() => store.select(overviewFeature.selectQuery)),
       switchMap(([, query]: [unknown, ICatalogQuery]) =>
@@ -77,7 +85,13 @@ export const saveLibraryChoice = createEffect(
       concatMap(({ trackId, liked }: { trackId: number; liked: boolean }) =>
         trackService.setLiked(trackId, liked).pipe(
           map(() => OverviewApiActions.librarySaved({ trackId: trackId, liked: liked })),
-          catchError(() => of(OverviewApiActions.librarySaveFailed())),
+          catchError((error: unknown) =>
+            of(
+              isNotFound(error)
+                ? TrackAvailabilityActions.trackUnavailable()
+                : OverviewApiActions.librarySaveFailed(),
+            ),
+          ),
         ),
       ),
     );

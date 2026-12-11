@@ -1430,6 +1430,7 @@ export const IT_TRANSLATIONS: Translations = {
     trackRemovedFromLibrary: 'Brano rimosso dalla tua mediateca',
     trackReported: 'Grazie! La tua segnalazione è stata inviata ai moderatori.',
     trackAlreadyReported: 'Hai già segnalato questo brano',
+    trackUnavailable: 'Questo brano non è più disponibile',
     submissionCancelled: 'Invio annullato. Il brano ora è una bozza.',
     trackSubmitted: 'Brano inviato per la revisione',
     trackResubmitted: 'Brano inviato di nuovo',

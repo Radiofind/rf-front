@@ -1,11 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TestBed } from '@angular/core/testing';
+import { HttpErrorResponse } from '@angular/common/http';
 import { PLATFORM_ID } from '@angular/core';
 import { provideState, provideStore, Store } from '@ngrx/store';
 import { Actions, provideEffects } from '@ngrx/effects';
 import { of, throwError } from 'rxjs';
 import { overviewFeature } from './overview.feature';
 import * as overviewEffects from './overview.effects';
+import * as trackAvailabilityEffects from '../track-availability/track-availability.effects';
+import { TrackAvailabilityActions } from '../track-availability/track-availability.actions';
 import { OverviewPageActions } from '../ui/overview-page.actions';
 import { MainLayoutActions } from '../ui/main-layout.actions';
 import { PlayerApiActions } from '../player/player.actions';
@@ -51,7 +54,7 @@ describe('overview state', () => {
       providers: [
         provideStore(),
         provideState(overviewFeature),
-        provideEffects(overviewEffects),
+        provideEffects(overviewEffects, trackAvailabilityEffects),
         { provide: PLATFORM_ID, useValue: platform },
         { provide: TrackService, useValue: { getCatalog: getCatalog, setLiked: setLiked } },
         { provide: SnackbarService, useValue: snackbar },
@@ -278,6 +281,34 @@ describe('overview state', () => {
       likesCount: 3,
     });
     expect(snackbar['error']).toHaveBeenCalledExactlyOnceWith('messages.likeFailed');
+  });
+
+  it('loads the tracks again and says so when a track to add is no longer available', () => {
+    setLiked.mockReturnValue(throwError(() => new HttpErrorResponse({ status: 404 })));
+    const store: Store = configure();
+    store.dispatch(OverviewPageActions.opened({ pageSize: null }));
+
+    store.dispatch(OverviewPageActions.libraryToggled({ trackId: 42, liked: true }));
+
+    expect(getCatalog).toHaveBeenCalledTimes(2);
+    expect(snackbar['error']).toHaveBeenCalledExactlyOnceWith('messages.trackUnavailable');
+  });
+
+  it('refreshes loaded tracks when a track turns out to be no longer available', () => {
+    const store: Store = configure();
+    store.dispatch(OverviewPageActions.opened({ pageSize: null }));
+
+    store.dispatch(TrackAvailabilityActions.trackUnavailable());
+
+    expect(getCatalog).toHaveBeenCalledTimes(2);
+  });
+
+  it('leaves tracks that were never opened alone when a track is no longer available', () => {
+    const store: Store = configure();
+
+    store.dispatch(TrackAvailabilityActions.trackUnavailable());
+
+    expect(getCatalog).not.toHaveBeenCalled();
   });
 
   it('shows a like saved in the player without loading the tracks again', () => {
