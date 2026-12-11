@@ -133,6 +133,10 @@ export class UserProfilePageComponent implements OnInit, OnDestroy {
       : Constants.DASH;
   });
 
+  protected readonly artistName: Signal<string> = computed<string>(
+    () => this.details()?.artistName ?? Constants.DASH,
+  );
+
   protected readonly description: Signal<string> = computed<string>(
     () => this.details()?.description ?? Constants.DASH,
   );

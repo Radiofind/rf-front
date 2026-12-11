@@ -20,6 +20,8 @@ export class Links {
 
   public static readonly OVERVIEW_URL: string = 'overview';
 
+  public static readonly FOLLOWERS_URL: string = 'followers';
+
   public static readonly MEDIA_LIBRARY_URL: string = 'media-library';
 
   public static readonly UPLOAD_TRACK_URL: string = 'upload-track';

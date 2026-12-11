@@ -56,6 +56,7 @@ import type {
 import type { IActivity } from '../../models/activity.model';
 import type { INotification, IUnreadNotifications } from '../../models/notification.model';
 import type { IPage } from '../../models/page.model';
+import type { IFollower, IFollowersQuery } from '../../models/follower.model';
 import type { IPublicProfile } from '../../models/public-profile.model';
 import type { IStatistics, IStatisticsQuery } from '../../models/statistics.model';
 import type { ISupportEndpoints, ISupportMessage } from '../../models/support.model';
@@ -102,6 +103,8 @@ export class ApiService {
   private readonly ownTracksApi: string = `${this.currentUserApi}${this.userEndpoints.tracks}`;
 
   private readonly libraryApi: string = `${this.currentUserApi}${this.userEndpoints.library}`;
+
+  private readonly followersApi: string = `${this.currentUserApi}${this.userEndpoints.followers}`;
 
   private readonly statisticsApi: string = `${this.currentUserApi}${this.userEndpoints.statistics}`;
 
@@ -325,6 +328,21 @@ export class ApiService {
     }
 
     return this.http.get<IPage<ITrack>>(this.libraryApi, {
+      params: params,
+      context: skipGlobalLoader(),
+    });
+  }
+
+  public getFollowers(query: IFollowersQuery): Observable<IPage<IFollower>> {
+    let params: HttpParams = this.pageParams(query.page, query.size)
+      .set(Constants.SORT_QUERY_PARAM, query.sort)
+      .set(Constants.DIRECTION_QUERY_PARAM, query.direction);
+
+    if (query.search) {
+      params = params.set(Constants.SEARCH_QUERY_PARAM, query.search);
+    }
+
+    return this.http.get<IPage<IFollower>>(this.followersApi, {
       params: params,
       context: skipGlobalLoader(),
     });

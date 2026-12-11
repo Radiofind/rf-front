@@ -1,0 +1,43 @@
+@use '../track-list-page';
+
+:host {
+  display: block;
+}
+
+.followers {
+  @include track-list-page.layout;
+
+  &__heading {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__total {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+
+  &__total-value {
+    font-size: 28px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-color);
+  }
+
+  &__total-label {
+    font-size: 14px;
+    color: var(--second-text-color);
+  }
+
+  @media (max-width: 768px) {
+    &__total-value {
+      font-size: 20px;
+    }
+
+    &__total-label {
+      font-size: 12px;
+    }
+  }
+}

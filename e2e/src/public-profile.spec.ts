@@ -113,7 +113,7 @@ test.describe('public profile', () => {
       );
 
       expect(profile).toMatchObject({
-        displayName: 'The Engines',
+        displayName: 'Ada L.',
         access: 'FULL',
         own: false,
         following: false,
@@ -122,6 +122,7 @@ test.describe('public profile', () => {
       expect(Object.keys(profile.details ?? {}).sort()).toEqual(
         [
           'artistType',
+          'artistName',
           'mainGenres',
           'additionalGenres',
           'shortDescription',
@@ -133,6 +134,7 @@ test.describe('public profile', () => {
           'joinedAt',
         ].sort(),
       );
+      expect(profile.details?.['artistName']).toBe('The Engines');
       expect(profile.details?.['joinedAt']).toMatch(/^\d{4}-\d{2}$/);
       expect(JSON.stringify(profile)).not.toContain(artist.email);
       expect(JSON.stringify(profile)).not.toContain(artist.dateOfBirth);
@@ -407,7 +409,10 @@ test.describe('public profile', () => {
 
       await authenticatedPage.goto(`/users/${publicIdOf(artist.email)}`);
 
-      await expect(profile.name).toHaveText('The Engines');
+      await expect(profile.name).toHaveText('Ada L.');
+      await expect(
+        authenticatedPage.locator('app-profile-details .details__value').first(),
+      ).toHaveText('The Engines');
       await expect(profile.trackNames).toHaveText(['Analytical Engine']);
       await expect(profile.stat('Tracks')).toHaveText('1');
       await expect(profile.editButton).toHaveCount(0);
@@ -510,7 +515,7 @@ test.describe('public profile', () => {
       await authenticatedPage.getByRole('link', { name: 'The Engines' }).click();
 
       await expect(authenticatedPage).toHaveURL(new RegExp(`/users/${publicIdOf(artist.email)}$`));
-      await expect(profile.name).toHaveText('The Engines');
+      await expect(profile.name).toHaveText('Ada L.');
     });
 
     test('blocks the profile of another user for an anonymous visitor', async ({ page }) => {

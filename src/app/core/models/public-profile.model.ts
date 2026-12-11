@@ -4,6 +4,7 @@ import type { ISocialLinksData } from './user.model';
 
 export interface IPublicProfileDetails {
   artistType: ArtistTypeRequest;
+  artistName: string | null;
   mainGenres: string[];
   additionalGenres: string[];
   shortDescription: string | null;

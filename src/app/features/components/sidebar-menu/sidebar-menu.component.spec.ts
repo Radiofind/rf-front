@@ -77,11 +77,12 @@ describe('SidebarMenuComponent', () => {
     );
   });
 
-  it('puts Overview at the top on desktop', async () => {
+  it('puts Overview at the top on desktop with Followers below it', async () => {
     const fixture: ComponentFixture<SidebarMenuComponent> = await createFixture();
 
     expect(items(fixture).map((item) => item.textContent.trim())).toEqual([
       'Overview',
+      'Followers',
       'Media Library',
       'Upload Track',
       'My Uploads',
@@ -90,7 +91,7 @@ describe('SidebarMenuComponent', () => {
     ]);
   });
 
-  it('swaps Media Library and My Uploads on mobile and keeps Overview left of Media Library', async () => {
+  it('swaps Media Library and My Uploads on mobile and keeps Overview and Followers left of Media Library', async () => {
     isMobile = true;
 
     const fixture: ComponentFixture<SidebarMenuComponent> = await createFixture();
@@ -99,6 +100,7 @@ describe('SidebarMenuComponent', () => {
       'My Uploads',
       'Upload Track',
       'Overview',
+      'Followers',
       'Media Library',
       'Statistics',
       'Support',

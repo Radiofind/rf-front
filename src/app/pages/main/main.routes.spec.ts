@@ -46,6 +46,7 @@ describe('MAIN_ROUTES', () => {
 
   it.each([
     Links.OVERVIEW_URL,
+    Links.FOLLOWERS_URL,
     Links.MEDIA_LIBRARY_URL,
     Links.UPLOAD_TRACK_URL,
     Links.MY_UPLOADS_URL,
@@ -80,6 +81,7 @@ describe('MAIN_ROUTES', () => {
 
   it.each([
     Links.OVERVIEW_URL,
+    Links.FOLLOWERS_URL,
     Links.MEDIA_LIBRARY_URL,
     Links.UPLOAD_TRACK_URL,
     Links.MY_UPLOADS_URL,
