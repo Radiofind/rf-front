@@ -4,6 +4,7 @@ import type {
   VerticalConnectionPos,
 } from '@angular/cdk/overlay';
 import type { TranslationKey } from '../types/translation.type';
+import type { IconName } from '../types/icon-name.type';
 
 // eslint-disable-next-line @typescript-eslint/no-extraneous-class
 export class Constants {
@@ -131,15 +132,13 @@ export class Constants {
 
   public static readonly LOADER_BODY_CLASS: string = 'is-loading';
 
-  public static readonly ICON_FONT_SIZE: string = '1em';
+  public static readonly SNACKBAR_SUCCESS_ICON: IconName = 'bx-badge-check';
 
-  public static readonly SNACKBAR_SUCCESS_ICON_CLASS: string = 'bx bx-badge-check';
+  public static readonly SNACKBAR_ERROR_ICON: IconName = 'bx-x-circle';
 
-  public static readonly SNACKBAR_ERROR_ICON_CLASS: string = 'bx bx-x-circle';
+  public static readonly SNACKBAR_WARNING_ICON: IconName = 'bx-alert-triangle';
 
-  public static readonly SNACKBAR_WARNING_ICON_CLASS: string = 'bx bx-alert-triangle';
-
-  public static readonly SNACKBAR_INFO_ICON_CLASS: string = 'bx bx-info-circle';
+  public static readonly SNACKBAR_INFO_ICON: IconName = 'bx-info-circle';
 
   public static readonly TOKEN: string = 'token';
 
@@ -157,9 +156,9 @@ export class Constants {
 
   public static readonly SIDEBAR_EXPAND_ARIA_LABEL: TranslationKey = 'sidebar.expand';
 
-  public static readonly CHEVRON_LEFT_ICON_CLASS: string = 'bx bx-chevron-left';
+  public static readonly CHEVRON_LEFT_ICON: IconName = 'bx-chevron-left';
 
-  public static readonly CHEVRON_RIGHT_ICON_CLASS: string = 'bx bx-chevron-right';
+  public static readonly CHEVRON_RIGHT_ICON: IconName = 'bx-chevron-right';
 
   public static readonly MOBILE_MEDIA_QUERY: string = '(max-width: 640px)';
 
@@ -211,7 +210,7 @@ export class Constants {
 
   public static readonly AVATAR_SUBTITLE: TranslationKey = 'avatar.subtitle';
 
-  public static readonly CAMERA_ICON: string = 'bx bx-camera';
+  public static readonly CAMERA_ICON: IconName = 'bx-camera';
 
   public static readonly SETTINGS_SAVED: TranslationKey = 'messages.settingsSaved';
 
@@ -268,7 +267,7 @@ export class Constants {
 
   public static readonly UNSAVED_CHANGES_TITLE: TranslationKey = 'modals.unsavedChangesTitle';
 
-  public static readonly UNSAVED_CHANGES_ICON_CLASS: string = 'bx bx-alert-triangle';
+  public static readonly UNSAVED_CHANGES_ICON: IconName = 'bx-alert-triangle';
 
   public static readonly UNSAVED_CHANGES_MESSAGE: TranslationKey = 'modals.unsavedChangesMessage';
 
@@ -284,13 +283,13 @@ export class Constants {
 
   public static readonly ISO_DATE_REPLACEMENT: string = '$1';
 
-  public static readonly PLAYER_PLAY_ICON_CLASS: string = 'bxf bx-play';
+  public static readonly PLAYER_PLAY_ICON: IconName = 'bxf-play';
 
-  public static readonly PLAYER_PAUSE_ICON_CLASS: string = 'bxf bx-pause';
+  public static readonly PLAYER_PAUSE_ICON: IconName = 'bxf-pause';
 
-  public static readonly PLAYER_LIKE_ICON_CLASS: string = 'bx bx-heart';
+  public static readonly PLAYER_LIKE_ICON: IconName = 'bx-heart';
 
-  public static readonly PLAYER_LIKED_ICON_CLASS: string = 'bxf bx-heart';
+  public static readonly PLAYER_LIKED_ICON: IconName = 'bxf-heart';
 
   public static readonly ABORT_ERROR_NAME: string = 'AbortError';
 
@@ -380,7 +379,7 @@ export class Constants {
 
   public static readonly SNACKBAR_DURATION_MS: number = 2000;
 
-  public static readonly ICON_FONT_LOAD_TIMEOUT_MS: number = 10000;
+  public static readonly ICON_SPRITE_LOAD_TIMEOUT_MS: number = 10000;
 
   public static readonly SNACKBAR_MAX_STACK: number = 3;
 
@@ -411,12 +410,6 @@ export class Constants {
   public static readonly TOOLTIP_VIEWPORT_MARGIN: number = 8;
 
   // others
-
-  public static readonly ICON_FONT_FAMILIES: readonly string[] = [
-    'boxicons',
-    'boxicons-filled',
-    'boxicons-brands',
-  ];
 
   public static readonly LOADER_BLOCKED_EVENTS: readonly string[] = [
     'keydown',

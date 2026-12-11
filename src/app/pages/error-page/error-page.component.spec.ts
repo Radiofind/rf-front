@@ -61,9 +61,9 @@ describe('ErrorPageComponent', () => {
       expect(fixture.nativeElement.querySelector('.error-description').textContent).toBe(
         translate(expected.description),
       );
-      expect(fixture.nativeElement.querySelector('.error-badge .icon i').className).toBe(
-        expected.iconClass,
-      );
+      expect(
+        fixture.nativeElement.querySelector('.error-badge .icon use').getAttribute('href'),
+      ).toContain(`#${expected.icon}`);
     },
   );
 
@@ -84,7 +84,7 @@ describe('ErrorPageComponent', () => {
     const button: HTMLElement = fixture.nativeElement.querySelector('.error-actions button');
 
     expect(button.querySelector('p')?.textContent).toBe('Back to Home');
-    expect(button.querySelector('i')?.className).toBe('bx bx-home');
+    expect(button.querySelector('use')?.getAttribute('href')).toMatch(/#bx-home$/);
   });
 
   it('navigates home from the action button', async () => {

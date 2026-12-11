@@ -5,5 +5,7 @@
   [style.border-radius]="iconBorderRadius()"
   [style.font-size]="iconFontSize()"
 >
-  <i [class]="iconClass()"></i>
+  @if (icon(); as icon) {
+    <i [appIcon]="icon"></i>
+  }
 </div>

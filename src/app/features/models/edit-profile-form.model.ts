@@ -1,5 +1,6 @@
 import type { ArtistType } from '../../core/types/artist-type.type';
 import type { ISocialLinksData } from '../../core/models/user.model';
+import type { IconName } from '../../core/types/icon-name.type';
 
 export type SocialLinkKey = keyof ISocialLinksData;
 
@@ -22,7 +23,7 @@ export interface IEditProfileForm {
 export interface ISocialLinkConfig {
   key: SocialLinkKey;
   label: string;
-  iconClass: string;
+  icon: IconName;
   placeholderExample: string;
   domains: readonly string[];
 }
@@ -30,6 +31,6 @@ export interface ISocialLinkConfig {
 export interface ISocialLinkItem {
   key: SocialLinkKey;
   label: string;
-  iconClass: string;
+  icon: IconName;
   url: string;
 }

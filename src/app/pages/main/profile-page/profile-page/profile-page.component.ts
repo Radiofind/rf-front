@@ -150,7 +150,7 @@ export class ProfilePageComponent implements OnInit {
       .open<IAvatarModalResult, IAvatarModalData, AvatarModalComponent>(AvatarModalComponent, {
         title: Constants.PROFILE_PHOTO,
         subtitle: Constants.AVATAR_SUBTITLE,
-        iconClass: Constants.CAMERA_ICON,
+        icon: Constants.CAMERA_ICON,
         size: ModalSizeEnum.SMALL,
         data: { avatarUrl: this.avatarUrl() },
       })

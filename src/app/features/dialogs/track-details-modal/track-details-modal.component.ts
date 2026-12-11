@@ -35,6 +35,7 @@ import {
 } from '../../constants/upload-track.constant';
 
 import { TrackDetailsSourceEnum } from '../../enums/track-details-source.enum';
+import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.component';
 
 import type { Observable } from 'rxjs';
 import type { ResourceRef, Signal } from '@angular/core';
@@ -49,6 +50,7 @@ import type { ITrackDetailsDialogData } from '../../models/track-dialog.model';
 @Component({
   selector: 'app-track-details-modal',
   imports: [
+    SvgIconComponent,
     FormRoot,
     FormField,
     ButtonComponent,

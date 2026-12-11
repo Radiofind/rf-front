@@ -24,6 +24,7 @@ import { AuthValidationMessages } from '../../constants/auth-error-messages.cons
 import { TwoFactorModalActions } from '../../../store/ui/two-factor-modal.actions';
 import { TwoFactorMethodEnum } from '../../../core/enums/two-factor-method.enum';
 import { TWO_FACTOR_CODE_INPUT_SELECTOR } from '../../constants/auth-content.constant';
+import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.component';
 
 import type { Signal, WritableSignal } from '@angular/core';
 import type { Subscription } from 'rxjs';
@@ -35,6 +36,7 @@ import type { TranslationKey } from '../../../core/types/translation.type';
 @Component({
   selector: 'app-two-factor-modal',
   imports: [
+    SvgIconComponent,
     ButtonComponent,
     CodeFieldComponent,
     InputFieldComponent,

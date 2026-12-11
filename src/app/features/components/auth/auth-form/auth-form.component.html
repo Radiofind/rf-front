@@ -10,7 +10,7 @@
       <form class="form-content__form" [formRoot]="loginForm">
         <app-input-field
           [fieldLabel]="'auth.fields.emailAddress' | translate"
-          iconClass="bx bx-envelope-alt"
+          icon="bx-envelope-alt"
           inputType="email"
           inputPlaceholder="you@example.com"
           [formField]="loginForm.email"
@@ -20,19 +20,19 @@
           additionalClass="field-label__password"
           [fieldLabel]="'auth.fields.password' | translate"
           [additionalFieldLabel]="'auth.login.forgotPassword' | translate"
-          iconClass="bx bx-lock"
+          icon="bx-lock"
           [inputPlaceholder]="'auth.fields.passwordPlaceholder' | translate"
           [formField]="loginForm.password"
           [inputType]="showPassword() ? 'text' : 'password'"
           [hasInputAction]="true"
-          [inputActionIconClass]="showPassword() ? 'bx bx-eye' : 'bx bx-eye-slash'"
+          [inputActionIcon]="showPassword() ? 'bx-eye' : 'bx-eye-slash'"
           (inputActionEmiter)="togglePasswordVisibility(0)"
           (additionalFieldAction)="onForgetPassword()"
         />
 
         <app-button
           [contentText]="'auth.login.submit' | translate"
-          contentIconClass="bx bx-arrow-right-stroke"
+          contentIcon="bx-arrow-right-stroke"
           buttonType="submit"
           [disabled]="loginForm().invalid() || loginForm().submitting()"
         />
@@ -57,7 +57,7 @@
         <div class="form-content__form--name-surname">
           <app-input-field
             [fieldLabel]="'auth.fields.name' | translate"
-            iconClass="bx bx-user"
+            icon="bx-user"
             inputClass="input-custom__width"
             [inputPlaceholder]="'auth.fields.namePlaceholder' | translate"
             [formField]="registerForm.name"
@@ -65,7 +65,7 @@
 
           <app-input-field
             [fieldLabel]="'auth.fields.surname' | translate"
-            iconClass="bx bx-user"
+            icon="bx-user"
             inputClass="input-custom__width"
             [inputPlaceholder]="'auth.fields.surnamePlaceholder' | translate"
             [formField]="registerForm.surname"
@@ -74,7 +74,7 @@
 
         <app-input-field
           [fieldLabel]="'auth.fields.email' | translate"
-          iconClass="bx bx-envelope-alt"
+          icon="bx-envelope-alt"
           inputType="email"
           inputPlaceholder="you@example.com"
           [formField]="registerForm.email"
@@ -82,7 +82,7 @@
 
         <app-input-field
           [fieldLabel]="'auth.fields.recoveryEmail' | translate"
-          iconClass="bx bx-envelope-alt"
+          icon="bx-envelope-alt"
           inputType="email"
           inputPlaceholder="recovery@example.com"
           [formField]="registerForm.recoveryEmail"
@@ -91,7 +91,7 @@
 
         <app-date-field
           [fieldLabel]="'auth.fields.dateOfBirth' | translate"
-          iconClass="bx bx-calendar"
+          icon="bx-calendar"
           [inputPlaceholder]="'auth.fields.dateOfBirthPlaceholder' | translate"
           [formField]="registerForm.dateOfBirth"
         />
@@ -100,24 +100,24 @@
           <app-input-field
             [fieldLabel]="'auth.fields.password' | translate"
             inputClass="input-custom__width"
-            iconClass="bx bx-lock"
+            icon="bx-lock"
             [inputPlaceholder]="'auth.fields.passwordPlaceholder' | translate"
             [formField]="registerForm.password"
             [inputType]="showPassword() ? 'text' : 'password'"
             [hasInputAction]="true"
-            [inputActionIconClass]="showPassword() ? 'bx bx-eye' : 'bx bx-eye-slash'"
+            [inputActionIcon]="showPassword() ? 'bx-eye' : 'bx-eye-slash'"
             (inputActionEmiter)="togglePasswordVisibility(0)"
           />
 
           <app-input-field
             [fieldLabel]="'auth.fields.confirmPassword' | translate"
             inputClass="input-custom__width"
-            iconClass="bx bx-lock"
+            icon="bx-lock"
             [inputPlaceholder]="'auth.fields.confirmPasswordPlaceholder' | translate"
             [formField]="registerForm.confirmPassword"
             [inputType]="showConfirmPassword() ? 'text' : 'password'"
             [hasInputAction]="true"
-            [inputActionIconClass]="showConfirmPassword() ? 'bx bx-eye' : 'bx bx-eye-slash'"
+            [inputActionIcon]="showConfirmPassword() ? 'bx-eye' : 'bx-eye-slash'"
             (inputActionEmiter)="togglePasswordVisibility(1)"
           />
         </div>
@@ -135,7 +135,7 @@
           />
 
           <app-input-field
-            iconClass="bx bx-user"
+            icon="bx-user"
             [formField]="registerForm.artistOrBandName"
             [fieldLabel]="artistTypeTexts[registerForm.typeOfArtist().value()].name | translate"
             [hasOptionalLabel]="true"
@@ -146,7 +146,7 @@
 
           <app-input-field
             [fieldLabel]="'auth.fields.description' | translate"
-            iconClass="bx bx-note-book"
+            icon="bx-note-book"
             [inputPlaceholder]="'auth.fields.descriptionPlaceholder' | translate"
             [formField]="registerForm.description"
             [isTextareaField]="true"
@@ -156,7 +156,7 @@
 
         <app-button
           [contentText]="'auth.register.submit' | translate"
-          contentIconClass="bx bx-arrow-right-stroke"
+          contentIcon="bx-arrow-right-stroke"
           buttonType="submit"
           [disabled]="registerForm().invalid() || registerForm().submitting()"
         />

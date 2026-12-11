@@ -12,7 +12,7 @@
         iconHeight="104px"
         iconBorderRadius="50%"
         iconFontSize="56px"
-        [iconClass]="content().iconClass"
+        [icon]="content().icon"
       />
     </div>
 
@@ -27,7 +27,7 @@
     <div class="error-actions">
       <app-button
         [contentText]="'common.backToHome' | translate"
-        contentIconClass="bx bx-home"
+        contentIcon="bx-home"
         (clickAction)="goHome()"
       />
     </div>

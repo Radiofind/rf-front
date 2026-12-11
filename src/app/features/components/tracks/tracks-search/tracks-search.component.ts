@@ -1,6 +1,7 @@
 import { Component, input, output } from '@angular/core';
 import { TranslatePipe } from '../../../../shared/pipes/translate/translate.pipe';
 import { MY_UPLOADS_SEARCH_MAX_LENGTH } from '../../../constants/my-uploads.constant';
+import { SvgIconComponent } from '../../../../shared/components/svg-icon/svg-icon.component';
 
 import type { InputSignal, OutputEmitterRef } from '@angular/core';
 import type { TranslationKey } from '../../../../core/types/translation.type';
@@ -9,7 +10,7 @@ import type { TranslationKey } from '../../../../core/types/translation.type';
   selector: 'app-tracks-search',
   templateUrl: './tracks-search.component.html',
   styleUrl: './tracks-search.component.scss',
-  imports: [TranslatePipe],
+  imports: [SvgIconComponent, TranslatePipe],
 })
 export class TracksSearchComponent {
   public readonly value: InputSignal<string> = input.required<string>();

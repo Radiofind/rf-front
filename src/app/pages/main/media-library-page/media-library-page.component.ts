@@ -15,6 +15,7 @@ import { MediaLibraryPageActions } from '../../../store/ui/media-library-page.ac
 import { mediaLibraryFeature } from '../../../store/media-library/media-library.feature';
 import { playerFeature } from '../../../store/player/player.feature';
 import { settingsFeature } from '../../../store/settings/settings.feature';
+import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.component';
 
 import type { OnInit, Signal } from '@angular/core';
 import type { LibrarySortEnum } from '../../../core/enums/library-sort.enum';
@@ -30,6 +31,7 @@ import type { ITracksTableConfig } from '../../../features/models/tracks-table.m
   templateUrl: './media-library-page.component.html',
   styleUrl: './media-library-page.component.scss',
   imports: [
+    SvgIconComponent,
     TracksTableComponent,
     TracksSearchComponent,
     TracksSkeletonComponent,

@@ -11,7 +11,7 @@
 
     <app-settings-row
       rowId="settings-two-factor"
-      iconClass="bx bx-check-shield"
+      icon="bx-check-shield"
       [rowTitle]="'accountSettings.twoFactorTitle' | translate"
       [rowDescription]="
         'accountSettings.twoFactorDescription'
@@ -20,7 +20,7 @@
     >
       <div class="account-settings__control">
         <span class="account-settings__badge">
-          <i class="bx bx-check-circle" aria-hidden="true"></i>
+          <i appIcon="bx-check-circle" aria-hidden="true"></i>
           <span class="account-settings__badge-text">{{
             'accountSettings.enabled' | translate
           }}</span>
@@ -38,7 +38,7 @@
 
     <app-settings-row
       rowId="settings-backup-codes"
-      iconClass="bx bx-key"
+      icon="bx-key"
       [rowTitle]="'accountSettings.backupCodesTitle' | translate"
       [rowDescription]="'accountSettings.backupCodesDescription' | translate"
     >
@@ -78,7 +78,7 @@
 
       <app-settings-row
         rowId="settings-track-updates"
-        iconClass="bx bx-music"
+        icon="bx-music"
         [rowTitle]="'accountSettings.trackUpdatesTitle' | translate"
         [rowDescription]="'accountSettings.trackUpdatesDescription' | translate"
       >
@@ -94,7 +94,7 @@
 
       <app-settings-row
         rowId="settings-radio-updates"
-        iconClass="bx bx-broadcast"
+        icon="bx-broadcast"
         [rowTitle]="'accountSettings.radioUpdatesTitle' | translate"
         [rowDescription]="'accountSettings.radioUpdatesDescription' | translate"
       >
@@ -110,7 +110,7 @@
 
       <app-settings-row
         rowId="settings-likes"
-        iconClass="bx bx-heart"
+        icon="bx-heart"
         [rowTitle]="'accountSettings.likesTitle' | translate"
         [rowDescription]="'accountSettings.likesDescription' | translate"
       >
@@ -142,7 +142,7 @@
     <app-settings-row
       class="account-settings__danger-row"
       rowId="settings-delete-account"
-      iconClass="bx bx-alert-triangle"
+      icon="bx-alert-triangle"
       [rowTitle]="'accountSettings.deleteAccount' | translate"
       [rowDescription]="'accountSettings.deleteAccountDescription' | translate"
     >

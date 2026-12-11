@@ -5,12 +5,13 @@ import { Constants } from '../../../core/constants/constants';
 import { ButtonComponent } from '../../../shared/components/button/button.component';
 import { TranslatePipe } from '../../../shared/pipes/translate/translate.pipe';
 import { SnackbarService } from '../../../shared/services/snackbar-service/snackbar.service';
+import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.component';
 
 import type { IBackupCodesModalData } from '../../models/account-settings-dialog.model';
 
 @Component({
   selector: 'app-backup-codes-modal',
-  imports: [ButtonComponent, TranslatePipe],
+  imports: [SvgIconComponent, ButtonComponent, TranslatePipe],
   templateUrl: './backup-codes-modal.component.html',
   styleUrl: './backup-codes-modal.component.scss',
 })

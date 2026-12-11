@@ -8,6 +8,7 @@ import { TranslatePipe } from '../../../shared/pipes/translate/translate.pipe';
 import { DateTimePipe } from '../../../shared/pipes/date-time/date-time.pipe';
 import { formatPlaybackTime } from '../../../shared/helpers/player/player.helpers';
 import { TrackService } from '../../services/track-service/track.service';
+import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.component';
 
 import type { ResourceRef } from '@angular/core';
 import type { IPlaybackSchedule } from '../../../core/models/track.model';
@@ -15,7 +16,7 @@ import type { ITrackDialogData } from '../../models/track-dialog.model';
 
 @Component({
   selector: 'app-playback-schedule-modal',
-  imports: [ButtonComponent, SpinnerComponent, TranslatePipe, DateTimePipe],
+  imports: [SvgIconComponent, ButtonComponent, SpinnerComponent, TranslatePipe, DateTimePipe],
   templateUrl: './playback-schedule-modal.component.html',
   styleUrl: './playback-schedule-modal.component.scss',
 })

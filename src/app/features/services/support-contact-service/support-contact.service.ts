@@ -37,7 +37,7 @@ export class SupportContactService {
         SupportMessageModalComponent,
         {
           title: 'support.message.title',
-          iconClass: 'bx bx-envelope',
+          icon: 'bx-envelope',
           data: {
             email: this.store.selectSignal(userFeature.selectEmail)(),
             draft: this.draft(),

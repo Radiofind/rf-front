@@ -16,7 +16,8 @@
     "serve:ssr:front": "node dist/front/server/server.mjs",
     "lint": "ng lint",
     "format:check": "prettier --check .",
-    "format:fix": "prettier --write ."
+    "format:fix": "prettier --write .",
+    "icons": "node scripts/generate-icon-sprite.mjs && prettier --write src/app/core/types/icon-name.type.ts src/app/core/constants/icon-sprite.constant.ts"
   },
   "private": true,
   "packageManager": "npm@11.9.0",

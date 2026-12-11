@@ -8,7 +8,7 @@
       <p>{{ 'trackDialogs.loadFailed' | translate }}</p>
       <app-button
         additionalClass="button--compact"
-        contentIconClass="bx bx-refresh-cw"
+        contentIcon="bx-refresh-cw"
         [contentText]="'myUploads.empty.retry' | translate"
         (clickAction)="details.reload()"
       />
@@ -19,7 +19,7 @@
         <img class="details__cover" [src]="track.coverUrl" alt="" />
       } @else {
         <span class="details__cover details__cover--placeholder" aria-hidden="true">
-          <i class="bx bx-music"></i>
+          <i appIcon="bx-music"></i>
         </span>
       }
       <div class="details__heading">
@@ -64,7 +64,7 @@
 
         <app-file-dropzone
           fieldId="edit-track-cover"
-          iconClass="bx bx-image"
+          icon="bx-image"
           [accept]="coverAccept"
           [hasImagePreview]="true"
           [isCompact]="true"
@@ -81,7 +81,7 @@
         }
 
         <p class="track-dialog__note">
-          <i class="bx bx-info-circle" aria-hidden="true"></i>
+          <i appIcon="bx-info-circle" aria-hidden="true"></i>
           {{ 'trackDialogs.audioNotEditable' | translate }}
         </p>
 

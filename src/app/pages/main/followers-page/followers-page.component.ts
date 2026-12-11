@@ -11,6 +11,7 @@ import { CompactNumberPipe } from '../../../shared/pipes/compact-number/compact-
 import { TranslatePipe } from '../../../shared/pipes/translate/translate.pipe';
 import { FollowersPageActions } from '../../../store/ui/followers-page.actions';
 import { followersFeature } from '../../../store/followers/followers.feature';
+import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.component';
 
 import type { OnInit, Signal } from '@angular/core';
 import type { FollowersSortEnum } from '../../../core/enums/followers-sort.enum';
@@ -22,6 +23,7 @@ import type { IFollowerRow } from '../../../features/models/follower-row.model';
   templateUrl: './followers-page.component.html',
   styleUrl: './followers-page.component.scss',
   imports: [
+    SvgIconComponent,
     TracksSearchComponent,
     TracksSkeletonComponent,
     TracksPaginationComponent,

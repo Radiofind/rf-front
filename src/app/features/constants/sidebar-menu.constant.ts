@@ -5,63 +5,63 @@ import type { ISidebarMenuItem } from '../models/sidebar-menu-item.model';
 const OVERVIEW_ITEM: ISidebarMenuItem = {
   id: SidebarMenuItemEnum.OVERVIEW,
   label: 'sidebar.overview',
-  iconClass: 'bx bx-compass',
+  icon: 'bx-compass',
   link: SidebarMenuItemEnum.OVERVIEW,
 };
 
 const FOLLOWERS_ITEM: ISidebarMenuItem = {
   id: SidebarMenuItemEnum.FOLLOWERS,
   label: 'sidebar.followers',
-  iconClass: 'bx bx-group',
+  icon: 'bx-group',
   link: SidebarMenuItemEnum.FOLLOWERS,
 };
 
 const MEDIA_LIBRARY_ITEM: ISidebarMenuItem = {
   id: SidebarMenuItemEnum.MEDIA_LIBRARY,
   label: 'sidebar.mediaLibrary',
-  iconClass: 'bx bx-music-library',
+  icon: 'bx-music-library',
   link: SidebarMenuItemEnum.MEDIA_LIBRARY,
 };
 
 const UPLOAD_TRACK_ITEM: ISidebarMenuItem = {
   id: SidebarMenuItemEnum.UPLOAD_TRACK,
   label: 'sidebar.uploadTrack',
-  iconClass: 'bx bx-arrow-up-circle',
+  icon: 'bx-arrow-up-circle',
   link: SidebarMenuItemEnum.UPLOAD_TRACK,
 };
 
 const MY_UPLOADS_ITEM: ISidebarMenuItem = {
   id: SidebarMenuItemEnum.MY_UPLOADS,
   label: 'sidebar.myUploads',
-  iconClass: 'bx bx-folder',
+  icon: 'bx-folder',
   link: SidebarMenuItemEnum.MY_UPLOADS,
 };
 
 const STATISTICS_ITEM: ISidebarMenuItem = {
   id: SidebarMenuItemEnum.STATISTICS,
   label: 'sidebar.statistics',
-  iconClass: 'bx bx-bar-chart',
+  icon: 'bx-bar-chart',
   link: SidebarMenuItemEnum.STATISTICS,
 };
 
 const SUPPORT_ITEM: ISidebarMenuItem = {
   id: SidebarMenuItemEnum.SUPPORT,
   label: 'sidebar.support',
-  iconClass: 'bx bx-headphone',
+  icon: 'bx-headphone',
   link: SidebarMenuItemEnum.SUPPORT,
 };
 
 const TRACK_MANAGEMENT_ITEM: ISidebarMenuItem = {
   id: SidebarMenuItemEnum.TRACK_MANAGEMENT,
   label: 'sidebar.trackManagement',
-  iconClass: 'bx bx-checklist',
+  icon: 'bx-checklist',
   link: SidebarMenuItemEnum.TRACK_MANAGEMENT,
 };
 
 const MODERATION_REPORTS_ITEM: ISidebarMenuItem = {
   id: SidebarMenuItemEnum.MODERATION_REPORTS,
   label: 'sidebar.moderationReports',
-  iconClass: 'bx bx-flag',
+  icon: 'bx-flag',
   link: SidebarMenuItemEnum.MODERATION_REPORTS,
 };
 

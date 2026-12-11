@@ -47,22 +47,22 @@ export const UPLOAD_TRACK_MESSAGES = {
 
 export const UPLOAD_TIPS: readonly IUploadTip[] = [
   {
-    iconClass: 'bx bx-equalizer',
+    icon: 'bx-equalizer',
     title: 'uploadTrack.tipQualityTitle',
     description: 'uploadTrack.tipQualityDescription',
   },
   {
-    iconClass: 'bx bx-price-tag',
+    icon: 'bx-price-tag',
     title: 'uploadTrack.tipGenreTitle',
     description: 'uploadTrack.tipGenreDescription',
   },
   {
-    iconClass: 'bx bx-image',
+    icon: 'bx-image',
     title: 'uploadTrack.tipCoverTitle',
     description: 'uploadTrack.tipCoverDescription',
   },
   {
-    iconClass: 'bx bx-file-detail',
+    icon: 'bx-file-detail',
     title: 'uploadTrack.tipDescriptionTitle',
     description: 'uploadTrack.tipDescriptionDescription',
   },

@@ -3,7 +3,7 @@
     @case (statuses.NOT_FOUND) {
       <div class="profile__state" role="status">
         <app-empty-state
-          emptyIconClass="bx bx-user-x"
+          emptyIcon="bx-user-x"
           [emptyTitle]="'publicProfile.notFoundTitle' | translate"
           [emptyDescription]="'publicProfile.notFoundDescription' | translate"
         />
@@ -12,7 +12,7 @@
     @case (statuses.DELETED) {
       <div class="profile__state" role="status">
         <app-empty-state
-          emptyIconClass="bx bx-user-minus"
+          emptyIcon="bx-user-minus"
           [emptyTitle]="'publicProfile.deletedTitle' | translate"
           [emptyDescription]="'publicProfile.deletedDescription' | translate"
         />
@@ -24,7 +24,7 @@
     @case (statuses.FAILED) {
       <div class="profile__state" role="alert">
         <app-empty-state
-          emptyIconClass="bx bx-error-circle"
+          emptyIcon="bx-alert-circle"
           [emptyTitle]="'publicProfile.loadFailedTitle' | translate"
           [emptyDescription]="'publicProfile.loadFailedDescription' | translate"
         />

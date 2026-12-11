@@ -15,6 +15,7 @@ import { Links } from '../../../core/constants/links';
 import { TranslatePipe } from '../../pipes/translate/translate.pipe';
 import { NotificationListComponent } from '../notification-list/notification-list.component';
 import { HeaderActions } from '../../../store/ui/header.actions';
+import { SvgIconComponent } from '../svg-icon/svg-icon.component';
 
 import type { InputSignal, OutputEmitterRef, Signal } from '@angular/core';
 import type { IProfileMenuItem } from '../../models/profile-menu-item.model';
@@ -27,6 +28,7 @@ import type { INotification } from '../../../core/models/notification.model';
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
   imports: [
+    SvgIconComponent,
     PopoverComponent,
     PopoverContentDirective,
     EmptyStateComponent,

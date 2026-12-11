@@ -6,15 +6,16 @@ import { Constants } from '../../../../core/constants/constants';
 import { SortDirectionEnum } from '../../../../core/enums/sort-direction.enum';
 import {
   GENRE_LABELS,
-  SORT_ICON_CLASSES,
+  SORT_ICONS,
   TRACK_STATUS_LABELS,
-  UNSORTED_ICON_CLASS,
+  UNSORTED_ICON,
 } from '../../../constants/my-uploads.constant';
 import { formatPlaybackTime } from '../../../../shared/helpers/player/player.helpers';
 import { CompactNumberPipe } from '../../../../shared/pipes/compact-number/compact-number.pipe';
 import { TranslatePipe } from '../../../../shared/pipes/translate/translate.pipe';
 import { DateTimePipe } from '../../../../shared/pipes/date-time/date-time.pipe';
 import { TrackActionsMenuComponent } from '../track-actions-menu/track-actions-menu.component';
+import { SvgIconComponent } from '../../../../shared/components/svg-icon/svg-icon.component';
 
 import type { InputSignal, OutputEmitterRef, WritableSignal } from '@angular/core';
 import type { ITrack } from '../../../../core/models/track.model';
@@ -22,12 +23,14 @@ import type { ITrackActionRequest } from '../../../models/track-action-option.mo
 import type { ITracksTableConfig } from '../../../models/tracks-table.model';
 import type { TrackStatus } from '../../../../core/types/track-status.type';
 import type { TranslationKey } from '../../../../core/types/translation.type';
+import type { IconName } from '../../../../core/types/icon-name.type';
 
 @Component({
   selector: 'app-tracks-table',
   templateUrl: './tracks-table.component.html',
   styleUrl: './tracks-table.component.scss',
   imports: [
+    SvgIconComponent,
     NgTemplateOutlet,
     RouterLink,
     TranslatePipe,
@@ -69,16 +72,16 @@ export class TracksTableComponent<TSort extends string> {
 
   protected readonly emptyValue: string = Constants.EMPTY_VALUE_DASH;
 
-  protected readonly playIconClass: string = Constants.PLAYER_PLAY_ICON_CLASS;
+  protected readonly playIcon: IconName = Constants.PLAYER_PLAY_ICON;
 
-  protected readonly pauseIconClass: string = Constants.PLAYER_PAUSE_ICON_CLASS;
+  protected readonly pauseIcon: IconName = Constants.PLAYER_PAUSE_ICON;
 
-  protected readonly likeIconClass: string = Constants.PLAYER_LIKE_ICON_CLASS;
+  protected readonly likeIcon: IconName = Constants.PLAYER_LIKE_ICON;
 
-  protected readonly likedIconClass: string = Constants.PLAYER_LIKED_ICON_CLASS;
+  protected readonly likedIcon: IconName = Constants.PLAYER_LIKED_ICON;
 
-  protected sortIconClass(sort: TSort): string {
-    return sort === this.activeSort() ? SORT_ICON_CLASSES[this.direction()] : UNSORTED_ICON_CLASS;
+  protected sortIcon(sort: TSort): IconName {
+    return sort === this.activeSort() ? SORT_ICONS[this.direction()] : UNSORTED_ICON;
   }
 
   protected ariaSort(sort: TSort): string {

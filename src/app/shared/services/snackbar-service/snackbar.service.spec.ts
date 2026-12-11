@@ -34,7 +34,7 @@ describe('SnackbarService', () => {
       content: 'messages.settingsSaved',
       params: null,
       type: SnackbarTypeEnum.SUCCESS,
-      iconClass: null,
+      icon: null,
     });
   });
 
@@ -50,9 +50,9 @@ describe('SnackbarService', () => {
   });
 
   it('keeps a custom icon class', () => {
-    service.show('messages.settingsSaved', { iconClass: 'bx bx-custom' });
+    service.show('messages.settingsSaved', { icon: 'bx-music' });
 
-    expect(service.messages()[0]?.iconClass).toBe('bx bx-custom');
+    expect(service.messages()[0]?.icon).toBe('bx-music');
   });
 
   it.each([

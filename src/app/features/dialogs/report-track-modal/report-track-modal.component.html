@@ -1,6 +1,6 @@
 <form class="track-dialog report" [formRoot]="reportForm">
   <p class="track-dialog__note">
-    <i class="bx bx-flag" aria-hidden="true"></i>
+    <i appIcon="bx-flag" aria-hidden="true"></i>
     {{ 'mediaLibrary.report.intro' | translate: { title: data.title, artist: data.artistName } }}
   </p>
 
@@ -36,7 +36,7 @@
     <app-button
       additionalClass="button--compact"
       buttonType="submit"
-      contentIconClass="bx bx-send"
+      contentIcon="bx-send"
       [contentText]="'mediaLibrary.report.send' | translate"
       [disabled]="isSendDisabled()"
     />

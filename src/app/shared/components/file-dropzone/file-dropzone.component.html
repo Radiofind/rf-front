@@ -24,8 +24,8 @@
 
     @if (previewUrl(); as url) {
       <img class="dropzone__preview" [src]="url" [alt]="value()?.name ?? ''" />
-    } @else if (iconClass()) {
-      <i class="dropzone__icon" [class]="iconClass()" aria-hidden="true"></i>
+    } @else if (icon(); as icon) {
+      <i class="dropzone__icon" [appIcon]="icon" aria-hidden="true"></i>
     }
 
     @if (value(); as file) {
@@ -51,7 +51,7 @@
       [disabled]="disabled()"
       (click)="onRemove()"
     >
-      <i class="bx bx-trash" aria-hidden="true"></i>
+      <i appIcon="bx-trash" aria-hidden="true"></i>
     </button>
   }
 

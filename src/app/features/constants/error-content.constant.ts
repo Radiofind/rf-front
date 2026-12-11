@@ -9,20 +9,20 @@ export const ERROR_PAGE_CONTENT: Readonly<Record<ErrorType, IErrorContent>> = {
     title: 'errorPage.notFoundTitle',
     titleColor: 'errorPage.notFoundAccent',
     description: 'errorPage.notFoundDescription',
-    iconClass: 'bx bx-compass',
+    icon: 'bx-compass',
   },
   [ErrorTypeEnum.FORBIDDEN]: {
     code: '403',
     title: 'errorPage.forbiddenTitle',
     titleColor: 'errorPage.forbiddenAccent',
     description: 'errorPage.forbiddenDescription',
-    iconClass: 'bx bx-lock-keyhole',
+    icon: 'bx-lock-keyhole',
   },
   [ErrorTypeEnum.SERVER_ERROR]: {
     code: '500',
     title: 'errorPage.serverErrorTitle',
     titleColor: 'errorPage.serverErrorAccent',
     description: 'errorPage.serverErrorDescription',
-    iconClass: 'bx bx-server',
+    icon: 'bx-server',
   },
 };

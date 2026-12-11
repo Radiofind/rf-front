@@ -7,6 +7,6 @@
   [attr.aria-label]="hint() | translate: { name: name() }"
   (click)="onClick()"
 >
-  <i [class]="following() ? 'bx bx-user-check' : 'bx bx-user-plus'" aria-hidden="true"></i>
+  <i [appIcon]="following() ? 'bx-user-check' : 'bx-user-plus'" aria-hidden="true"></i>
   <span>{{ label() | translate }}</span>
 </button>

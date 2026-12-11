@@ -12,17 +12,19 @@ import {
 import { Links } from '../../../core/constants/links';
 import { TranslatePipe } from '../../../shared/pipes/translate/translate.pipe';
 import { userFeature } from '../../../store/user/user.feature';
+import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.component';
 
 import type { InputSignal, ModelSignal, Signal } from '@angular/core';
 import type { BreakpointState } from '@angular/cdk/layout';
 import type { ISidebarMenuItem } from '../../models/sidebar-menu-item.model';
 import type { TranslationKey } from '../../../core/types/translation.type';
+import type { IconName } from '../../../core/types/icon-name.type';
 
 @Component({
   selector: 'app-sidebar-menu',
   templateUrl: './sidebar-menu.component.html',
   styleUrl: './sidebar-menu.component.scss',
-  imports: [RouterLink, RouterLinkActive, TranslatePipe],
+  imports: [SvgIconComponent, RouterLink, RouterLinkActive, TranslatePipe],
 })
 export class SidebarMenuComponent {
   private readonly store: Store = inject(Store);
@@ -56,8 +58,8 @@ export class SidebarMenuComponent {
 
   public readonly userEmail: Signal<string> = this.store.selectSignal(userFeature.selectEmail);
 
-  public readonly toggleIconClass: Signal<string> = computed<string>(() =>
-    this.isCollapsed() ? Constants.CHEVRON_RIGHT_ICON_CLASS : Constants.CHEVRON_LEFT_ICON_CLASS,
+  public readonly toggleIcon: Signal<IconName> = computed<IconName>(() =>
+    this.isCollapsed() ? Constants.CHEVRON_RIGHT_ICON : Constants.CHEVRON_LEFT_ICON,
   );
 
   public readonly toggleAriaLabel: Signal<TranslationKey> = computed<TranslationKey>(() =>

@@ -120,7 +120,7 @@ describe('LibraryTrackActionsService', () => {
         messageParams: { title: 'Midnight Dreams' },
         isDanger: true,
       }),
-      { title: 'mediaLibrary.actions.remove', iconClass: 'bx bx-heart-break' },
+      { title: 'mediaLibrary.actions.remove', icon: 'bx-heart-break' },
     );
     expect(dispatch).toHaveBeenCalledExactlyOnceWith(
       MediaLibraryPageActions.removeConfirmed({ trackId: 42 }),

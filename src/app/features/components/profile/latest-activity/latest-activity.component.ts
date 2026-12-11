@@ -5,6 +5,7 @@ import { Links } from '../../../../core/constants/links';
 import { ACTIVITY_LABELS } from '../../../constants/activity.constant';
 import { TranslatePipe } from '../../../../shared/pipes/translate/translate.pipe';
 import { RelativeTimePipe } from '../../../../shared/pipes/relative-time/relative-time.pipe';
+import { SvgIconComponent } from '../../../../shared/components/svg-icon/svg-icon.component';
 
 import type { InputSignal, WritableSignal } from '@angular/core';
 import type { IActivity } from '../../../../core/models/activity.model';
@@ -15,7 +16,7 @@ import type { TranslationKey } from '../../../../core/types/translation.type';
   selector: 'app-latest-activity',
   templateUrl: './latest-activity.component.html',
   styleUrl: './latest-activity.component.scss',
-  imports: [EmptyStateComponent, TranslatePipe, RelativeTimePipe],
+  imports: [SvgIconComponent, EmptyStateComponent, TranslatePipe, RelativeTimePipe],
 })
 export class LatestActivityComponent {
   private readonly router: Router = inject(Router);

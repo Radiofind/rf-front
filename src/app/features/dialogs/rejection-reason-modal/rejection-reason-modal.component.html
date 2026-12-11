@@ -8,7 +8,7 @@
       <p>{{ 'trackDialogs.loadFailed' | translate }}</p>
       <app-button
         additionalClass="button--compact"
-        contentIconClass="bx bx-refresh-cw"
+        contentIcon="bx-refresh-cw"
         [contentText]="'myUploads.empty.retry' | translate"
         (clickAction)="reason.reload()"
       />
@@ -23,7 +23,7 @@
     </section>
 
     <p class="track-dialog__note">
-      <i class="bx bx-info-circle" aria-hidden="true"></i>
+      <i appIcon="bx-info-circle" aria-hidden="true"></i>
       {{ 'trackDialogs.rejectionNextSteps' | translate }}
     </p>
   }

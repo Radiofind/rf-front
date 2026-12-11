@@ -20,7 +20,7 @@ export const unsavedChangesGuard: CanDeactivateFn<IHasUnsavedChanges> = (
     },
     {
       title: Constants.UNSAVED_CHANGES_TITLE,
-      iconClass: Constants.UNSAVED_CHANGES_ICON_CLASS,
+      icon: Constants.UNSAVED_CHANGES_ICON,
     },
   );
 };

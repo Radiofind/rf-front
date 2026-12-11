@@ -17,7 +17,7 @@
               <img class="top-tracks__image" [src]="top.track.coverUrl" alt="" loading="lazy" />
             } @else {
               <span class="top-tracks__image top-tracks__image--placeholder" aria-hidden="true">
-                <i class="bx bx-music"></i>
+                <i appIcon="bx-music"></i>
               </span>
             }
           </span>
@@ -40,7 +40,7 @@
     </ol>
   } @else {
     <p class="top-tracks__empty">
-      <i class="bx bx-headphone" aria-hidden="true"></i>
+      <i appIcon="bx-headphone" aria-hidden="true"></i>
       {{ 'statistics.noPlays' | translate }}
     </p>
   }

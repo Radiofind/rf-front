@@ -1,7 +1,7 @@
 <section class="reports" aria-labelledby="moderation-reports-title">
   <header class="reports__header">
     <span class="reports__header-icon" aria-hidden="true">
-      <i class="bx bx-flag"></i>
+      <i appIcon="bx-flag"></i>
     </span>
 
     <div class="reports__heading">
@@ -36,13 +36,13 @@
     @if (hasLoadFailed()) {
       <div class="reports__state" role="alert">
         <app-empty-state
-          emptyIconClass="bx bx-wifi-slash"
+          emptyIcon="bx-wifi-slash"
           [emptyTitle]="'moderationReports.empty.loadFailedTitle' | translate"
           [emptyDescription]="'moderation.empty.loadFailedDescription' | translate"
         />
         <app-button
           additionalClass="button--compact"
-          contentIconClass="bx bx-refresh-cw"
+          contentIcon="bx-refresh-cw"
           [contentText]="'myUploads.empty.retry' | translate"
           (clickAction)="onRetry()"
         />
@@ -70,7 +70,7 @@
       } @else {
         <div class="reports__state">
           <app-empty-state
-            emptyIconClass="bx bx-check-shield"
+            emptyIcon="bx-check-shield"
             [emptyTitle]="
               (status() === openStatus
                 ? 'moderationReports.empty.noOpenTitle'

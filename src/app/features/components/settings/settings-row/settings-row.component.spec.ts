@@ -10,7 +10,7 @@ import type { ComponentFixture } from '@angular/core/testing';
   template: `
     <app-settings-row
       rowId="settings-language"
-      iconClass="bx bx-globe"
+      icon="bx-globe"
       rowTitle="Language"
       rowDescription="Choose your language."
     >
@@ -49,7 +49,7 @@ describe('SettingsRowComponent', () => {
   it('renders the icon as decoration', async () => {
     const icon: HTMLElement = (await createFixture()).nativeElement.querySelector('.row__icon');
 
-    expect(icon.classList).toContain('bx-globe');
+    expect(icon.querySelector('use')?.getAttribute('href')).toMatch(/#bx-globe$/);
     expect(icon.getAttribute('aria-hidden')).toBe('true');
   });
 

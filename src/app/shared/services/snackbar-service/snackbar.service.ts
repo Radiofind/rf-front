@@ -45,7 +45,7 @@ export class SnackbarService {
       content: content,
       params: options.params ?? null,
       type: options.type ?? this.defaultType,
-      iconClass: options.iconClass ?? null,
+      icon: options.icon ?? null,
     };
 
     this.dropOverflow();

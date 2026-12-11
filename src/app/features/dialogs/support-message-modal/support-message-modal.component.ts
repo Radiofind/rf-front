@@ -11,6 +11,7 @@ import {
   SUPPORT_MESSAGE_ROWS,
   SUPPORT_SUBJECT_MAX_LENGTH,
 } from '../../constants/support.constant';
+import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.component';
 
 import type { Signal, WritableSignal } from '@angular/core';
 import type { FieldTree } from '@angular/forms/signals';
@@ -18,7 +19,14 @@ import type { ISupportMessageDialogData, ISupportMessageForm } from '../../model
 
 @Component({
   selector: 'app-support-message-modal',
-  imports: [FormRoot, FormField, ButtonComponent, InputFieldComponent, TranslatePipe],
+  imports: [
+    SvgIconComponent,
+    FormRoot,
+    FormField,
+    ButtonComponent,
+    InputFieldComponent,
+    TranslatePipe,
+  ],
   templateUrl: './support-message-modal.component.html',
   styleUrl: './support-message-modal.component.scss',
 })

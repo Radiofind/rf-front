@@ -1,7 +1,7 @@
 <section class="statistics" aria-labelledby="statistics-title">
   <header class="statistics__header">
     <span class="statistics__header-icon" aria-hidden="true">
-      <i class="bx bx-bar-chart"></i>
+      <i appIcon="bx-bar-chart"></i>
     </span>
 
     <div class="statistics__heading">
@@ -31,12 +31,12 @@
   @if (hasLoadFailed()) {
     <div class="statistics__failure" role="alert">
       <app-empty-state
-        emptyIconClass="bx bx-alert-circle"
+        emptyIcon="bx-alert-circle"
         [emptyTitle]="'statistics.loadFailed' | translate"
       />
       <app-button
         additionalClass="button--compact"
-        contentIconClass="bx bx-refresh-cw"
+        contentIcon="bx-refresh-cw"
         [contentText]="'statistics.retry' | translate"
         (clickAction)="onRetry()"
       />

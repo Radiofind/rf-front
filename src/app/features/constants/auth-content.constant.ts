@@ -13,19 +13,19 @@ export const AUTH_DESCRIPTION_CONTENT_LOGIN: IAuthContent = {
   content: [
     {
       id: '1',
-      iconClass: 'bx bx-equalizer',
+      icon: 'bx-equalizer',
       contentTitle: 'auth.features.worldwideTitle',
       overview: 'auth.features.worldwideOverview',
     },
     {
       id: '2',
-      iconClass: 'bx bx-trending-up',
+      icon: 'bx-trending-up',
       contentTitle: 'auth.features.progressTitle',
       overview: 'auth.features.progressOverview',
     },
     {
       id: '3',
-      iconClass: 'bx bx-check-shield',
+      icon: 'bx-check-shield',
       contentTitle: 'auth.features.secureTitle',
       overview: 'auth.features.secureOverview',
     },
@@ -39,19 +39,19 @@ export const AUTH_DESCRIPTION_CONTENT_REGISTER: IAuthContent = {
   content: [
     {
       id: '1',
-      iconClass: 'bx bx-music',
+      icon: 'bx-music',
       contentTitle: 'auth.features.heardTitle',
       overview: 'auth.features.heardOverview',
     },
     {
       id: '2',
-      iconClass: 'bx bx-trending-up',
+      icon: 'bx-trending-up',
       contentTitle: 'auth.features.statsTitle',
       overview: 'auth.features.statsOverview',
     },
     {
       id: '3',
-      iconClass: 'bx bx-check-shield',
+      icon: 'bx-check-shield',
       contentTitle: 'auth.features.secureTitle',
       overview: 'auth.features.secureOverview',
     },

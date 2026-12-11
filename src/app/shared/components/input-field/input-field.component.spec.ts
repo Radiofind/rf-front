@@ -45,15 +45,15 @@ describe('InputFieldComponent', () => {
 
     fixture.componentRef.setInput('fieldLabel', 'Recovery Email');
     fixture.componentRef.setInput('hasOptionalLabel', true);
-    fixture.componentRef.setInput('iconClass', 'bx bx-envelope-alt');
+    fixture.componentRef.setInput('icon', 'bx-envelope-alt');
     await fixture.whenStable();
 
     const label: HTMLElement = fixture.nativeElement.querySelector('.label');
 
     expect(label.textContent).toContain('Recovery Email');
     expect(label.textContent).toContain('(optional)');
-    expect(fixture.nativeElement.querySelector('i.default').className).toContain(
-      'bx bx-envelope-alt',
+    expect(fixture.nativeElement.querySelector('i.default use').getAttribute('href')).toMatch(
+      /#bx-envelope-alt$/,
     );
   });
 
@@ -124,7 +124,7 @@ describe('InputFieldComponent', () => {
     const fixture: ComponentFixture<InputFieldComponent> = await createFixture();
 
     fixture.componentRef.setInput('hasInputAction', true);
-    fixture.componentRef.setInput('inputActionIconClass', 'bx bx-eye');
+    fixture.componentRef.setInput('inputActionIcon', 'bx-eye');
     await fixture.whenStable();
 
     let actionCount: number = 0;
@@ -228,14 +228,14 @@ describe('InputFieldComponent', () => {
     const fixture: ComponentFixture<InputFieldComponent> = await createFixture();
 
     fixture.componentRef.setInput('isReadonly', true);
-    fixture.componentRef.setInput('trailingIconClass', 'bx bx-lock');
+    fixture.componentRef.setInput('trailingIcon', 'bx-lock');
     await fixture.whenStable();
 
     const input: HTMLInputElement = fixture.nativeElement.querySelector('.field-input');
     const icon: HTMLElement = fixture.nativeElement.querySelector('.trailing-icon');
 
     expect(input.readOnly).toBe(true);
-    expect(icon.classList).toContain('bx-lock');
+    expect(icon.querySelector('use')?.getAttribute('href')).toMatch(/#bx-lock$/);
     expect(icon.getAttribute('aria-hidden')).toBe('true');
   });
 

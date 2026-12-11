@@ -3,26 +3,24 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Constants } from '../../../../core/constants/constants';
 import { ModerationTrackSortEnum } from '../../../../core/enums/moderation-track-sort.enum';
 import { SortDirectionEnum } from '../../../../core/enums/sort-direction.enum';
-import {
-  GENRE_LABELS,
-  SORT_ICON_CLASSES,
-  UNSORTED_ICON_CLASS,
-} from '../../../constants/my-uploads.constant';
+import { GENRE_LABELS, SORT_ICONS, UNSORTED_ICON } from '../../../constants/my-uploads.constant';
 import { MODERATION_STATUS_LABELS } from '../../../constants/moderation.constant';
 import { formatPlaybackTime } from '../../../../shared/helpers/player/player.helpers';
 import { TranslatePipe } from '../../../../shared/pipes/translate/translate.pipe';
 import { DateTimePipe } from '../../../../shared/pipes/date-time/date-time.pipe';
+import { SvgIconComponent } from '../../../../shared/components/svg-icon/svg-icon.component';
 
 import type { InputSignal, OutputEmitterRef, WritableSignal } from '@angular/core';
 import type { IModerationTrack } from '../../../../core/models/moderation.model';
 import type { TrackStatus } from '../../../../core/types/track-status.type';
 import type { TranslationKey } from '../../../../core/types/translation.type';
+import type { IconName } from '../../../../core/types/icon-name.type';
 
 @Component({
   selector: 'app-moderation-tracks-table',
   templateUrl: './moderation-tracks-table.component.html',
   styleUrl: './moderation-tracks-table.component.scss',
-  imports: [NgTemplateOutlet, TranslatePipe, DateTimePipe],
+  imports: [SvgIconComponent, NgTemplateOutlet, TranslatePipe, DateTimePipe],
 })
 export class ModerationTracksTableComponent {
   public readonly tracks: InputSignal<readonly IModerationTrack[]> =
@@ -50,8 +48,8 @@ export class ModerationTracksTableComponent {
     ReadonlySet<string>
   >(new Set<string>());
 
-  protected sortIconClass(sort: ModerationTrackSortEnum): string {
-    return sort === this.activeSort() ? SORT_ICON_CLASSES[this.direction()] : UNSORTED_ICON_CLASS;
+  protected sortIcon(sort: ModerationTrackSortEnum): IconName {
+    return sort === this.activeSort() ? SORT_ICONS[this.direction()] : UNSORTED_ICON;
   }
 
   protected ariaSort(sort: ModerationTrackSortEnum): string {

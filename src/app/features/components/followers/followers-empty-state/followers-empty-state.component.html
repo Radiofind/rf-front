@@ -2,7 +2,7 @@
   @case (kinds.NO_FOLLOWERS) {
     <section class="no-followers" aria-labelledby="no-followers-title">
       <div class="no-followers__glow" aria-hidden="true">
-        <i class="bx bx-group"></i>
+        <i appIcon="bx-group"></i>
       </div>
 
       <h2 class="no-followers__title" id="no-followers-title">
@@ -18,7 +18,7 @@
       >
         <li class="no-followers__step no-followers__step--publish">
           <span class="no-followers__step-icon" aria-hidden="true">
-            <i class="bx bx-arrow-up-circle"></i>
+            <i appIcon="bx-arrow-up-circle"></i>
           </span>
           <span class="no-followers__step-title">{{
             'followers.empty.stepPublishTitle' | translate
@@ -29,7 +29,7 @@
         </li>
         <li class="no-followers__step">
           <span class="no-followers__step-icon" aria-hidden="true">
-            <i class="bx bx-share"></i>
+            <i appIcon="bx-share"></i>
           </span>
           <span class="no-followers__step-title">{{
             'followers.empty.stepShareTitle' | translate
@@ -40,7 +40,7 @@
         </li>
         <li class="no-followers__step no-followers__step--grow">
           <span class="no-followers__step-icon" aria-hidden="true">
-            <i class="bx bx-group"></i>
+            <i appIcon="bx-group"></i>
           </span>
           <span class="no-followers__step-title">{{
             'followers.empty.stepGrowTitle' | translate
@@ -56,12 +56,12 @@
   @case (kinds.NO_SEARCH_MATCH) {
     <div class="no-match">
       <app-empty-state
-        emptyIconClass="bx bx-search-x"
+        emptyIcon="bx-search-x"
         [emptyTitle]="'myUploads.empty.noSearchTitle' | translate: { query: search().trim() }"
         [emptyDescription]="'myUploads.empty.noSearchDescription' | translate"
       />
       <button class="no-match__action" type="button" (click)="resetClicked.emit()">
-        <i class="bx bx-x" aria-hidden="true"></i>
+        <i appIcon="bx-x" aria-hidden="true"></i>
         <span>{{ 'mediaLibrary.empty.clearSearch' | translate }}</span>
       </button>
     </div>
@@ -70,12 +70,12 @@
   @case (kinds.LOAD_FAILED) {
     <div class="no-match" role="alert">
       <app-empty-state
-        emptyIconClass="bx bx-alert-circle"
+        emptyIcon="bx-alert-circle"
         [emptyTitle]="'followers.empty.loadFailedTitle' | translate"
         [emptyDescription]="'myUploads.empty.loadFailedDescription' | translate"
       />
       <button class="no-match__action" type="button" (click)="retryClicked.emit()">
-        <i class="bx bx-refresh-cw" aria-hidden="true"></i>
+        <i appIcon="bx-refresh-cw" aria-hidden="true"></i>
         <span>{{ 'myUploads.empty.retry' | translate }}</span>
       </button>
     </div>

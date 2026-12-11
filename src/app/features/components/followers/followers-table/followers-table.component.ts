@@ -5,26 +5,31 @@ import { Links } from '../../../../core/constants/links';
 import { Constants } from '../../../../core/constants/constants';
 import { FollowersSortEnum } from '../../../../core/enums/followers-sort.enum';
 import { SortDirectionEnum } from '../../../../core/enums/sort-direction.enum';
-import {
-  GENRE_LABELS,
-  SORT_ICON_CLASSES,
-  UNSORTED_ICON_CLASS,
-} from '../../../constants/my-uploads.constant';
+import { GENRE_LABELS, SORT_ICONS, UNSORTED_ICON } from '../../../constants/my-uploads.constant';
 import { FOLLOWER_VISIBLE_GENRES } from '../../../constants/followers.constant';
 import { GenreLabelService } from '../../../services/genre-label-service/genre-label.service';
 import { TranslatePipe } from '../../../../shared/pipes/translate/translate.pipe';
 import { DateTimePipe } from '../../../../shared/pipes/date-time/date-time.pipe';
 import { FollowButtonComponent } from '../../profile/follow-button/follow-button.component';
+import { SvgIconComponent } from '../../../../shared/components/svg-icon/svg-icon.component';
 
 import type { InputSignal, OutputEmitterRef } from '@angular/core';
 import type { TranslationKey } from '../../../../core/types/translation.type';
 import type { IFollowerRow } from '../../../models/follower-row.model';
+import type { IconName } from '../../../../core/types/icon-name.type';
 
 @Component({
   selector: 'app-followers-table',
   templateUrl: './followers-table.component.html',
   styleUrl: './followers-table.component.scss',
-  imports: [NgTemplateOutlet, RouterLink, TranslatePipe, DateTimePipe, FollowButtonComponent],
+  imports: [
+    SvgIconComponent,
+    NgTemplateOutlet,
+    RouterLink,
+    TranslatePipe,
+    DateTimePipe,
+    FollowButtonComponent,
+  ],
 })
 export class FollowersTableComponent {
   private readonly genreLabels: GenreLabelService = inject(GenreLabelService);
@@ -52,8 +57,8 @@ export class FollowersTableComponent {
 
   protected readonly emptyValue: string = Constants.EMPTY_VALUE_DASH;
 
-  protected sortIconClass(sort: FollowersSortEnum): string {
-    return sort === this.activeSort() ? SORT_ICON_CLASSES[this.direction()] : UNSORTED_ICON_CLASS;
+  protected sortIcon(sort: FollowersSortEnum): IconName {
+    return sort === this.activeSort() ? SORT_ICONS[this.direction()] : UNSORTED_ICON;
   }
 
   protected ariaSort(sort: FollowersSortEnum): string {

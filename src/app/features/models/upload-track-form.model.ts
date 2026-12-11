@@ -1,4 +1,5 @@
 import type { TranslationKey } from '../../core/types/translation.type';
+import type { IconName } from '../../core/types/icon-name.type';
 
 export interface IUploadTrackForm {
   title: string;
@@ -9,7 +10,7 @@ export interface IUploadTrackForm {
 }
 
 export interface IUploadTip {
-  iconClass: string;
+  icon: IconName;
   title: TranslationKey;
   description: TranslationKey;
 }

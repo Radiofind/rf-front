@@ -60,13 +60,13 @@ export const TIMELINE_FORMATS: Readonly<Record<StatisticsGranularityEnum, ITimel
 };
 
 export const STATISTICS_KPIS: readonly IStatisticsKpiDefinition[] = [
-  { metric: 'plays', label: 'statistics.kpis.plays', iconClass: 'bx bx-play' },
-  { metric: 'downloads', label: 'statistics.kpis.downloads', iconClass: 'bx bx-arrow-down-circle' },
-  { metric: 'likes', label: 'statistics.kpis.likes', iconClass: 'bx bx-heart' },
+  { metric: 'plays', label: 'statistics.kpis.plays', icon: 'bx-play' },
+  { metric: 'downloads', label: 'statistics.kpis.downloads', icon: 'bx-arrow-down-circle' },
+  { metric: 'likes', label: 'statistics.kpis.likes', icon: 'bx-heart' },
   {
     metric: 'uniqueListeners',
     label: 'statistics.kpis.uniqueListeners',
-    iconClass: 'bx bx-broadcast',
+    icon: 'bx-broadcast',
   },
 ];
 

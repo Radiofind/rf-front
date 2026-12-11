@@ -9,6 +9,7 @@ import { forgetPasswordSchema } from '../../schemas/forget-password/forget-passw
 import { InputFieldComponent } from '../../../shared/components/input-field/input-field.component';
 import { AuthService } from '../../services/auth-service/auth.service';
 import { SnackbarService } from '../../../shared/services/snackbar-service/snackbar.service';
+import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.component';
 
 import type { WritableSignal } from '@angular/core';
 import type { FieldTree } from '@angular/forms/signals';
@@ -16,7 +17,14 @@ import type { IForgetPasswordForm } from '../../models/forget-password.model';
 
 @Component({
   selector: 'app-forget-password-modal',
-  imports: [ButtonComponent, FormRoot, InputFieldComponent, FormField, TranslatePipe],
+  imports: [
+    SvgIconComponent,
+    ButtonComponent,
+    FormRoot,
+    InputFieldComponent,
+    FormField,
+    TranslatePipe,
+  ],
   templateUrl: './forget-password-modal.component.html',
   styleUrl: './forget-password-modal.component.scss',
 })

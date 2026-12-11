@@ -1,5 +1,6 @@
 import { Component, input, signal } from '@angular/core';
 import { TranslatePipe } from '../../../../shared/pipes/translate/translate.pipe';
+import { SvgIconComponent } from '../../../../shared/components/svg-icon/svg-icon.component';
 
 import type { InputSignal, WritableSignal } from '@angular/core';
 import type { IFaqItem } from '../../../models/support.model';
@@ -8,7 +9,7 @@ import type { IFaqItem } from '../../../models/support.model';
   selector: 'app-faq-accordion',
   templateUrl: './faq-accordion.component.html',
   styleUrl: './faq-accordion.component.scss',
-  imports: [TranslatePipe],
+  imports: [SvgIconComponent, TranslatePipe],
 })
 export class FaqAccordionComponent {
   public readonly items: InputSignal<readonly IFaqItem[]> = input.required<readonly IFaqItem[]>();

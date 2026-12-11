@@ -4,15 +4,17 @@ import { Constants } from '../../../../core/constants/constants';
 import { formatPlaybackTime } from '../../../../shared/helpers/player/player.helpers';
 import { CompactNumberPipe } from '../../../../shared/pipes/compact-number/compact-number.pipe';
 import { TranslatePipe } from '../../../../shared/pipes/translate/translate.pipe';
+import { SvgIconComponent } from '../../../../shared/components/svg-icon/svg-icon.component';
 
 import type { InputSignal, OutputEmitterRef, WritableSignal } from '@angular/core';
 import type { ITrack } from '../../../../core/models/track.model';
+import type { IconName } from '../../../../core/types/icon-name.type';
 
 @Component({
   selector: 'app-profile-tracks',
   templateUrl: './profile-tracks.component.html',
   styleUrl: './profile-tracks.component.scss',
-  imports: [EmptyStateComponent, CompactNumberPipe, TranslatePipe],
+  imports: [SvgIconComponent, EmptyStateComponent, CompactNumberPipe, TranslatePipe],
 })
 export class ProfileTracksComponent {
   public readonly tracks: InputSignal<readonly ITrack[] | null> = input<readonly ITrack[] | null>(
@@ -37,13 +39,13 @@ export class ProfileTracksComponent {
     ReadonlySet<string>
   >(new Set<string>());
 
-  protected readonly playIconClass: string = Constants.PLAYER_PLAY_ICON_CLASS;
+  protected readonly playIcon: IconName = Constants.PLAYER_PLAY_ICON;
 
-  protected readonly pauseIconClass: string = Constants.PLAYER_PAUSE_ICON_CLASS;
+  protected readonly pauseIcon: IconName = Constants.PLAYER_PAUSE_ICON;
 
-  protected readonly likeIconClass: string = Constants.PLAYER_LIKE_ICON_CLASS;
+  protected readonly likeIcon: IconName = Constants.PLAYER_LIKE_ICON;
 
-  protected readonly likedIconClass: string = Constants.PLAYER_LIKED_ICON_CLASS;
+  protected readonly likedIcon: IconName = Constants.PLAYER_LIKED_ICON;
 
   protected durationLabel(seconds: number | null): string {
     return seconds === null ? Constants.EMPTY_VALUE_DASH : formatPlaybackTime(seconds);

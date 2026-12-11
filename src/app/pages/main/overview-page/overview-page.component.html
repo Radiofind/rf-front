@@ -1,7 +1,7 @@
 <section class="overview" aria-labelledby="overview-title">
   <header class="overview__header">
     <span class="overview__header-icon" aria-hidden="true">
-      <i class="bx bx-compass"></i>
+      <i appIcon="bx-compass"></i>
     </span>
 
     <div class="overview__heading">
@@ -64,7 +64,7 @@
 
   @if (!canPlay() && tracks()?.length) {
     <p class="overview__radio-hint" role="note">
-      <i class="bx bx-broadcast" aria-hidden="true"></i>
+      <i appIcon="bx-broadcast" aria-hidden="true"></i>
       {{ 'overview.radioModeHint' | translate }}
     </p>
   }

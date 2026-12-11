@@ -14,17 +14,17 @@ describe('IconComponent', () => {
     const fixture: ComponentFixture<IconComponent> = await createFixture();
     await fixture.whenStable();
 
-    expect(fixture.componentInstance.iconClass()).toBeNull();
+    expect(fixture.componentInstance.icon()).toBeNull();
     expect(fixture.nativeElement.querySelector('.icon')).not.toBeNull();
   });
 
   it('applies the icon class to the inner element', async () => {
     const fixture: ComponentFixture<IconComponent> = await createFixture();
 
-    fixture.componentRef.setInput('iconClass', 'bx bx-music');
+    fixture.componentRef.setInput('icon', 'bx-music');
     await fixture.whenStable();
 
-    expect(fixture.nativeElement.querySelector('i').className).toBe('bx bx-music');
+    expect(fixture.nativeElement.querySelector('use').getAttribute('href')).toMatch(/#bx-music$/);
   });
 
   it('applies every style input to the wrapper', async () => {

@@ -15,7 +15,7 @@
               ariaCurrentWhenActive="page"
               [routerLink]="item.link"
             >
-              <i class="settings__nav-icon" [class]="item.iconClass" aria-hidden="true"></i>
+              <i class="settings__nav-icon" [appIcon]="item.icon" aria-hidden="true"></i>
               <span>{{ item.label | translate }}</span>
             </a>
           </li>

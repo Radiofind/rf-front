@@ -3,13 +3,14 @@ import type { IModerationOverview } from '../../core/models/moderation.model';
 import type { TrackStatus } from '../../core/types/track-status.type';
 import type { TranslationKey } from '../../core/types/translation.type';
 import type { RejectionReasonEnum } from '../../core/enums/rejection-reason.enum';
+import type { IconName } from '../../core/types/icon-name.type';
 
 export type ModerationKpiTone = 'neutral' | 'pending' | 'approved' | 'rejected';
 
 export interface IModerationKpi {
   id: string;
   label: TranslationKey;
-  iconClass: string;
+  icon: IconName;
   tone: ModerationKpiTone;
   value: (overview: IModerationOverview) => number;
 }

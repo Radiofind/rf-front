@@ -3,16 +3,18 @@ import { Constants } from '../../../core/constants/constants';
 import { InputTypeEnum } from '../../../core/enums/input-type.enum';
 import { TranslatePipe } from '../../pipes/translate/translate.pipe';
 import { TranslateErrorPipe } from '../../pipes/translate-error/translate-error.pipe';
+import { SvgIconComponent } from '../svg-icon/svg-icon.component';
 
 import type { OutputEmitterRef, InputSignal, ModelSignal, Signal } from '@angular/core';
 import type { FormValueControl, ValidationError } from '@angular/forms/signals';
 import type { InputType } from '../../../core/types/input-type.type';
+import type { IconName } from '../../../core/types/icon-name.type';
 
 @Component({
   selector: 'app-input-field',
   templateUrl: './input-field.component.html',
   styleUrl: './input-field.component.scss',
-  imports: [TranslatePipe, TranslateErrorPipe],
+  imports: [SvgIconComponent, TranslatePipe, TranslateErrorPipe],
 })
 export class InputFieldComponent implements FormValueControl<string> {
   public readonly value: ModelSignal<string> = model<string>(Constants.EMPTY_STRING);
@@ -43,7 +45,7 @@ export class InputFieldComponent implements FormValueControl<string> {
 
   public readonly fieldHint: InputSignal<string | null> = input<string | null>(null);
 
-  public readonly iconClass: InputSignal<string | null> = input<string | null>(null);
+  public readonly icon: InputSignal<IconName | null> = input<IconName | null>(null);
 
   public readonly inputClass: InputSignal<string | null> = input<string | null>(null);
 
@@ -53,7 +55,7 @@ export class InputFieldComponent implements FormValueControl<string> {
 
   public readonly hasInputAction: InputSignal<boolean> = input<boolean>(false);
 
-  public readonly inputActionIconClass: InputSignal<string | null> = input<string | null>(null);
+  public readonly inputActionIcon: InputSignal<IconName | null> = input<IconName | null>(null);
 
   public readonly isTextareaField: InputSignal<boolean> = input<boolean>(false);
 
@@ -65,7 +67,7 @@ export class InputFieldComponent implements FormValueControl<string> {
 
   public readonly isReadonly: InputSignal<boolean> = input<boolean>(false);
 
-  public readonly trailingIconClass: InputSignal<string | null> = input<string | null>(null);
+  public readonly trailingIcon: InputSignal<IconName | null> = input<IconName | null>(null);
 
   public readonly characterLimit: InputSignal<number | null> = input<number | null>(null);
 

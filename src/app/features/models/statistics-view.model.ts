@@ -3,6 +3,7 @@ import type { StatisticsPeriodEnum } from '../../core/enums/statistics-period.en
 import type { IStatisticsTotals } from '../../core/models/statistics.model';
 import type { ITrackSummary } from '../../core/models/track.model';
 import type { TranslationKey } from '../../core/types/translation.type';
+import type { IconName } from '../../core/types/icon-name.type';
 
 export interface IStatisticsPeriodTab {
   period: StatisticsPeriodEnum;
@@ -19,7 +20,7 @@ export interface ITimelineFormat {
 export interface IStatisticsKpiDefinition {
   metric: keyof IStatisticsTotals;
   label: TranslationKey;
-  iconClass: string;
+  icon: IconName;
 }
 
 export interface IStatisticsKpi extends IStatisticsKpiDefinition {
