@@ -1,7 +1,7 @@
 import { expect, test } from '../fixtures/test';
 import { API_URL } from '../fixtures/api';
 import { bearer } from '../fixtures/tracks';
-import { FaqPage, LiveChat, SupportMessageModal, SupportPage } from '../pages/support.page';
+import { FaqPage, SupportMessageModal, SupportPage } from '../pages/support.page';
 import { SidebarPage } from '../pages/sidebar.page';
 
 import type { APIResponse, Request } from '@playwright/test';
@@ -121,15 +121,6 @@ test.describe('support', () => {
         'Account & other',
       ]);
       await expect(faq.questions).toHaveCount(21);
-    });
-
-    test('offers Discord only as coming soon', async ({ authenticatedPage }) => {
-      const support: SupportPage = new SupportPage(authenticatedPage);
-
-      await authenticatedPage.goto('/support');
-
-      await expect(support.discord).toBeDisabled();
-      await expect(support.discord).toContainText('Coming soon');
     });
   });
 
@@ -277,38 +268,6 @@ test.describe('support', () => {
 
       await expect(modal.subject).toHaveValue('Upload stuck');
       await expect(modal.message).toHaveValue('My track stays in review');
-    });
-  });
-
-  test.describe('live chat', () => {
-    test('tells that nobody is online yet', async ({ authenticatedPage }) => {
-      const support: SupportPage = new SupportPage(authenticatedPage);
-      const chat: LiveChat = new LiveChat(authenticatedPage);
-
-      await authenticatedPage.goto('/support');
-      await support.liveChat.click();
-      await expect(chat.status).toHaveText('Offline');
-      await chat.input.fill('Is anybody there?');
-      await chat.send.click();
-
-      await expect(chat.bubbles).toHaveText([
-        'Hi! This is the RADIOFIND support chat.',
-        'Is anybody there?',
-        /Live chat is not staffed yet/,
-      ]);
-      await expect(chat.input).toHaveValue('');
-    });
-
-    test('closes on Escape', async ({ authenticatedPage }) => {
-      const support: SupportPage = new SupportPage(authenticatedPage);
-      const chat: LiveChat = new LiveChat(authenticatedPage);
-
-      await authenticatedPage.goto('/support');
-      await support.liveChat.click();
-      await expect(chat.input).toBeFocused();
-      await authenticatedPage.keyboard.press('Escape');
-
-      await expect(chat.root).toBeHidden();
     });
   });
 });

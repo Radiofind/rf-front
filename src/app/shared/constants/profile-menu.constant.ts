@@ -5,7 +5,7 @@ import type { IProfileMenuItem } from '../models/profile-menu-item.model';
 import type { ProfileMenuItemType } from '../../core/types/profile-menu-item.type';
 
 export const ARTIST_ONLY_PROFILE_MENU_ITEMS: ReadonlySet<ProfileMenuItemType> =
-  new Set<ProfileMenuItemType>([ProfileMenuItemEnum.PROFILE, ProfileMenuItemEnum.UPGRADE]);
+  new Set<ProfileMenuItemType>([ProfileMenuItemEnum.PROFILE]);
 
 export const PROFILE_MENU_ITEMS: readonly IProfileMenuItem[] = [
   {
@@ -21,13 +21,6 @@ export const PROFILE_MENU_ITEMS: readonly IProfileMenuItem[] = [
     iconClass: 'bx bx-user',
     additionalClass: Constants.EMPTY_STRING,
     visibilityClass: Constants.EMPTY_STRING,
-  },
-  {
-    id: ProfileMenuItemEnum.UPGRADE,
-    label: 'profileMenu.upgrade',
-    iconClass: 'bxf bx-star',
-    additionalClass: 'header-menu-item--premium',
-    visibilityClass: 'header-menu-entry--compact',
   },
   {
     id: ProfileMenuItemEnum.SETTINGS,

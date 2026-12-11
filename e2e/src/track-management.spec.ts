@@ -251,7 +251,6 @@ test.describe('track moderation', () => {
         'Track Management',
         'Reports',
       ]);
-      await expect(page.getByRole('button', { name: 'Upgrade to Premium' })).toHaveCount(0);
       await expect(page.locator('app-audio-player')).toHaveCount(0);
     });
 

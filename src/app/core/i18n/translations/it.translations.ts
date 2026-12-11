@@ -29,13 +29,6 @@ export const IT_TRANSLATIONS: Translations = {
     examplePlaceholder: 'es. {example}',
   },
   header: {
-    searchLabel: 'Cerca artisti, brani, generi',
-    searchPlaceholder: 'Cerca artisti, brani, generi...',
-    clearSearch: 'Cancella ricerca',
-    upgrade: 'Passa a Premium',
-    messages: 'Messaggi',
-    noMessagesTitle: 'Ancora nessun messaggio',
-    noMessagesDescription: 'I messaggi di ascoltatori, etichette e stazioni radio appariranno qui.',
     notifications: 'Notifiche',
     caughtUpTitle: 'Sei al passo con tutto',
     caughtUpDescription:
@@ -47,7 +40,6 @@ export const IT_TRANSLATIONS: Translations = {
   profileMenu: {
     account: 'Account',
     profile: 'Profilo',
-    upgrade: 'Passa a Premium',
     settings: 'Impostazioni',
     logOut: 'Esci',
   },
@@ -690,12 +682,6 @@ export const IT_TRANSLATIONS: Translations = {
       title: 'Contattaci',
       subtitle: 'Non trovi la risposta? Contatta il nostro team di assistenza.',
       sendMessage: 'Invia un messaggio',
-      or: 'oppure',
-      otherChannels: 'Altri modi per contattarci',
-      liveChat: 'Chat dal vivo',
-      liveChatStatus: 'Offline',
-      discord: 'Unisciti a Discord',
-      comingSoon: 'Prossimamente',
     },
     message: {
       title: 'Invia un messaggio',
@@ -706,20 +692,6 @@ export const IT_TRANSLATIONS: Translations = {
       messagePlaceholder:
         'Descrivi la tua domanda o il problema nel modo più dettagliato possibile...',
       send: 'Invia messaggio',
-    },
-    chat: {
-      title: 'Chat dal vivo',
-      status: 'Offline',
-      close: 'Chiudi chat',
-      messagesLabel: 'Messaggi della chat',
-      inputLabel: 'Il tuo messaggio',
-      placeholder: 'Scrivi un messaggio...',
-      send: 'Invia messaggio',
-      you: 'Tu',
-      team: 'Assistenza RADIOFIND',
-      greeting: 'Ciao! Questa è la chat di assistenza di RADIOFIND.',
-      offlineReply:
-        'Grazie per il tuo messaggio! La chat dal vivo non è ancora presidiata, quindi qui nessuno può risponderti. Usa invece «Invia un messaggio». Il nostro team risponde via email.',
     },
   },
   trackDialogs: {

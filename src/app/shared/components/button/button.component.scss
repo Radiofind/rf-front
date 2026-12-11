@@ -65,28 +65,6 @@
   box-shadow: 0 0 28px color-mix(in srgb, var(--error-color) 60%, transparent);
 }
 
-.button--premium {
-  flex-direction: row-reverse;
-  width: auto;
-  height: 48px;
-  padding: 0 26px;
-  border-radius: 999px;
-  font-size: 16px;
-  font-weight: 600;
-  white-space: nowrap;
-  box-shadow: 0 0 24px color-mix(in srgb, var(--second-gradient-color) 45%, transparent);
-
-  i {
-    font-size: 20px;
-    color: var(--premium-color);
-  }
-}
-
-.button--premium:hover {
-  opacity: 1;
-  box-shadow: 0 0 32px color-mix(in srgb, var(--second-gradient-color) 70%, transparent);
-}
-
 .button--approve {
   background: linear-gradient(
     135deg,

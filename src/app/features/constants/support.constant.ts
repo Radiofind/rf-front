@@ -92,14 +92,8 @@ export const SUPPORT_MESSAGE_MAX_LENGTH_MESSAGE: TranslationKey =
 
 export const SUPPORT_MESSAGE_ROWS: number = 6;
 
-export const LIVE_CHAT_MESSAGE_MAX_LENGTH: number = 1000;
-
 export const SUPPORT_MESSAGES = {
   sent: 'messages.supportMessageSent',
   tooMany: 'messages.supportMessageTooMany',
   failed: 'messages.supportMessageFailed',
 } as const satisfies Record<string, TranslationKey>;
-
-export const LIVE_CHAT_GREETING: TranslationKey = 'support.chat.greeting';
-
-export const LIVE_CHAT_OFFLINE_REPLY: TranslationKey = 'support.chat.offlineReply';

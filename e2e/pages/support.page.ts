@@ -8,8 +8,6 @@ export class SupportPage {
   public readonly answer: Locator;
   public readonly viewAll: Locator;
   public readonly sendMessage: Locator;
-  public readonly liveChat: Locator;
-  public readonly discord: Locator;
 
   public constructor(page: Page) {
     this.root = page.locator('app-support-page');
@@ -19,8 +17,6 @@ export class SupportPage {
     this.answer = this.root.locator('.faq__answer');
     this.viewAll = this.root.getByRole('link', { name: 'View all' });
     this.sendMessage = this.root.getByRole('button', { name: 'Send a Message' });
-    this.liveChat = this.root.locator('.support__channel', { hasText: 'Live Chat' });
-    this.discord = this.root.locator('.support__channel', { hasText: 'Join Discord' });
   }
 
   public topic(label: string): Locator {
@@ -69,21 +65,5 @@ export class SupportMessageModal {
     this.subject = this.root.locator('input');
     this.message = this.root.locator('textarea');
     this.send = this.root.getByRole('button', { name: 'Send Message' });
-  }
-}
-
-export class LiveChat {
-  public readonly root: Locator;
-  public readonly status: Locator;
-  public readonly bubbles: Locator;
-  public readonly input: Locator;
-  public readonly send: Locator;
-
-  public constructor(page: Page) {
-    this.root = page.locator('app-live-chat');
-    this.status = this.root.locator('.chat__status');
-    this.bubbles = this.root.locator('.chat__bubble');
-    this.input = this.root.getByRole('textbox', { name: 'Your message' });
-    this.send = this.root.getByRole('button', { name: 'Send message' });
   }
 }
