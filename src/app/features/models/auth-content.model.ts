@@ -28,11 +28,4 @@ export interface IRegisterData {
   recoveryEmail?: string | null;
   dateOfBirth: string;
   password: string;
-  artistInformation?: IArtistInformation;
-}
-
-export interface IArtistInformation {
-  typeOfArtist?: string;
-  artistName?: string | null;
-  description?: string | null;
 }

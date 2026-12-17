@@ -7,10 +7,8 @@ import { Store } from '@ngrx/store';
 import { Constants } from '../../../../core/constants/constants';
 import { Links } from '../../../../core/constants/links';
 import { ButtonComponent } from '../../../../shared/components/button/button.component';
-import { CheckboxFieldComponent } from '../../../../shared/components/checkbox-field/checkbox-field.component';
 import { DateFieldComponent } from '../../../../shared/components/date-field/date-field.component';
 import { InputFieldComponent } from '../../../../shared/components/input-field/input-field.component';
-import { RadioFieldComponent } from '../../../../shared/components/radio-field/radio-field.component';
 import { AuthValidationMessages } from '../../../constants/auth-error-messages.constant';
 import { loginFormSchema, registerFormSchema } from '../../../schemas/auth-form/auth-form.schema';
 import { AuthService } from '../../../services/auth-service/auth.service';
@@ -18,7 +16,6 @@ import { ModalService } from '../../../../shared/services/modal-service/modal.se
 import { TwoFactorMethodEnum } from '../../../../core/enums/two-factor-method.enum';
 import { TwoFactorModalComponent } from '../../../dialogs/two-factor-modal/two-factor-modal.component';
 import {
-  DEFAULT_ARTIST_TYPE,
   FORGET_PASSWORD_MODAL_OPTIONS,
   TWO_FACTOR_MODAL_OPTIONS,
 } from '../../../constants/auth-content.constant';
@@ -27,22 +24,17 @@ import { ForgetPasswordModalComponent } from '../../../dialogs/forget-password-m
 import { transformDateToString } from '../../../../shared/helpers/date/date.helpers';
 import { TranslatePipe } from '../../../../shared/pipes/translate/translate.pipe';
 import { TranslateErrorPipe } from '../../../../shared/pipes/translate-error/translate-error.pipe';
-import { TranslationService } from '../../../../shared/services/translation-service/translation.service';
-import { ARTIST_TYPE_OPTIONS, ARTIST_TYPE_TEXTS } from '../../../constants/artist-type.constant';
 import { AuthFormActions } from '../../../../store/ui/auth-form.actions';
 
 import type { InputSignal, Signal, WritableSignal } from '@angular/core';
 import type { DialogRef } from '@angular/cdk/dialog';
 import type { FieldTree, ValidationError } from '@angular/forms/signals';
-import type { ArtistType } from '../../../../core/types/artist-type.type';
 import type { AuthType } from '../../../../core/types/auth.type';
 import type { IRegisterData } from '../../../models/auth-content.model';
 import type { ILoginForm, IRegisterForm } from '../../../models/auth-form.model';
 import type { TwoFactorMethod } from '../../../../core/types/two-factor-method.type';
 import type { ITwoFactorModalData } from '../../../models/two-factor.model';
 import type { IAuthResponse } from '../../../../core/models/auth.model';
-import type { ISelectOption } from '../../../../shared/models/select-option.model';
-import type { IArtistTypeTexts } from '../../../models/artist-type-texts.model';
 
 @Component({
   selector: 'app-auth-form',
@@ -54,8 +46,6 @@ import type { IArtistTypeTexts } from '../../../models/artist-type-texts.model';
     TranslateErrorPipe,
     InputFieldComponent,
     DateFieldComponent,
-    CheckboxFieldComponent,
-    RadioFieldComponent,
   ],
   templateUrl: './auth-form.component.html',
   styleUrl: './auth-form.component.scss',
@@ -68,8 +58,6 @@ export class AuthFormComponent {
   private readonly router: Router = inject(Router);
 
   private readonly modalService: ModalService = inject(ModalService);
-
-  private readonly translationService: TranslationService = inject(TranslationService);
 
   public readonly authType: InputSignal<AuthType> = input<AuthType>(AUTH_TYPE.LOGIN);
 
@@ -85,13 +73,6 @@ export class AuthFormComponent {
 
   private readonly twoFactorDestination: WritableSignal<string> = signal<string>(
     Constants.EMPTY_STRING,
-  );
-
-  public readonly artistTypeTexts: Readonly<Record<ArtistType, IArtistTypeTexts>> =
-    ARTIST_TYPE_TEXTS;
-
-  public readonly artistTypeOptions: Signal<readonly ISelectOption<ArtistType>[]> = computed(() =>
-    this.translationService.translateOptions(ARTIST_TYPE_OPTIONS),
   );
 
   private readonly loginModel: WritableSignal<ILoginForm> = signal<ILoginForm>({
@@ -115,10 +96,6 @@ export class AuthFormComponent {
     dateOfBirth: null,
     password: Constants.EMPTY_STRING,
     confirmPassword: Constants.EMPTY_STRING,
-    addInformation: false,
-    typeOfArtist: DEFAULT_ARTIST_TYPE,
-    artistOrBandName: Constants.EMPTY_STRING,
-    description: Constants.EMPTY_STRING,
   });
 
   public readonly registerForm: FieldTree<IRegisterForm> = form<IRegisterForm>(
@@ -239,11 +216,6 @@ export class AuthFormComponent {
       recoveryEmail: model.recoveryEmail || null,
       dateOfBirth: transformDateToString(dateOfBirth),
       password: model.password,
-      artistInformation: {
-        typeOfArtist: model.typeOfArtist.toUpperCase(),
-        artistName: model.artistOrBandName || null,
-        description: model.description || null,
-      },
     };
   }
 }

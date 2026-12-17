@@ -1,5 +1,4 @@
 import {
-  applyWhen,
   email,
   maxDate,
   maxLength,
@@ -66,26 +65,5 @@ export const registerFormSchema: Schema<IRegisterForm> = schema<IRegisterForm>((
     ctx.value() === ctx.valueOf(form.password)
       ? undefined
       : { kind: Constants.PASSWORD_MISMATCH, message: AuthValidationMessages.PASSWORD_MISMATCH },
-  );
-
-  applyWhen(
-    form,
-    ({ value }) => value().addInformation,
-    (artist) => {
-      maxLength(artist.artistOrBandName, Constants.MAX_LENGTH_FORM_ARTIST_OR_BAND_NAME, {
-        message: AuthValidationMessages.MAX_LENGTH,
-      });
-      pattern(artist.artistOrBandName, Constants.EN_PLUS_SPACES_AND_SYMBOLS, {
-        message: AuthValidationMessages.PATTERN_WITH_SPACES_AND_SYMBOLS,
-        when: ({ value }) => !!value(),
-      });
-      maxLength(artist.description, Constants.MAX_LENGTH_FORM_DESCRIPTION, {
-        message: AuthValidationMessages.MAX_LENGTH_DESCRIPTION,
-      });
-      pattern(artist.description, Constants.EN_PLUS_SPACES_AND_SYMBOLS, {
-        message: AuthValidationMessages.PATTERN_WITH_SPACES_AND_SYMBOLS,
-        when: ({ value }) => !!value(),
-      });
-    },
   );
 });

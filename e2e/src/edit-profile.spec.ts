@@ -304,6 +304,16 @@ test.describe('edit profile', () => {
   });
 
   test.describe('in the application shell', () => {
+    test('shows the genres chosen during onboarding as main genres', async ({
+      authenticatedPage,
+    }) => {
+      await authenticatedPage.goto('/profile/edit');
+
+      await expect(
+        authenticatedPage.locator('.edit-profile__main-genres .chips-field__chip span'),
+      ).toHaveText(['Rock']);
+    });
+
     test('blocks the edit page for an anonymous visitor', async ({ page }) => {
       await page.goto('/profile/edit');
 

@@ -121,6 +121,7 @@ test.describe('public profile', () => {
       });
       expect(Object.keys(profile.details ?? {}).sort()).toEqual(
         [
+          'accountType',
           'artistType',
           'artistName',
           'mainGenres',
@@ -417,6 +418,18 @@ test.describe('public profile', () => {
       await expect(profile.stat('Tracks')).toHaveText('1');
       await expect(profile.editButton).toHaveCount(0);
       await expect(authenticatedPage.getByText('Date of Birth')).toHaveCount(0);
+    });
+
+    test('shows another listener with their favourite genres', async ({ authenticatedPage }) => {
+      const listener: ITestUser = await registerUser();
+
+      await authenticatedPage.goto(`/users/${publicIdOf(listener.email)}`);
+
+      await expect(authenticatedPage.locator('app-profile-hero .hero__meta > span')).toHaveText([
+        'Listener',
+        '',
+        'Rock',
+      ]);
     });
 
     test('follows and unfollows an artist', async ({ authenticatedPage }) => {

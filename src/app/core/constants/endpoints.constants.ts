@@ -39,6 +39,7 @@ export class EndpointConstants {
     confirm: '/confirm',
     follow: '/follow',
     followers: '/followers',
+    onboarding: '/onboarding',
   };
 
   public static readonly TRACK_ENDPOINTS: ITrackEndpoints = {

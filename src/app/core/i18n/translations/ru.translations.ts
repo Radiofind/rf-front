@@ -90,7 +90,6 @@ export const RU_TRANSLATIONS: Translations = {
       submit: 'Создать аккаунт',
       hasAccount: 'Уже есть аккаунт?',
       logIn: 'Войти',
-      addInformation: 'Я хочу добавить информацию о себе как об артисте / группе',
       whoAreYou: 'Кто вы?',
     },
     fields: {
@@ -124,6 +123,34 @@ export const RU_TRANSLATIONS: Translations = {
     aboutBand: 'О группе',
     artistDescription: 'Описание артиста',
     bandDescription: 'Описание группы',
+  },
+  onboarding: {
+    ariaLabel: 'Настройка аккаунта',
+    back: 'Назад',
+    progress: 'Шаг {current} из {total}',
+    continue: 'Продолжить',
+    accountType: {
+      title: 'Выберите тип аккаунта',
+      listener: 'Слушатель',
+      listenerDescription: 'Открывайте, слушайте и создавайте плейлисты',
+      musician: 'Музыкант',
+      musicianDescription: 'Загружайте музыку, растите аудиторию и управляйте релизами',
+    },
+    genres: {
+      title: 'Какую музыку вы любите?',
+      subtitle: 'Выберите до {count} любимых жанров',
+    },
+    artist: {
+      title: 'Расскажите о своей музыке',
+      subtitle: 'Все поля необязательны. Их можно изменить позже в профиле.',
+    },
+    completed: {
+      title: 'Всё готово!',
+      listenerDescription: 'Ваш аккаунт слушателя готов. Открывайте новую музыку на RADIOFIND!',
+      musicianDescription: 'Ваш аккаунт музыканта готов. Делитесь своей музыкой на RADIOFIND!',
+      startDiscovering: 'Начать знакомство',
+    },
+    saveFailed: 'Не удалось сохранить ваш выбор, попробуйте ещё раз',
   },
   forgotPassword: {
     ariaLabel: 'Сброс пароля',

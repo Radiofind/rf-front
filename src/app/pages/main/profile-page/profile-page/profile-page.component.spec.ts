@@ -14,6 +14,8 @@ import { avatarFeature } from '../../../../store/avatar/avatar.feature';
 import { profileStatisticsFeature } from '../../../../store/profile-statistics/profile-statistics.feature';
 import { StatisticsPeriodEnum } from '../../../../core/enums/statistics-period.enum';
 
+import { AccountTypeEnum } from '../../../../core/enums/account-type.enum';
+
 import type { ComponentFixture } from '@angular/core/testing';
 import type { IUserProfileData } from '../../../../core/models/user.model';
 import type { IActivity } from '../../../../core/models/activity.model';
@@ -26,6 +28,7 @@ describe('ProfilePageComponent', () => {
     email: 'ada@example.com',
     recoveryEmail: null,
     dateOfBirth: '1994-03-07',
+    accountType: null,
     artistType: 'BAND',
     artistName: 'The Engines',
     description: 'Analytical soundscapes',
@@ -240,6 +243,18 @@ describe('ProfilePageComponent', () => {
 
       expect(heroMeta(fixture)).toEqual(['Artist']);
       expect(fixture.nativeElement.querySelector('.hero__meta-dot')).toBeNull();
+    });
+
+    it('labels a listener as a listener beside the chosen genres', async () => {
+      profile = {
+        ...profileData,
+        accountType: AccountTypeEnum.LISTENER,
+        mainGenres: ['JAZZ', 'ROCK'],
+      };
+
+      const fixture: ComponentFixture<ProfilePageComponent> = await createFixture();
+
+      expect(heroMeta(fixture)).toEqual(['Listener', 'Jazz / Rock']);
     });
 
     it('hides the genres when the profile has none', async () => {

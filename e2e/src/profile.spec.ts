@@ -48,12 +48,13 @@ test.describe('profile', () => {
         email: user.email,
         recoveryEmail: null,
         dateOfBirth: user.dateOfBirth,
+        accountType: 'LISTENER',
         artistType: 'ARTIST',
         artistName: null,
         description: null,
         shortDescription: null,
         socialLinks: null,
-        mainGenres: [],
+        mainGenres: ['ROCK'],
         additionalGenres: [],
         avatarUrl: null,
       });
@@ -72,6 +73,7 @@ test.describe('profile', () => {
           'email',
           'recoveryEmail',
           'dateOfBirth',
+          'accountType',
           'artistType',
           'artistName',
           'description',
@@ -218,6 +220,16 @@ test.describe('profile', () => {
 
       await expect(authenticatedPage).toHaveURL(/\/profile$/);
       await expect(authenticatedPage.locator('app-profile-page .profile')).toBeAttached();
+    });
+
+    test('shows a listener with their favourite genres', async ({ authenticatedPage }) => {
+      await authenticatedPage.goto('/profile');
+
+      await expect(authenticatedPage.locator('app-profile-hero .hero__meta > span')).toHaveText([
+        'Listener',
+        '',
+        'Rock',
+      ]);
     });
 
     test('opens the profile page from the account menu', async ({ authenticatedPage }) => {

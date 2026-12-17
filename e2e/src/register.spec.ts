@@ -1,6 +1,7 @@
 import { expect, test } from '../fixtures/test';
 import { TOKEN_KEY, uniqueEmail } from '../fixtures/api';
 import { RegisterPage } from '../pages/register.page';
+import { OnboardingPage } from '../pages/onboarding.page';
 import { fillWhenHydrated } from '../pages/field';
 
 import type { IRegisterInput } from '../pages/register.page';
@@ -145,54 +146,20 @@ test.describe('registration', () => {
     });
   });
 
-  test.describe('artist details', () => {
-    test('stay hidden until the checkbox is ticked', async () => {
-      await expect(registerPage.artistTypeInputs).toHaveCount(0);
-      await expect(registerPage.artistNameField.control).toBeHidden();
-
-      await registerPage.toggleArtistDetails();
-
-      await expect(registerPage.artistTypeInputs).toHaveCount(2);
-      await expect(registerPage.artistNameField.control).toBeVisible();
-      await expect(registerPage.descriptionField.control).toBeVisible();
-    });
-
-    test('relabel the name field when the band type is picked', async () => {
-      await registerPage.toggleArtistDetails();
-      await expect(registerPage.artistNameField.control).toBeVisible();
-
-      await registerPage.artistTypeOptions.nth(1).click();
-
-      await expect(registerPage.artistNameField.control).toBeHidden();
-      await expect(registerPage.bandNameField.control).toBeVisible();
-    });
-
-    test('reject non-english artist details', async () => {
-      await registerPage.toggleArtistDetails();
-      await registerPage.artistNameField.fill('Артист');
-      await registerPage.artistNameField.control.blur();
-
-      await expect(registerPage.artistNameField.errors).toHaveText([
-        'Only English letters are allowed',
-      ]);
-    });
-
-    test('accept spaces and punctuation', async () => {
-      await registerPage.toggleArtistDetails();
-      await registerPage.artistNameField.fill('The Band (Live!)');
-      await registerPage.artistNameField.control.blur();
-
-      await expect(registerPage.artistNameField.errors).toHaveCount(0);
-    });
+  test('offers no artist or band details', async ({ page }) => {
+    await expect(page.locator('app-checkbox-field')).toHaveCount(0);
+    await expect(page.locator('app-radio-field')).toHaveCount(0);
+    await expect(page.locator('textarea')).toHaveCount(0);
   });
 
-  test('creates the account and lands on the media library', async ({ page }) => {
+  test('creates the account and starts the onboarding on the media library', async ({ page }) => {
     const input: IRegisterInput = validInput();
 
     await registerPage.fillRequired(input);
     await registerPage.submit.click();
 
     await expect(page).toHaveURL(/\/media-library$/);
+    await expect(new OnboardingPage(page).title).toHaveText('Choose Your Account');
 
     const token: string | null = await page.evaluate(
       (key) => window.localStorage.getItem(key),

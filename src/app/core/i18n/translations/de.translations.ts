@@ -90,7 +90,6 @@ export const DE_TRANSLATIONS: Translations = {
       submit: 'Konto erstellen',
       hasAccount: 'Du hast bereits ein Konto?',
       logIn: 'Anmelden',
-      addInformation: 'Ich möchte Informationen zu meinem Artist / meiner Band hinzufügen',
       whoAreYou: 'Wer bist du?',
     },
     fields: {
@@ -124,6 +123,35 @@ export const DE_TRANSLATIONS: Translations = {
     aboutBand: 'Über die Band',
     artistDescription: 'Artist-Beschreibung',
     bandDescription: 'Band-Beschreibung',
+  },
+  onboarding: {
+    ariaLabel: 'Kontoeinrichtung',
+    back: 'Zurück',
+    progress: 'Schritt {current} von {total}',
+    continue: 'Weiter',
+    accountType: {
+      title: 'Wähle deinen Kontotyp',
+      listener: 'Hörer',
+      listenerDescription: 'Entdecke Musik, höre zu und erstelle Playlists',
+      musician: 'Musiker',
+      musicianDescription:
+        'Lade Musik hoch, baue dein Publikum auf und verwalte Veröffentlichungen',
+    },
+    genres: {
+      title: 'Welche Musik magst du?',
+      subtitle: 'Wähle bis zu {count} Lieblingsgenres',
+    },
+    artist: {
+      title: 'Erzähl uns von deiner Musik',
+      subtitle: 'Alle Felder sind optional. Du kannst sie später in deinem Profil ändern.',
+    },
+    completed: {
+      title: 'Alles bereit!',
+      listenerDescription: 'Dein Hörerkonto ist bereit. Entdecke jetzt neue Musik auf RADIOFIND!',
+      musicianDescription: 'Dein Musikerkonto ist bereit. Teile jetzt deine Musik auf RADIOFIND!',
+      startDiscovering: 'Jetzt entdecken',
+    },
+    saveFailed: 'Deine Auswahl konnte nicht gespeichert werden, bitte versuche es erneut',
   },
   forgotPassword: {
     ariaLabel: 'Passwort zurücksetzen',

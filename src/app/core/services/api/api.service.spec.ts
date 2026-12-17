@@ -75,6 +75,7 @@ describe('ApiService', () => {
     email: 'ada@example.com',
     recoveryEmail: null,
     dateOfBirth: '1994-03-07',
+    accountType: null,
     artistType: 'ARTIST',
     artistName: 'Countess',
     description: 'Analytical engine enthusiast',
@@ -249,6 +250,8 @@ describe('ApiService', () => {
       surname: 'Lovelace',
       email: 'ada@example.com',
       avatarUrl: null,
+      accountType: null,
+      onboardingCompleted: true,
     };
 
     let received: ICurrentUser | undefined;
