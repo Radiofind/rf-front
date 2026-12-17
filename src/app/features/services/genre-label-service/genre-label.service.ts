@@ -2,7 +2,7 @@ import { inject, Service } from '@angular/core';
 import { Constants } from '../../../core/constants/constants';
 import { findSelectOption } from '../../../shared/helpers/select-option/select-option.helpers';
 import { TranslationService } from '../../../shared/services/translation-service/translation.service';
-import { GENRE_OPTIONS } from '../../constants/genre.constant';
+import { MAIN_GENRE_OPTIONS } from '../../constants/genre.constant';
 
 import type { TranslationKey } from '../../../core/types/translation.type';
 import type { ISelectOption } from '../../../shared/models/select-option.model';
@@ -21,7 +21,7 @@ export class GenreLabelService {
 
   private label(genre: string): string {
     const option: ISelectOption<string, TranslationKey> | undefined = findSelectOption(
-      GENRE_OPTIONS,
+      MAIN_GENRE_OPTIONS,
       genre,
     );
 

@@ -41,6 +41,7 @@ describe('EditProfilePageComponent', () => {
     email: 'ada@example.com',
     recoveryEmail: 'backup@example.com',
     dateOfBirth: '1994-03-07',
+    accountType: null,
     artistType: 'BAND',
     artistName: 'The Engines',
     description: 'Analytical soundscapes',
@@ -188,6 +189,55 @@ describe('EditProfilePageComponent', () => {
           .checked,
       ).toBe(true);
       expect(chips(fixture, '.edit-profile__main-genres')).toEqual([]);
+    });
+
+    it('shows genre groups picked during onboarding among the main genres', async () => {
+      getUserProfileData.mockReturnValue(
+        of({ ...emptyProfile, mainGenres: ['ROCK', 'HIP_HOP_AND_RAP'] }),
+      );
+      const fixture: ComponentFixture<EditProfilePageComponent> = await createFixture();
+
+      expect(chips(fixture, '.edit-profile__main-genres')).toEqual(['Rock', 'Hip-Hop & Rap']);
+    });
+
+    it('offers the whole genre group as a main genre', async () => {
+      getUserProfileData.mockReturnValue(of(emptyProfile));
+      const fixture: ComponentFixture<EditProfilePageComponent> = await createFixture();
+      element(fixture)
+        .querySelector<HTMLButtonElement>('.edit-profile__main-genres .chips-field__trigger')!
+        .click();
+      await fixture.whenStable();
+      Array.from(document.querySelectorAll<HTMLButtonElement>('.dropdown-menu__item'))
+        .find((option) => option.textContent.trim() === 'Jazz')!
+        .click();
+      await fixture.whenStable();
+
+      const jazzOptions: HTMLButtonElement[] = Array.from(
+        document.querySelectorAll<HTMLButtonElement>('.dropdown-menu__item'),
+      ).filter((option) => option.textContent.trim() === 'Jazz');
+      document.querySelector('.cdk-overlay-container')?.remove();
+
+      expect(jazzOptions).toHaveLength(2);
+    });
+
+    it('offers no genre group as an additional genre', async () => {
+      getUserProfileData.mockReturnValue(of(emptyProfile));
+      const fixture: ComponentFixture<EditProfilePageComponent> = await createFixture();
+      element(fixture)
+        .querySelector<HTMLButtonElement>('.edit-profile__additional-genres .chips-field__trigger')!
+        .click();
+      await fixture.whenStable();
+      Array.from(document.querySelectorAll<HTMLButtonElement>('.dropdown-menu__item'))
+        .find((option) => option.textContent.trim() === 'Jazz')!
+        .click();
+      await fixture.whenStable();
+
+      const jazzOptions: HTMLButtonElement[] = Array.from(
+        document.querySelectorAll<HTMLButtonElement>('.dropdown-menu__item'),
+      ).filter((option) => option.textContent.trim() === 'Jazz');
+      document.querySelector('.cdk-overlay-container')?.remove();
+
+      expect(jazzOptions).toHaveLength(1);
     });
 
     it('does not offer a genre that is already picked in the other list', async () => {

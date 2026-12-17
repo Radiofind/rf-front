@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { ProfileHeroComponent } from './profile-hero.component';
 import { Constants } from '../../../../core/constants/constants';
 import { ArtistTypeRequestEnum } from '../../../../core/enums/artist-type.enum';
+import { AccountTypeEnum } from '../../../../core/enums/account-type.enum';
 
 import type { ComponentFixture } from '@angular/core/testing';
 import type { Mock } from 'vitest';
@@ -64,6 +65,28 @@ describe('ProfileHeroComponent', () => {
   it('labels a band account as a band member', async () => {
     const fixture: ComponentFixture<ProfileHeroComponent> = await createFixture();
 
+    fixture.componentRef.setInput('artistType', ArtistTypeRequestEnum.BAND);
+    await fixture.whenStable();
+
+    expect(text(fixture, '.hero__meta span')).toBe('Member of band');
+  });
+
+  it('labels a listener as a listener beside the genres', async () => {
+    const fixture: ComponentFixture<ProfileHeroComponent> = await createFixture();
+
+    fixture.componentRef.setInput('accountType', AccountTypeEnum.LISTENER);
+    fixture.componentRef.setInput('artistType', ArtistTypeRequestEnum.BAND);
+    fixture.componentRef.setInput('mainGenres', 'Jazz / Rock');
+    await fixture.whenStable();
+
+    expect(text(fixture, '.hero__meta span')).toBe('Listener');
+    expect(text(fixture, '.hero__meta span:last-child')).toBe('Jazz / Rock');
+  });
+
+  it('labels a musician by the artist type', async () => {
+    const fixture: ComponentFixture<ProfileHeroComponent> = await createFixture();
+
+    fixture.componentRef.setInput('accountType', AccountTypeEnum.MUSICIAN);
     fixture.componentRef.setInput('artistType', ArtistTypeRequestEnum.BAND);
     await fixture.whenStable();
 

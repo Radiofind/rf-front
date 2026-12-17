@@ -54,6 +54,7 @@ import type {
   IUploadTrackData,
 } from '../../models/track.model';
 import type { IActivity } from '../../models/activity.model';
+import type { IOnboardingData } from '../../models/onboarding.model';
 import type { INotification, IUnreadNotifications } from '../../models/notification.model';
 import type { IPage } from '../../models/page.model';
 import type { IFollower, IFollowersQuery } from '../../models/follower.model';
@@ -167,6 +168,11 @@ export class ApiService {
 
   public getCurrentUserData(): Observable<ICurrentUser> {
     return this.http.get<ICurrentUser>(this.currentUserApi);
+  }
+
+  public completeOnboarding(data: IOnboardingData): Observable<void> {
+    // eslint-disable-next-line @typescript-eslint/no-invalid-void-type
+    return this.http.put<void>(`${this.currentUserApi}${this.userEndpoints.onboarding}`, data);
   }
 
   public getUserProfileData(): Observable<IUserProfileData> {

@@ -92,7 +92,6 @@ export const FR_TRANSLATIONS: Translations = {
       submit: 'Créer un compte',
       hasAccount: 'Vous avez déjà un compte ?',
       logIn: 'Se connecter',
-      addInformation: 'Je souhaite ajouter des informations sur mon artiste / groupe',
       whoAreYou: 'Qui êtes-vous ?',
     },
     fields: {
@@ -126,6 +125,36 @@ export const FR_TRANSLATIONS: Translations = {
     aboutBand: 'À propos du groupe',
     artistDescription: "Description de l'artiste",
     bandDescription: 'Description du groupe',
+  },
+  onboarding: {
+    ariaLabel: 'Configuration du compte',
+    back: 'Retour',
+    progress: 'Étape {current} sur {total}',
+    continue: 'Continuer',
+    accountType: {
+      title: 'Choisissez votre compte',
+      listener: 'Auditeur',
+      listenerDescription: 'Découvrez, écoutez et créez des playlists',
+      musician: 'Musicien',
+      musicianDescription: 'Publiez votre musique, développez votre audience et gérez vos sorties',
+    },
+    genres: {
+      title: 'Quelle musique aimez-vous ?',
+      subtitle: "Sélectionnez jusqu'à {count} genres préférés",
+    },
+    artist: {
+      title: 'Parlez-nous de votre musique',
+      subtitle:
+        'Tous les champs sont facultatifs. Vous pourrez les modifier plus tard dans votre profil.',
+    },
+    completed: {
+      title: 'Tout est prêt !',
+      listenerDescription:
+        'Votre compte auditeur est prêt. Découvrez de nouvelles musiques sur RADIOFIND !',
+      musicianDescription: 'Votre compte musicien est prêt. Partagez votre musique sur RADIOFIND !',
+      startDiscovering: 'Commencer à découvrir',
+    },
+    saveFailed: "Impossible d'enregistrer vos choix, veuillez réessayer",
   },
   forgotPassword: {
     ariaLabel: 'Réinitialiser le mot de passe',

@@ -598,3 +598,9 @@ export const GENRE_OPTIONS: readonly ISelectOption<string, TranslationKey>[] = [
     ],
   },
 ];
+
+export const MAIN_GENRE_OPTIONS: readonly ISelectOption<string, TranslationKey>[] =
+  GENRE_OPTIONS.map((group: ISelectOption<string, TranslationKey>) => ({
+    ...group,
+    children: [{ value: group.value, label: group.label }, ...(group.children ?? [])],
+  }));

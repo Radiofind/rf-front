@@ -88,7 +88,6 @@ export const EN_TRANSLATIONS = {
       submit: 'Create Account',
       hasAccount: 'Already have an account?',
       logIn: 'Log in',
-      addInformation: 'I want to add information about my artist / band',
       whoAreYou: 'Who are you?',
     },
     fields: {
@@ -122,6 +121,35 @@ export const EN_TRANSLATIONS = {
     aboutBand: 'About Band',
     artistDescription: 'Artist description',
     bandDescription: 'Band description',
+  },
+  onboarding: {
+    ariaLabel: 'Account setup',
+    back: 'Back',
+    progress: 'Step {current} of {total}',
+    continue: 'Continue',
+    accountType: {
+      title: 'Choose Your Account',
+      listener: 'Listener',
+      listenerDescription: 'Discover, listen and create playlists',
+      musician: 'Musician',
+      musicianDescription: 'Upload music, grow your audience and manage releases',
+    },
+    genres: {
+      title: 'What Music Do You Like?',
+      subtitle: 'Select up to {count} favourite genres',
+    },
+    artist: {
+      title: 'Tell Us About Your Music',
+      subtitle: 'All fields are optional. You can change them later in your profile.',
+    },
+    completed: {
+      title: "You're All Set!",
+      listenerDescription:
+        'Your listener account is ready. Start discovering new music on RADIOFIND!',
+      musicianDescription: 'Your musician account is ready. Start sharing your music on RADIOFIND!',
+      startDiscovering: 'Start Discovering',
+    },
+    saveFailed: 'We could not save your choices, please try again',
   },
   forgotPassword: {
     ariaLabel: 'Reset Password',

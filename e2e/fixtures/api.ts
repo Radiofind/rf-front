@@ -21,6 +21,7 @@ export const uniqueEmail = (prefix: string = 'e2e'): string =>
 
 export const registerUser = async (
   overrides: Partial<Omit<ITestUser, 'token'>> = {},
+  { onboarded = true }: { onboarded?: boolean } = {},
 ): Promise<ITestUser> => {
   const context: APIRequestContext = await request.newContext();
 
@@ -41,7 +42,6 @@ export const registerUser = async (
       recoveryEmail: user.recoveryEmail ?? null,
       dateOfBirth: user.dateOfBirth,
       password: user.password,
-      artistInformation: { typeOfArtist: 'ARTIST', artistName: null, description: null },
     },
   });
 
@@ -49,13 +49,29 @@ export const registerUser = async (
 
   const body = (await response.json()) as { token: string | null };
 
-  await context.dispose();
-
   if (body.token === null) {
     throw new Error(`registration returned no token for ${user.email}`);
   }
 
+  if (onboarded) {
+    await completeOnboarding(context, body.token);
+  }
+
+  await context.dispose();
+
   return { ...user, token: body.token };
+};
+
+export const completeOnboarding = async (
+  context: APIRequestContext,
+  token: string,
+): Promise<void> => {
+  const response = await context.put(`${API_URL}/users/me/onboarding`, {
+    headers: { Authorization: `Bearer ${token}` },
+    data: { accountType: 'LISTENER', mainGenres: ['ROCK'], artistInformation: null },
+  });
+
+  expect(response.status(), 'onboarding failed').toBe(204);
 };
 
 export const deleteAccount = async (

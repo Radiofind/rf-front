@@ -18,6 +18,7 @@ import type {
 } from '../../../core/models/settings.model';
 import type { TwoFactorMethod } from '../../../core/types/two-factor-method.type';
 import type { IActivity } from '../../../core/models/activity.model';
+import type { IOnboardingData } from '../../../core/models/onboarding.model';
 import type { INotification, IUnreadNotifications } from '../../../core/models/notification.model';
 import type { IPage } from '../../../core/models/page.model';
 
@@ -27,6 +28,10 @@ export class UserService {
 
   public getCurrentUserData(): Observable<ICurrentUser> {
     return this.apiService.getCurrentUserData();
+  }
+
+  public completeOnboarding(data: IOnboardingData): Observable<void> {
+    return this.apiService.completeOnboarding(data);
   }
 
   public getUserProfileData(): Observable<IUserProfileData> {

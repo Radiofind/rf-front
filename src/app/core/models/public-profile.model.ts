@@ -1,8 +1,10 @@
+import type { AccountType } from '../types/account-type.type';
 import type { ArtistTypeRequest } from '../types/artist-type-request.type';
 import type { ProfileAccess } from '../types/profile-access.type';
 import type { ISocialLinksData } from './user.model';
 
 export interface IPublicProfileDetails {
+  accountType: AccountType | null;
   artistType: ArtistTypeRequest;
   artistName: string | null;
   mainGenres: string[];

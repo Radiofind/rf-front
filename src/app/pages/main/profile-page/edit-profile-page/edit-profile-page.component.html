@@ -83,7 +83,7 @@
             [fieldLabel]="'editProfile.mainGenres' | translate"
             [fieldHint]="'editProfile.mainGenresHint' | translate"
             [addLabel]="'editProfile.addGenre' | translate"
-            [options]="genreOptions()"
+            [options]="mainGenreOptions()"
             [maxItems]="maxMainGenres()"
             [excludedValues]="editProfileForm.additionalGenres().value()"
             [formField]="editProfileForm.mainGenres"

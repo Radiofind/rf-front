@@ -5,7 +5,6 @@ import { form } from '@angular/forms/signals';
 import { loginFormSchema, registerFormSchema } from './auth-form.schema';
 import { AuthValidationMessages } from '../../constants/auth-error-messages.constant';
 import { Constants } from '../../../core/constants/constants';
-import { DEFAULT_ARTIST_TYPE } from '../../constants/auth-content.constant';
 
 import type { FieldTree } from '@angular/forms/signals';
 import type { ILoginForm, IRegisterForm } from '../../models/auth-form.model';
@@ -61,10 +60,6 @@ describe('registerFormSchema', () => {
     dateOfBirth: new Date(1994, 2, 7),
     password: 'Passw0rd!',
     confirmPassword: 'Passw0rd!',
-    addInformation: false,
-    typeOfArtist: DEFAULT_ARTIST_TYPE,
-    artistOrBandName: '',
-    description: '',
   };
 
   const buildForm = (overrides: Partial<IRegisterForm> = {}): FieldTree<IRegisterForm> =>
@@ -186,71 +181,5 @@ describe('registerFormSchema', () => {
     const tree: FieldTree<IRegisterForm> = buildForm({ confirmPassword: 'Passw0rd?' });
 
     expect(kindsOf(tree, 'confirmPassword')).toContain(Constants.PASSWORD_MISMATCH);
-  });
-
-  it('ignores the artist fields while the extra information is switched off', () => {
-    const tree: FieldTree<IRegisterForm> = buildForm({
-      addInformation: false,
-      artistOrBandName: 'Артист',
-      description: 'Описание',
-    });
-
-    expect(tree().valid()).toBe(true);
-  });
-
-  it('validates the artist name pattern once the extra information is switched on', () => {
-    const tree: FieldTree<IRegisterForm> = buildForm({
-      addInformation: true,
-      artistOrBandName: 'Артист',
-    });
-
-    expect(messagesOf(tree, 'artistOrBandName')).toContain(
-      AuthValidationMessages.PATTERN_WITH_SPACES_AND_SYMBOLS,
-    );
-  });
-
-  it('validates the description pattern once the extra information is switched on', () => {
-    const tree: FieldTree<IRegisterForm> = buildForm({
-      addInformation: true,
-      description: 'Описание',
-    });
-
-    expect(messagesOf(tree, 'description')).toContain(
-      AuthValidationMessages.PATTERN_WITH_SPACES_AND_SYMBOLS,
-    );
-  });
-
-  it('caps the artist name length', () => {
-    const tree: FieldTree<IRegisterForm> = buildForm({
-      addInformation: true,
-      artistOrBandName: 'a'.repeat(Constants.MAX_LENGTH_FORM_ARTIST_OR_BAND_NAME + 1),
-    });
-
-    expect(messagesOf(tree, 'artistOrBandName')).toContain(AuthValidationMessages.MAX_LENGTH);
-  });
-
-  it('caps the description length', () => {
-    const tree: FieldTree<IRegisterForm> = buildForm({
-      addInformation: true,
-      description: 'a'.repeat(Constants.MAX_LENGTH_FORM_DESCRIPTION + 1),
-    });
-
-    expect(messagesOf(tree, 'description')).toContain(
-      AuthValidationMessages.MAX_LENGTH_DESCRIPTION,
-    );
-  });
-
-  it('accepts artist details with spaces and punctuation', () => {
-    const tree: FieldTree<IRegisterForm> = buildForm({
-      addInformation: true,
-      artistOrBandName: 'The Band (Live!)',
-      description: 'Indie rock, since 2019.',
-    });
-
-    expect(tree().valid()).toBe(true);
-  });
-
-  it('leaves the optional artist fields valid when they stay empty', () => {
-    expect(buildForm({ addInformation: true })().valid()).toBe(true);
   });
 });
