@@ -22,6 +22,7 @@ describe('public profile state', () => {
   const publicId: string = '6f1c2b4e-3d5a-4c8e-9b7f-1a2b3c4d5e6f';
 
   const details: IPublicProfileDetails = {
+    accountType: null,
     artistType: 'ARTIST',
     artistName: null,
     mainGenres: [],

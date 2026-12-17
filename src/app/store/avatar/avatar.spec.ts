@@ -47,7 +47,14 @@ describe('avatar state', () => {
   it('shows the avatar of a user who has one', () => {
     store.dispatch(
       UserApiActions.currentUserLoaded({
-        user: { name: 'Ada', surname: 'Lovelace', email: 'ada@example.com', avatarUrl: '/me' },
+        user: {
+          name: 'Ada',
+          surname: 'Lovelace',
+          email: 'ada@example.com',
+          avatarUrl: '/me',
+          accountType: null,
+          onboardingCompleted: true,
+        },
       }),
     );
 
@@ -58,7 +65,14 @@ describe('avatar state', () => {
   it('does not request the image when the user has no avatar', () => {
     store.dispatch(
       UserApiActions.currentUserLoaded({
-        user: { name: 'Ada', surname: 'Lovelace', email: 'ada@example.com', avatarUrl: null },
+        user: {
+          name: 'Ada',
+          surname: 'Lovelace',
+          email: 'ada@example.com',
+          avatarUrl: null,
+          accountType: null,
+          onboardingCompleted: true,
+        },
       }),
     );
 
@@ -71,7 +85,14 @@ describe('avatar state', () => {
 
     store.dispatch(
       UserApiActions.currentUserLoaded({
-        user: { name: 'Ada', surname: 'Lovelace', email: 'ada@example.com', avatarUrl: '/me' },
+        user: {
+          name: 'Ada',
+          surname: 'Lovelace',
+          email: 'ada@example.com',
+          avatarUrl: '/me',
+          accountType: null,
+          onboardingCompleted: true,
+        },
       }),
     );
 
@@ -102,7 +123,14 @@ describe('avatar state', () => {
     getCurrentAvatar.mockReturnValue(avatar$);
     store.dispatch(
       UserApiActions.currentUserLoaded({
-        user: { name: 'Ada', surname: 'Lovelace', email: 'ada@example.com', avatarUrl: '/me' },
+        user: {
+          name: 'Ada',
+          surname: 'Lovelace',
+          email: 'ada@example.com',
+          avatarUrl: '/me',
+          accountType: null,
+          onboardingCompleted: true,
+        },
       }),
     );
     createObjectURL.mockReturnValue('blob:uploaded');

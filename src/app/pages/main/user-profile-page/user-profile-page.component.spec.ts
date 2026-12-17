@@ -10,6 +10,8 @@ import { playerFeature } from '../../../store/player/player.feature';
 import { settingsFeature } from '../../../store/settings/settings.feature';
 import { PublicProfileStatusEnum } from '../../../core/enums/public-profile-status.enum';
 
+import { AccountTypeEnum } from '../../../core/enums/account-type.enum';
+
 import type { ComponentFixture } from '@angular/core/testing';
 import type { ParamMap } from '@angular/router';
 import type { IPlayerTrack } from '../../../core/models/player.model';
@@ -29,6 +31,7 @@ describe('UserProfilePageComponent', () => {
     following: false,
     canFollow: true,
     details: {
+      accountType: null,
       artistType: 'BAND',
       artistName: 'Neon Engines',
       mainGenres: [],
@@ -178,6 +181,25 @@ describe('UserProfilePageComponent', () => {
 
     expect(values).toEqual(['4', '2', '9', 'Mar 2025']);
     expect(element(fixture).textContent).not.toContain('Date of Birth');
+  });
+
+  it('shows a listener with their favourite genres in the hero', async () => {
+    const fixture: ComponentFixture<UserProfilePageComponent> = await createFixture({
+      profile: {
+        ...visible,
+        details: {
+          ...visible.details!,
+          accountType: AccountTypeEnum.LISTENER,
+          mainGenres: ['JAZZ', 'ROCK'],
+        },
+      },
+    });
+
+    expect(
+      Array.from(element(fixture).querySelectorAll('.hero__meta span'))
+        .map((span: Element) => span.textContent.trim())
+        .filter(Boolean),
+    ).toEqual(['Listener', 'Jazz / Rock']);
   });
 
   it('names the person in the hero and their band only in the details', async () => {

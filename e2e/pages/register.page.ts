@@ -1,4 +1,4 @@
-import { Field, fillWhenHydrated, waitForHydration } from './field';
+import { Field, fillWhenHydrated } from './field';
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -18,15 +18,8 @@ export class RegisterPage {
   public readonly recoveryEmailField: Field;
   public readonly passwordField: Field;
   public readonly confirmPasswordField: Field;
-  public readonly artistNameField: Field;
-  public readonly bandNameField: Field;
-  public readonly descriptionField: Field;
   public readonly dateOfBirth: Locator;
   public readonly dateOfBirthErrors: Locator;
-  public readonly addInformationToggle: Locator;
-  public readonly addInformationInput: Locator;
-  public readonly artistTypeOptions: Locator;
-  public readonly artistTypeInputs: Locator;
   public readonly submit: Locator;
   public readonly serverError: Locator;
   public readonly signInLink: Locator;
@@ -39,9 +32,6 @@ export class RegisterPage {
     this.recoveryEmailField = new Field(page, 'recovery@example.com');
     this.passwordField = new Field(page, 'Enter your password');
     this.confirmPasswordField = new Field(page, 'Repeat your password');
-    this.artistNameField = new Field(page, 'Enter artist name');
-    this.bandNameField = new Field(page, 'Enter band name');
-    this.descriptionField = new Field(page, 'Tell us about your music, style, influences...');
 
     this.dateOfBirth = page.locator('input[type="date"]');
     this.dateOfBirthErrors = page
@@ -49,10 +39,6 @@ export class RegisterPage {
       .filter({ has: page.locator('input[type="date"]') })
       .locator('.error-message div');
 
-    this.addInformationToggle = page.locator('app-checkbox-field label.checkbox-field__label');
-    this.addInformationInput = page.locator('app-checkbox-field input[type="checkbox"]');
-    this.artistTypeOptions = page.locator('app-radio-field label.radio-field__buttons--option');
-    this.artistTypeInputs = page.locator('app-radio-field input[type="radio"]');
     this.submit = page
       .locator('form.form-content__form')
       .getByRole('button', { name: 'Create Account' });
@@ -63,11 +49,6 @@ export class RegisterPage {
   public async goto(): Promise<void> {
     await this.page.goto('/auth/register');
     await this.title.waitFor();
-  }
-
-  public async toggleArtistDetails(): Promise<void> {
-    await waitForHydration(this.page);
-    await this.addInformationToggle.click();
   }
 
   public async fillRequired(user: IRegisterInput): Promise<void> {

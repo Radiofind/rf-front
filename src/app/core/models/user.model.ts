@@ -1,3 +1,4 @@
+import type { AccountType } from '../types/account-type.type';
 import type { ArtistTypeRequest } from '../types/artist-type-request.type';
 
 export interface IUserEndpoints {
@@ -21,6 +22,7 @@ export interface IUserEndpoints {
   confirm: string;
   follow: string;
   followers: string;
+  onboarding: string;
 }
 
 export interface ICurrentUser {
@@ -28,6 +30,8 @@ export interface ICurrentUser {
   surname: string;
   email: string;
   avatarUrl: string | null;
+  accountType: AccountType | null;
+  onboardingCompleted: boolean;
 }
 
 export interface IUserProfileData {
@@ -36,6 +40,7 @@ export interface IUserProfileData {
   email: string;
   recoveryEmail: string | null;
   dateOfBirth: string;
+  accountType: AccountType | null;
   artistType: ArtistTypeRequest | null;
   artistName: string | null;
   description: string | null;

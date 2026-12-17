@@ -9,6 +9,12 @@ describe('GenreLabelService', () => {
     expect(service.join(['CLASSIC_ROCK', 'HARD_ROCK'])).toBe('Classic Rock / Hard Rock');
   });
 
+  it('shows the translated name of a genre group', () => {
+    const service: GenreLabelService = TestBed.inject(GenreLabelService);
+
+    expect(service.join(['HIP_HOP_AND_RAP', 'RNB_AND_SOUL'])).toBe('Hip-Hop & Rap / R&B / Soul');
+  });
+
   it('turns an unknown genre code into words', () => {
     const service: GenreLabelService = TestBed.inject(GenreLabelService);
 

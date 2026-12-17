@@ -7,7 +7,17 @@ import type { ITestUser } from './api';
 interface IFixtures {
   user: ITestUser;
   authenticatedPage: Page;
+  newcomer: ITestUser;
+  newcomerPage: Page;
 }
+
+const signIn = async (page: Page, token: string): Promise<void> => {
+  const storageEntry: [string, string] = [TOKEN_KEY, token];
+
+  await page.addInitScript(([key, value]) => {
+    window.localStorage.setItem(key, value);
+  }, storageEntry);
+};
 
 export const test = base.extend<IFixtures>({
   user: async ({}, use) => {
@@ -15,12 +25,16 @@ export const test = base.extend<IFixtures>({
   },
 
   authenticatedPage: async ({ page, user }, use) => {
-    const storageEntry: [string, string] = [TOKEN_KEY, user.token];
+    await signIn(page, user.token);
+    await use(page);
+  },
 
-    await page.addInitScript(([key, token]) => {
-      window.localStorage.setItem(key, token);
-    }, storageEntry);
+  newcomer: async ({}, use) => {
+    await use(await registerUser({}, { onboarded: false }));
+  },
 
+  newcomerPage: async ({ page, newcomer }, use) => {
+    await signIn(page, newcomer.token);
     await use(page);
   },
 });

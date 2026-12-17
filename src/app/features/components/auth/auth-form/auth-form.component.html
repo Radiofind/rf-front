@@ -122,38 +122,6 @@
           />
         </div>
 
-        <app-checkbox-field
-          [checkboxText]="'auth.register.addInformation' | translate"
-          [formField]="registerForm.addInformation"
-        />
-
-        @if (registerForm.addInformation().value()) {
-          <app-radio-field
-            [fieldLabel]="'auth.register.whoAreYou' | translate"
-            [formField]="registerForm.typeOfArtist"
-            [options]="artistTypeOptions()"
-          />
-
-          <app-input-field
-            icon="bx-user"
-            [formField]="registerForm.artistOrBandName"
-            [fieldLabel]="artistTypeTexts[registerForm.typeOfArtist().value()].name | translate"
-            [hasOptionalLabel]="true"
-            [inputPlaceholder]="
-              artistTypeTexts[registerForm.typeOfArtist().value()].namePlaceholder | translate
-            "
-          />
-
-          <app-input-field
-            [fieldLabel]="'auth.fields.description' | translate"
-            icon="bx-note-book"
-            [inputPlaceholder]="'auth.fields.descriptionPlaceholder' | translate"
-            [formField]="registerForm.description"
-            [isTextareaField]="true"
-            [hasOptionalLabel]="true"
-          />
-        }
-
         <app-button
           [contentText]="'auth.register.submit' | translate"
           contentIcon="bx-arrow-right-stroke"

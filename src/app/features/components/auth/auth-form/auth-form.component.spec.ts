@@ -64,10 +64,6 @@ describe('AuthFormComponent', () => {
       dateOfBirth: new Date(1994, 2, 7),
       password: 'Passw0rd!',
       confirmPassword: 'Passw0rd!',
-      addInformation: false,
-      typeOfArtist: 'Artist',
-      artistOrBandName: '',
-      description: '',
       ...overrides,
     };
 
@@ -218,16 +214,14 @@ describe('AuthFormComponent', () => {
         'Create Your Account',
       );
       expect(fixture.nativeElement.querySelector('app-date-field')).not.toBeNull();
-      expect(fixture.nativeElement.querySelector('app-checkbox-field')).not.toBeNull();
     });
 
-    it('hides the artist fields until the extra information is requested', async () => {
-      expect(fixture.nativeElement.querySelector('app-radio-field')).toBeNull();
+    it('asks nothing about the artist or band', () => {
+      const element: HTMLElement = fixture.nativeElement as HTMLElement;
 
-      component.registerForm.addInformation().value.set(true);
-      await fixture.whenStable();
-
-      expect(fixture.nativeElement.querySelector('app-radio-field')).not.toBeNull();
+      expect(element.querySelector('app-checkbox-field')).toBeNull();
+      expect(element.querySelector('app-radio-field')).toBeNull();
+      expect(element.querySelector('textarea')).toBeNull();
     });
 
     it('shows each password when its own eye is pressed', async () => {
@@ -274,11 +268,6 @@ describe('AuthFormComponent', () => {
         recoveryEmail: null,
         dateOfBirth: '1994-03-07',
         password: 'Passw0rd!',
-        artistInformation: {
-          typeOfArtist: 'ARTIST',
-          artistName: null,
-          description: null,
-        },
       });
       expect(navigate).toHaveBeenCalledWith([Links.DEFAULT_PATH]);
     });
@@ -302,25 +291,12 @@ describe('AuthFormComponent', () => {
       expect(dispatch).not.toHaveBeenCalled();
     });
 
-    it('forwards the optional artist details when they are filled in', async () => {
-      fillRegister({
-        recoveryEmail: 'backup@example.com',
-        addInformation: true,
-        typeOfArtist: 'Band',
-        artistOrBandName: 'The Band',
-        description: 'Indie rock',
-      });
+    it('forwards the recovery email when it is filled in', async () => {
+      fillRegister({ recoveryEmail: 'backup@example.com' });
 
       await submit(component.registerForm);
 
-      expect(register.mock.calls[0]?.[0]).toMatchObject({
-        recoveryEmail: 'backup@example.com',
-        artistInformation: {
-          typeOfArtist: 'BAND',
-          artistName: 'The Band',
-          description: 'Indie rock',
-        },
-      });
+      expect(register.mock.calls[0]?.[0]).toMatchObject({ recoveryEmail: 'backup@example.com' });
     });
 
     it('surfaces a server error when registration fails', async () => {

@@ -9,6 +9,8 @@ import * as userEffects from './user.effects';
 import { UserService } from '../../features/services/user-service/user.service';
 import { MainLayoutActions } from '../ui/main-layout.actions';
 import { EditProfilePageActions } from '../ui/edit-profile-page.actions';
+import { OnboardingModalActions } from '../ui/onboarding-modal.actions';
+import { AccountTypeEnum } from '../../core/enums/account-type.enum';
 
 import type { ICurrentUser, IUserProfileData } from '../../core/models/user.model';
 
@@ -18,6 +20,8 @@ describe('user state', () => {
     surname: 'Lovelace',
     email: 'ada@example.com',
     avatarUrl: null,
+    accountType: null,
+    onboardingCompleted: true,
   };
 
   let getCurrentUserData: ReturnType<typeof vi.fn>;
@@ -74,6 +78,48 @@ describe('user state', () => {
 
     expect(store.selectSignal(userFeature.selectFullName)()).toBe('Grace Hopper');
     expect(store.selectSignal(userFeature.selectEmail)()).toBe('grace@example.com');
+  });
+
+  it('asks nothing before the user is known', () => {
+    const store: Store = configure('browser');
+
+    expect(store.selectSignal(userFeature.selectNeedsOnboarding)()).toBe(false);
+  });
+
+  it('asks for onboarding while the signed in user has not completed it', () => {
+    getCurrentUserData.mockReturnValue(of({ ...currentUser, onboardingCompleted: false }));
+    const store: Store = configure('browser');
+
+    store.dispatch(MainLayoutActions.opened());
+
+    expect(store.selectSignal(userFeature.selectNeedsOnboarding)()).toBe(true);
+  });
+
+  it('stops asking for onboarding and keeps the chosen account type once it is completed', () => {
+    getCurrentUserData.mockReturnValue(of({ ...currentUser, onboardingCompleted: false }));
+    const store: Store = configure('browser');
+    store.dispatch(MainLayoutActions.opened());
+
+    store.dispatch(OnboardingModalActions.completed({ accountType: AccountTypeEnum.MUSICIAN }));
+
+    expect(store.selectSignal(userFeature.selectNeedsOnboarding)()).toBe(false);
+    expect(store.selectSignal(userFeature.selectCurrentUser)()?.accountType).toBe(
+      AccountTypeEnum.MUSICIAN,
+    );
+  });
+
+  it('still asks for onboarding after the profile is saved', () => {
+    getCurrentUserData.mockReturnValue(of({ ...currentUser, onboardingCompleted: false }));
+    const store: Store = configure('browser');
+    store.dispatch(MainLayoutActions.opened());
+
+    store.dispatch(
+      EditProfilePageActions.profileSaved({
+        profile: { name: 'Grace', surname: 'Hopper' } as IUserProfileData,
+      }),
+    );
+
+    expect(store.selectSignal(userFeature.selectNeedsOnboarding)()).toBe(true);
   });
 
   it('forgets the user when the layout closes', () => {

@@ -25,6 +25,7 @@ import { profileStatisticsFeature } from '../../../../store/profile-statistics/p
 import type { OnInit, Signal } from '@angular/core';
 import type { ISocialLinksData, IUserProfileData } from '../../../../core/models/user.model';
 import type { IActivity } from '../../../../core/models/activity.model';
+import type { AccountType } from '../../../../core/types/account-type.type';
 import type { ArtistTypeRequest } from '../../../../core/types/artist-type-request.type';
 import type { StatisticsPeriodEnum } from '../../../../core/enums/statistics-period.enum';
 import type { IStatisticsKpi } from '../../../../features/models/statistics-view.model';
@@ -93,6 +94,10 @@ export class ProfilePageComponent implements OnInit {
 
   protected readonly mainGenres: Signal<string | null> = computed<string | null>(() =>
     this.genreLabels.join(this.profile()?.mainGenres),
+  );
+
+  protected readonly accountType: Signal<AccountType | null> = computed<AccountType | null>(
+    () => this.profile()?.accountType ?? null,
   );
 
   protected readonly socialLinks: Signal<ISocialLinksData | null> =

@@ -1,0 +1,161 @@
+@let currentStep = step();
+
+@if (currentStep === STEP.COMPLETED) {
+  <section class="onboarding onboarding--completed">
+    <span class="onboarding__done-icon" aria-hidden="true">
+      <i appIcon="bx-check"></i>
+    </span>
+    <h2 class="onboarding__title">{{ 'onboarding.completed.title' | translate }}</h2>
+    <p class="onboarding__subtitle">
+      {{ completedDescription() | translate }}
+    </p>
+    <app-button
+      class="onboarding__action"
+      [contentText]="'onboarding.completed.startDiscovering' | translate"
+      contentIcon="bx-arrow-right-stroke"
+      (clickAction)="onStartDiscovering()"
+    />
+  </section>
+} @else {
+  <form class="onboarding" (submit)="$event.preventDefault(); onContinue()">
+    <div class="onboarding__top">
+      @if (stepNumber() > 1) {
+        <button
+          class="onboarding__back"
+          type="button"
+          [attr.aria-label]="'onboarding.back' | translate"
+          (click)="onBack()"
+        >
+          <i appIcon="bx-chevron-left" aria-hidden="true"></i>
+        </button>
+      }
+
+      <ol
+        class="onboarding__progress"
+        [attr.aria-label]="
+          'onboarding.progress' | translate: { current: stepNumber(), total: steps().length }
+        "
+      >
+        @for (item of steps(); track item; let index = $index) {
+          <li
+            class="onboarding__dot"
+            [class.onboarding__dot--active]="index + 1 === stepNumber()"
+            [class.onboarding__dot--done]="index + 1 < stepNumber()"
+          ></li>
+        }
+      </ol>
+    </div>
+
+    @switch (currentStep) {
+      @case (STEP.ACCOUNT_TYPE) {
+        <h2 class="onboarding__title">{{ 'onboarding.accountType.title' | translate }}</h2>
+
+        <div
+          class="onboarding__account-types"
+          role="radiogroup"
+          [attr.aria-label]="'onboarding.accountType.title' | translate"
+        >
+          @for (option of accountTypeOptions; track option.value) {
+            <label
+              class="account-card"
+              [class.account-card--selected]="accountType() === option.value"
+            >
+              <input
+                class="cdk-visually-hidden"
+                type="radio"
+                name="onboarding-account-type"
+                [value]="option.value"
+                [checked]="accountType() === option.value"
+                (change)="onAccountTypeChange(option.value)"
+              />
+              <span class="account-card__check" aria-hidden="true">
+                <i appIcon="bx-check"></i>
+              </span>
+              <i class="account-card__icon" [appIcon]="option.icon" aria-hidden="true"></i>
+              <span class="account-card__label">{{ option.label | translate }}</span>
+              <span class="account-card__description">{{ option.description | translate }}</span>
+            </label>
+          }
+        </div>
+      }
+
+      @case (STEP.GENRES) {
+        <h2 class="onboarding__title">{{ 'onboarding.genres.title' | translate }}</h2>
+        <p class="onboarding__subtitle">
+          {{ 'onboarding.genres.subtitle' | translate: { count: maxGenres } }}
+        </p>
+
+        <div
+          class="onboarding__genres"
+          role="group"
+          [attr.aria-label]="'onboarding.genres.title' | translate"
+        >
+          @for (genre of genreOptions; track genre.value) {
+            @let isSelected = selectedGenres().has(genre.value);
+            @let isUnavailable = !isSelected && isGenreLimitReached();
+            <label
+              class="genre-tile"
+              [class.genre-tile--selected]="isSelected"
+              [class.genre-tile--disabled]="isUnavailable"
+            >
+              <input
+                class="cdk-visually-hidden"
+                type="checkbox"
+                [checked]="isSelected"
+                [disabled]="isUnavailable"
+                (change)="onGenreToggle(genre.value)"
+              />
+              <span class="genre-tile__check" aria-hidden="true">
+                <i appIcon="bx-check"></i>
+              </span>
+              <i class="genre-tile__icon" [appIcon]="genre.icon" aria-hidden="true"></i>
+              <span class="genre-tile__label">{{ genre.label | translate }}</span>
+            </label>
+          }
+        </div>
+      }
+
+      @case (STEP.ARTIST_INFORMATION) {
+        @let artistTexts = artistTypeTexts[artistForm.typeOfArtist().value()];
+        <h2 class="onboarding__title">{{ 'onboarding.artist.title' | translate }}</h2>
+        <p class="onboarding__subtitle">{{ 'onboarding.artist.subtitle' | translate }}</p>
+
+        <div class="onboarding__artist">
+          <app-radio-field
+            [fieldLabel]="'auth.register.whoAreYou' | translate"
+            [formField]="artistForm.typeOfArtist"
+            [options]="artistTypeOptions()"
+          />
+
+          <app-input-field
+            icon="bx-user"
+            [formField]="artistForm.artistOrBandName"
+            [fieldLabel]="artistTexts.name | translate"
+            [hasOptionalLabel]="true"
+            [inputPlaceholder]="artistTexts.namePlaceholder | translate"
+          />
+
+          <app-input-field
+            icon="bx-note-book"
+            [fieldLabel]="'auth.fields.description' | translate"
+            [inputPlaceholder]="'auth.fields.descriptionPlaceholder' | translate"
+            [formField]="artistForm.description"
+            [isTextareaField]="true"
+            [hasOptionalLabel]="true"
+          />
+        </div>
+      }
+    }
+
+    @if (saveError(); as error) {
+      <p class="onboarding__error" role="alert">{{ error | translate }}</p>
+    }
+
+    <app-button
+      class="onboarding__action"
+      buttonType="submit"
+      [contentText]="'onboarding.continue' | translate"
+      [disabled]="!canContinue()"
+    />
+  </form>
+}

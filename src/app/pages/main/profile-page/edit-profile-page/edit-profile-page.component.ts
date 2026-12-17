@@ -24,7 +24,7 @@ import {
   EMPTY_SOCIAL_LINKS_FORM,
   SOCIAL_LINKS,
 } from '../../../../features/constants/edit-profile.constant';
-import { GENRE_OPTIONS } from '../../../../features/constants/genre.constant';
+import { GENRE_OPTIONS, MAIN_GENRE_OPTIONS } from '../../../../features/constants/genre.constant';
 import { Constants } from '../../../../core/constants/constants';
 import { Links } from '../../../../core/constants/links';
 import { EditProfilePageActions } from '../../../../store/ui/edit-profile-page.actions';
@@ -89,6 +89,10 @@ export class EditProfilePageComponent implements OnInit, IHasUnsavedChanges {
   protected readonly genreOptions: Signal<readonly ISelectOption<string>[]> = computed<
     readonly ISelectOption<string>[]
   >(() => this.translationService.translateOptions(GENRE_OPTIONS));
+
+  protected readonly mainGenreOptions: Signal<readonly ISelectOption<string>[]> = computed<
+    readonly ISelectOption<string>[]
+  >(() => this.translationService.translateOptions(MAIN_GENRE_OPTIONS));
 
   protected readonly socialLinks: WritableSignal<readonly ISocialLinkConfig[]> =
     signal<readonly ISocialLinkConfig[]>(SOCIAL_LINKS);

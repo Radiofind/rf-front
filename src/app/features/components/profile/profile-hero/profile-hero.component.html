@@ -36,12 +36,12 @@
       }
     </div>
 
-    @if (artistRoleLabel(); as artistRoleLabel) {
+    @if (roleLabel(); as roleLabel) {
       <p class="hero__meta">
-        <span>{{ artistRoleLabel | translate }}</span>
-        @if (mainGenres()) {
+        <span>{{ roleLabel | translate }}</span>
+        @if (mainGenres(); as genres) {
           <span class="hero__meta-dot" aria-hidden="true"></span>
-          <span>{{ mainGenres() }}</span>
+          <span>{{ genres }}</span>
         }
       </p>
     }

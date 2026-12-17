@@ -11,13 +11,18 @@ import { userFeature } from '../../../store/user/user.feature';
 import { authFeature } from '../../../store/auth/auth.feature';
 import { initialPlayerState } from '../../../store/player/player.feature';
 import { initialSettingsState } from '../../../store/settings/settings.feature';
+import { ModalService } from '../../../shared/services/modal-service/modal.service';
+import { OnboardingModalComponent } from '../../../features/dialogs/onboarding-modal/onboarding-modal.component';
+import { ONBOARDING_MODAL_OPTIONS } from '../../../features/constants/onboarding.constant';
 
 import type { ComponentFixture } from '@angular/core/testing';
+import type { DialogRef } from '@angular/cdk/dialog';
 
 describe('MainContainerComponent', () => {
   let fixture: ComponentFixture<MainContainerComponent>;
   let store: MockStore;
   let dispatch: ReturnType<typeof vi.spyOn>;
+  let openModal: ReturnType<typeof vi.spyOn>;
 
   const avatarSources = (): (string | null)[] =>
     Array.from(
@@ -46,6 +51,7 @@ describe('MainContainerComponent', () => {
             { selector: notificationsFeature.selectHasUnread, value: false },
             { selector: userFeature.selectFullName, value: 'Ada Lovelace' },
             { selector: userFeature.selectEmail, value: 'ada@example.com' },
+            { selector: userFeature.selectNeedsOnboarding, value: false },
           ],
         }),
       ],
@@ -53,6 +59,7 @@ describe('MainContainerComponent', () => {
 
     store = TestBed.inject(MockStore);
     dispatch = vi.spyOn(store, 'dispatch');
+    openModal = vi.spyOn(TestBed.inject(ModalService), 'open').mockReturnValue({} as DialogRef);
     fixture = TestBed.createComponent(MainContainerComponent);
     await fixture.whenStable();
   });
@@ -65,6 +72,34 @@ describe('MainContainerComponent', () => {
     fixture.destroy();
 
     expect(dispatch).toHaveBeenLastCalledWith(MainLayoutActions.closed());
+  });
+
+  it('opens the onboarding once, without a way to close it, while the user still needs it', async () => {
+    store.overrideSelector(userFeature.selectNeedsOnboarding, true);
+    store.refreshState();
+    await fixture.whenStable();
+    store.overrideSelector(userFeature.selectFullName, 'Ada King');
+    store.refreshState();
+    await fixture.whenStable();
+
+    expect(openModal).toHaveBeenCalledExactlyOnceWith(
+      OnboardingModalComponent,
+      ONBOARDING_MODAL_OPTIONS,
+    );
+    expect(ONBOARDING_MODAL_OPTIONS).toMatchObject({ disableClose: true, hasCloseButton: false });
+  });
+
+  it('does not open the onboarding for a user who completed it', () => {
+    expect(openModal).not.toHaveBeenCalled();
+  });
+
+  it('does not open the onboarding for a moderator', async () => {
+    store.overrideSelector(authFeature.selectIsAdmin, true);
+    store.overrideSelector(userFeature.selectNeedsOnboarding, true);
+    store.refreshState();
+    await fixture.whenStable();
+
+    expect(openModal).not.toHaveBeenCalled();
   });
 
   it('shows placeholders in the header and the sidebar without an avatar', () => {
