@@ -21,6 +21,7 @@ export const DEFAULT_GENERAL_SETTINGS: Readonly<IGeneralSettings> = {
   language: LanguageEnum.EN,
   radioMode: true,
   profileVisibility: ProfileVisibilityEnum.EVERYONE,
+  allowDownloads: true,
   audioQuality: AudioQualityEnum.HIGH,
   accentColor: AccentColorEnum.VIOLET,
 };

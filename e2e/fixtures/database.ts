@@ -91,3 +91,19 @@ export const backdateAccountDeletion = (publicId: string, days: number): void =>
     `UPDATE deleted_accounts SET deleted_at = now() - interval '${String(days)} days' WHERE public_id = '${publicId}'`,
   ]);
 };
+
+export const dismissOpenTestReports = (): void => {
+  execFileSync('docker', [
+    'exec',
+    DB_CONTAINER,
+    'psql',
+    '-U',
+    'postgres',
+    '-d',
+    DB_NAME,
+    '-c',
+    `UPDATE track_reports SET status = 'DISMISSED', closed_at = now()
+     WHERE status = 'OPEN'
+       AND reporter_id IN (SELECT id FROM users WHERE email ~ '${TEST_EMAIL.source}')`,
+  ]);
+};

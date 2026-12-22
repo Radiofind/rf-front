@@ -103,6 +103,7 @@ export interface ITrack {
   likesCount: number;
   liked: boolean;
   own: boolean;
+  downloadable: boolean;
   createdAt: string;
   likedAt: string | null;
 }

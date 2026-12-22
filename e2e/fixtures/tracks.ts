@@ -60,18 +60,32 @@ export const uploadApprovedTrack = async (
   return id;
 };
 
-export const setRadioMode = async (
+const changeGeneralSettings = async (
   request: APIRequestContext,
   token: string,
-  radioMode: boolean,
+  changes: Record<string, unknown>,
 ): Promise<void> => {
   const current: APIResponse = await request.get(GENERAL_SETTINGS_URL, {
     headers: bearer(token),
   });
   const saved: APIResponse = await request.put(GENERAL_SETTINGS_URL, {
     headers: bearer(token),
-    data: { ...((await current.json()) as Record<string, unknown>), radioMode: radioMode },
+    data: { ...((await current.json()) as Record<string, unknown>), ...changes },
   });
 
-  expect(saved.status(), 'radio mode could not be saved').toBe(200);
+  expect(saved.status(), `settings ${Object.keys(changes).join(', ')} could not be saved`).toBe(
+    200,
+  );
 };
+
+export const setRadioMode = (
+  request: APIRequestContext,
+  token: string,
+  radioMode: boolean,
+): Promise<void> => changeGeneralSettings(request, token, { radioMode: radioMode });
+
+export const setAllowDownloads = (
+  request: APIRequestContext,
+  token: string,
+  allowDownloads: boolean,
+): Promise<void> => changeGeneralSettings(request, token, { allowDownloads: allowDownloads });

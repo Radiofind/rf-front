@@ -656,7 +656,7 @@ export const FR_TRANSLATIONS: Translations = {
       playbackDownload: {
         question: 'Puis-je télécharger de la musique hors ligne ?',
         answer:
-          'L’application n’a pas de mode hors ligne, mais vous pouvez enregistrer des morceaux sur votre appareil. Ouvrez le menu d’actions (⋯) d’un morceau dans votre « Médiathèque » ou dans « Mes titres » et choisissez « Télécharger le morceau ».',
+          'L’application n’a pas de mode hors ligne, mais vous pouvez enregistrer des morceaux sur votre appareil. Ouvrez le menu d’actions (⋯) d’un morceau dans votre « Médiathèque » ou dans « Mes titres » et choisissez « Télécharger le morceau ». Le morceau d’un autre artiste ne peut être téléchargé que si cet artiste autorise les téléchargements.',
       },
       playbackPlayCount: {
         question: 'Quand une écoute est-elle comptabilisée ?',
@@ -1041,6 +1041,9 @@ export const FR_TRANSLATIONS: Translations = {
     profileVisibilityTitle: 'Visibilité du profil',
     profileVisibilityDescription:
       'Contrôlez ce que les autres utilisateurs voient sur votre profil : vos statistiques et vos informations « À propos ».',
+    allowDownloadsTitle: 'Autoriser les téléchargements',
+    allowDownloadsDescription:
+      'Permettez aux autres utilisateurs de télécharger vos morceaux. Vous pouvez toujours télécharger vos propres morceaux.',
     audioQualityTitle: 'Qualité audio',
     audioQualityDescription: 'Choisissez la qualité du streaming audio.',
     accentColorTitle: "Couleur d'accent",

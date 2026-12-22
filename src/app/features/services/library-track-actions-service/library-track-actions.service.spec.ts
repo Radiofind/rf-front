@@ -34,6 +34,7 @@ describe('LibraryTrackActionsService', () => {
     likesCount: 1,
     liked: true,
     own: false,
+    downloadable: true,
     createdAt: '2025-04-28T14:32:00Z',
     likedAt: '2025-05-01T09:00:00Z',
   };

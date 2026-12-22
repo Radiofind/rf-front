@@ -1,4 +1,5 @@
 import { BASE_URL } from './fixtures/base-url';
+import { dismissOpenTestReports } from './fixtures/database';
 
 const APP_TITLE: string = '<title>RADIOFIND';
 
@@ -11,4 +12,6 @@ export default async function globalSetup(): Promise<void> {
         'port: stop it, or start Radiofind elsewhere and point E2E_BASE_URL at it.',
     );
   }
+
+  dismissOpenTestReports();
 }

@@ -54,6 +54,7 @@ test.describe('overview', () => {
           language: 'EN',
           radioMode: false,
           profileVisibility: 'ONLY_ME',
+          allowDownloads: true,
           audioQuality: 'HIGH',
           accentColor: 'VIOLET',
         },

@@ -59,6 +59,10 @@ token for the guarded routes.
 **These runs write to the database.** Each run leaves behind a handful of
 `e2e-*@example.com` users; they are never reused or cleaned up.
 
+The global setup dismisses every open track report filed by an `e2e-*@example.com` account
+before a run starts. Open reports are listed oldest first, so leftovers from earlier runs
+would push a new report off the first page of the moderation queue.
+
 ## What is deliberately not covered
 
 Two flows end with a secret that only ever reaches the user by email, and which the
