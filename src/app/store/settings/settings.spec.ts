@@ -22,6 +22,7 @@ describe('settings state', () => {
     language: 'DE',
     radioMode: false,
     profileVisibility: 'FOLLOWERS',
+    allowDownloads: true,
     audioQuality: 'NORMAL',
     accentColor: 'OCEAN',
   };

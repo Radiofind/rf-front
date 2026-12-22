@@ -52,6 +52,7 @@ describe('ApiService', () => {
     language: 'DE',
     radioMode: false,
     profileVisibility: 'ONLY_ME',
+    allowDownloads: true,
     audioQuality: 'NORMAL',
     accentColor: 'OCEAN',
   };

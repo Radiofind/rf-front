@@ -2,6 +2,7 @@ import { LibrarySortEnum } from '../../core/enums/library-sort.enum';
 import { SortDirectionEnum } from '../../core/enums/sort-direction.enum';
 import { TrackActionEnum } from '../../core/enums/track-action.enum';
 import { TrackReportReasonEnum } from '../../core/enums/track-report-reason.enum';
+import { withoutForbiddenDownload } from './track-actions.constant';
 
 import type { ITrack } from '../../core/models/track.model';
 import type { TranslationKey } from '../../core/types/translation.type';
@@ -44,7 +45,7 @@ export const MEDIA_LIBRARY_TABLE_CONFIG: ITracksTableConfig<LibrarySortEnum> = {
   dateOf: (track: ITrack): string | null => track.likedAt,
   hasStatus: false,
   actionsOf: (track: ITrack): readonly TrackActionEnum[] =>
-    track.own ? OWN_LIBRARY_TRACK_ACTIONS : LIBRARY_TRACK_ACTIONS,
+    withoutForbiddenDownload(track, track.own ? OWN_LIBRARY_TRACK_ACTIONS : LIBRARY_TRACK_ACTIONS),
 };
 
 export const TRACK_REPORT_REASON_OPTIONS: readonly ISelectOption<

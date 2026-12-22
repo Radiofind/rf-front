@@ -651,7 +651,7 @@ export const ES_TRANSLATIONS: Translations = {
       playbackDownload: {
         question: '¿Puedo descargar música para escucharla sin conexión?',
         answer:
-          'La app no tiene modo sin conexión, pero puedes guardar pistas en tu dispositivo. Abre el menú de acciones (⋯) de una pista en tu «Biblioteca multimedia» o en «Mis subidas» y elige «Descargar pista».',
+          'La app no tiene modo sin conexión, pero puedes guardar pistas en tu dispositivo. Abre el menú de acciones (⋯) de una pista en tu «Biblioteca multimedia» o en «Mis subidas» y elige «Descargar pista». Las pistas de otros artistas solo se pueden descargar si el artista permite las descargas.',
       },
       playbackPlayCount: {
         question: '¿Cuándo cuenta una escucha como reproducción?',
@@ -1025,6 +1025,9 @@ export const ES_TRANSLATIONS: Translations = {
     profileVisibilityTitle: 'Visibilidad del perfil',
     profileVisibilityDescription:
       'Controla qué pueden ver otros usuarios en tu perfil: tus estadísticas y la información sobre ti.',
+    allowDownloadsTitle: 'Permitir descargas',
+    allowDownloadsDescription:
+      'Permite que otros usuarios descarguen tus pistas. Tú siempre puedes descargar tus propias pistas.',
     audioQualityTitle: 'Calidad de audio',
     audioQualityDescription: 'Elige la calidad de la transmisión de audio.',
     accentColorTitle: 'Color de acento',

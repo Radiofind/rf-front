@@ -1,6 +1,7 @@
 import { CatalogSortEnum } from '../../core/enums/catalog-sort.enum';
 import { SortDirectionEnum } from '../../core/enums/sort-direction.enum';
 import { TrackActionEnum } from '../../core/enums/track-action.enum';
+import { withoutForbiddenDownload } from './track-actions.constant';
 
 import type { ITrack } from '../../core/models/track.model';
 import type { TranslationKey } from '../../core/types/translation.type';
@@ -20,7 +21,7 @@ function libraryActionOf(track: ITrack): TrackActionEnum {
   return track.liked ? TrackActionEnum.REMOVE_FROM_LIBRARY : TrackActionEnum.ADD_TO_LIBRARY;
 }
 
-export function overviewActionsOf(track: ITrack): readonly TrackActionEnum[] {
+function allOverviewActionsOf(track: ITrack): readonly TrackActionEnum[] {
   if (track.own) {
     return [TrackActionEnum.DETAILS, libraryActionOf(track), TrackActionEnum.DOWNLOAD];
   }
@@ -32,6 +33,10 @@ export function overviewActionsOf(track: ITrack): readonly TrackActionEnum[] {
     TrackActionEnum.DOWNLOAD,
     TrackActionEnum.REPORT,
   ];
+}
+
+export function overviewActionsOf(track: ITrack): readonly TrackActionEnum[] {
+  return withoutForbiddenDownload(track, allOverviewActionsOf(track));
 }
 
 export const OVERVIEW_TABLE_CONFIG: ITracksTableConfig<CatalogSortEnum> = {

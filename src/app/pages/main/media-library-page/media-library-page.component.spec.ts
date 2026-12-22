@@ -39,6 +39,7 @@ describe('MediaLibraryPageComponent', () => {
     likesCount: 3,
     liked: true,
     own: false,
+    downloadable: true,
     createdAt: '2025-04-28T14:32:00Z',
     likedAt: '2025-05-01T09:00:00Z',
   };
@@ -156,6 +157,19 @@ describe('MediaLibraryPageComponent', () => {
       'Track Details',
       'Go to Artist Profile',
       'Download Track',
+      'Report Track',
+      'Remove from Library',
+    ]);
+  });
+
+  it('offers no download for a track of an artist who does not allow downloads', async () => {
+    const fixture: ComponentFixture<MediaLibraryPageComponent> = await createFixture({
+      tracks: [{ ...midnight, downloadable: false }],
+    });
+
+    expect(await menuItems(fixture, 'Midnight Dreams')).toEqual([
+      'Track Details',
+      'Go to Artist Profile',
       'Report Track',
       'Remove from Library',
     ]);

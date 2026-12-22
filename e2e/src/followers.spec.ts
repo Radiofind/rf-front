@@ -93,6 +93,7 @@ const setVisibility = async (
       language: 'EN',
       radioMode: false,
       profileVisibility: visibility,
+      allowDownloads: true,
       audioQuality: 'HIGH',
       accentColor: 'VIOLET',
     },

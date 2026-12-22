@@ -14,6 +14,7 @@ describe('GeneralSettingsPageComponent', () => {
     language: 'DE',
     radioMode: true,
     profileVisibility: 'FOLLOWERS',
+    allowDownloads: true,
     audioQuality: 'NORMAL',
     accentColor: 'ORCHID',
   };
@@ -107,6 +108,7 @@ describe('GeneralSettingsPageComponent', () => {
       'Language',
       'Radio-mode',
       'Profile Visibility',
+      'Allow Downloads',
       'Audio Quality',
       'Accent Color',
     ]);
@@ -118,6 +120,7 @@ describe('GeneralSettingsPageComponent', () => {
     expect(selectedLabel(fixture, 'settings-language')).toBe('Deutsch');
     expect(toggle(fixture, 'settings-radio-mode').checked).toBe(true);
     expect(selectedLabel(fixture, 'settings-profile-visibility')).toBe('Followers only');
+    expect(toggle(fixture, 'settings-allow-downloads').checked).toBe(true);
     expect(selectedLabel(fixture, 'settings-audio-quality')).toBe('Normal (160 kbps)');
     expect(swatches(fixture).find((swatch) => swatch.checked)?.value).toBe('ORCHID');
   });
@@ -167,6 +170,17 @@ describe('GeneralSettingsPageComponent', () => {
 
       expect(dispatch).toHaveBeenLastCalledWith(
         GeneralSettingsPageActions.settingChanged({ changes: { radioMode: false } }),
+      );
+    });
+
+    it('saves turning downloads of own tracks off', async () => {
+      const fixture: ComponentFixture<GeneralSettingsPageComponent> = await createFixture();
+
+      toggle(fixture, 'settings-allow-downloads').click();
+      await fixture.whenStable();
+
+      expect(dispatch).toHaveBeenLastCalledWith(
+        GeneralSettingsPageActions.settingChanged({ changes: { allowDownloads: false } }),
       );
     });
 
@@ -228,7 +242,7 @@ describe('GeneralSettingsPageComponent', () => {
       fixture.nativeElement.querySelectorAll('.select__control, input'),
     );
 
-    expect(controls).toHaveLength(8);
+    expect(controls).toHaveLength(9);
     expect(controls.every((control) => control.disabled)).toBe(true);
 
     store.overrideSelector(settingsFeature.selectIsLoaded, true);
@@ -238,7 +252,7 @@ describe('GeneralSettingsPageComponent', () => {
     expect(controls.every((control) => !control.disabled)).toBe(true);
   });
 
-  it('shows moderators only the settings that matter without radio and a public profile', async () => {
+  it('shows moderators only the settings that matter without radio, a public profile and downloads', async () => {
     const fixture: ComponentFixture<GeneralSettingsPageComponent> = await createFixture();
     store.overrideSelector(authFeature.selectIsAdmin, true);
     store.refreshState();

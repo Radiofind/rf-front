@@ -55,6 +55,22 @@
         (valueChange)="onSettingChange('profileVisibility', $event)"
       />
     </app-settings-row>
+
+    <app-settings-row
+      rowId="settings-allow-downloads"
+      icon="bx-arrow-down-circle"
+      [rowTitle]="'settings.allowDownloadsTitle' | translate"
+      [rowDescription]="'settings.allowDownloadsDescription' | translate"
+    >
+      <app-toggle-switch
+        name="allow-downloads"
+        labelledBy="settings-allow-downloads-title"
+        describedBy="settings-allow-downloads-description"
+        [checked]="settings().allowDownloads"
+        [disabled]="isDisabled()"
+        (checkedChange)="onSettingChange('allowDownloads', $event)"
+      />
+    </app-settings-row>
   }
 
   <app-settings-row

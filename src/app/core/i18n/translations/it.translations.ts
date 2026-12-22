@@ -649,7 +649,7 @@ export const IT_TRANSLATIONS: Translations = {
       playbackDownload: {
         question: 'Posso scaricare musica per ascoltarla offline?',
         answer:
-          'L’app non ha una modalità offline, ma puoi salvare i brani sul tuo dispositivo. Apri il menu delle azioni (⋯) di un brano nella tua «Libreria multimediale» o in «I miei caricamenti» e scegli «Scarica brano».',
+          'L’app non ha una modalità offline, ma puoi salvare i brani sul tuo dispositivo. Apri il menu delle azioni (⋯) di un brano nella tua «Libreria multimediale» o in «I miei caricamenti» e scegli «Scarica brano». I brani di altri artisti si possono scaricare solo se l’artista consente i download.',
       },
       playbackPlayCount: {
         question: 'Quando un ascolto viene conteggiato?',
@@ -1026,6 +1026,9 @@ export const IT_TRANSLATIONS: Translations = {
     profileVisibilityTitle: 'Visibilità del profilo',
     profileVisibilityDescription:
       'Controlla cosa possono vedere gli altri utenti sul tuo profilo: le tue statistiche e le informazioni su di te.',
+    allowDownloadsTitle: 'Consenti i download',
+    allowDownloadsDescription:
+      'Consenti agli altri utenti di scaricare i tuoi brani. Puoi sempre scaricare i tuoi brani.',
     audioQualityTitle: 'Qualità audio',
     audioQualityDescription: 'Scegli la qualità dello streaming audio.',
     accentColorTitle: 'Colore principale',

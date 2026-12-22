@@ -29,6 +29,7 @@ describe('TracksTableComponent', () => {
     likesCount: 0,
     liked: false,
     own: true,
+    downloadable: true,
     likedAt: null,
     createdAt: '2025-04-28T14:32:00Z',
   };

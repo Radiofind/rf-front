@@ -8,6 +8,7 @@ export interface IGeneralSettings {
   language: Language;
   radioMode: boolean;
   profileVisibility: ProfileVisibility;
+  allowDownloads: boolean;
   audioQuality: AudioQuality;
   accentColor: AccentColor;
 }
