@@ -649,7 +649,7 @@ export const DE_TRANSLATIONS: Translations = {
       playbackDownload: {
         question: 'Kann ich Musik offline herunterladen?',
         answer:
-          'Die App hat keinen Offlinemodus, aber du kannst Tracks auf deinem Gerät speichern. Öffne in der «Mediathek» oder unter «Meine Uploads» das Aktionsmenü (⋯) eines Tracks und wähle «Track herunterladen».',
+          'Die App hat keinen Offlinemodus, aber du kannst Tracks auf deinem Gerät speichern. Öffne in der «Mediathek» oder unter «Meine Uploads» das Aktionsmenü (⋯) eines Tracks und wähle «Track herunterladen». Tracks anderer Künstler kannst du nur herunterladen, wenn sie Downloads erlauben.',
       },
       playbackPlayCount: {
         question: 'Wann zählt ein Anhören als Play?',
@@ -1030,6 +1030,9 @@ export const DE_TRANSLATIONS: Translations = {
     profileVisibilityTitle: 'Profilsichtbarkeit',
     profileVisibilityDescription:
       'Lege fest, was andere Nutzer in deinem Profil sehen können – deine Statistiken und Infos über dich.',
+    allowDownloadsTitle: 'Downloads erlauben',
+    allowDownloadsDescription:
+      'Erlaube anderen Nutzern, deine Tracks herunterzuladen. Deine eigenen Tracks kannst du immer herunterladen.',
     audioQualityTitle: 'Audioqualität',
     audioQualityDescription: 'Wähle die Qualität des Audio-Streamings.',
     accentColorTitle: 'Akzentfarbe',

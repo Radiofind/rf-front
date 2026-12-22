@@ -33,6 +33,7 @@ describe('OverviewTrackActionsService', () => {
     likesCount: 1,
     liked: false,
     own: false,
+    downloadable: true,
     createdAt: '2025-04-28T14:32:00Z',
     likedAt: null,
   };

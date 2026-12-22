@@ -13,6 +13,7 @@ const DEFAULT_SETTINGS: Record<string, unknown> = {
   language: 'EN',
   radioMode: true,
   profileVisibility: 'EVERYONE',
+  allowDownloads: true,
   audioQuality: 'HIGH',
   accentColor: 'VIOLET',
 };
@@ -21,6 +22,7 @@ const CUSTOM_SETTINGS: Record<string, unknown> = {
   language: 'DE',
   radioMode: false,
   profileVisibility: 'ONLY_ME',
+  allowDownloads: false,
   audioQuality: 'LOW',
   accentColor: 'OCEAN',
 };
@@ -177,6 +179,7 @@ test.describe('settings', () => {
       await expect(settings.language).toHaveText('Deutsch');
       await expect(settings.radioMode).not.toBeChecked();
       await expect(settings.profileVisibility).toHaveText('Nur ich');
+      await expect(settings.allowDownloads).not.toBeChecked();
       await expect(settings.audioQuality).toHaveText('Niedrig (96 kbps)');
       await expect(settings.accentColor('OCEAN')).toBeChecked();
     });
@@ -197,6 +200,10 @@ test.describe('settings', () => {
 
       saved = waitForSave(authenticatedPage);
       await settings.choose(settings.profileVisibility, 'Followers only');
+      await saved;
+
+      saved = waitForSave(authenticatedPage);
+      await settings.allowDownloads.click();
       await saved;
 
       saved = waitForSave(authenticatedPage);
@@ -221,6 +228,7 @@ test.describe('settings', () => {
         language: 'FR',
         radioMode: false,
         profileVisibility: 'FOLLOWERS',
+        allowDownloads: false,
         audioQuality: 'NORMAL',
         accentColor: 'PLUM',
       });
@@ -229,6 +237,7 @@ test.describe('settings', () => {
 
       await expect(settings.language).toHaveText('Français');
       await expect(settings.profileVisibility).toHaveText('Abonnés uniquement');
+      await expect(settings.allowDownloads).not.toBeChecked();
       await expect(settings.accentColor('PLUM')).toBeChecked();
     });
 

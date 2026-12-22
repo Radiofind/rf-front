@@ -636,7 +636,7 @@ export const EN_TRANSLATIONS = {
       playbackDownload: {
         question: 'Can I download music offline?',
         answer:
-          'The app has no offline mode, but you can save tracks to your device. Open the actions menu (⋯) of a track in your Media Library or in My Uploads and choose Download Track.',
+          'The app has no offline mode, but you can save tracks to your device. Open the actions menu (⋯) of a track in your Media Library or in My Uploads and choose Download Track. A track of another artist can be downloaded only if the artist allows downloads.',
       },
       playbackPlayCount: {
         question: 'When does a listen count as a play?',
@@ -1007,6 +1007,9 @@ export const EN_TRANSLATIONS = {
     profileVisibilityTitle: 'Profile Visibility',
     profileVisibilityDescription:
       'Control what other users can see on your profile — your statistics and about information.',
+    allowDownloadsTitle: 'Allow Downloads',
+    allowDownloadsDescription:
+      'Let other users download your tracks. You can always download your own tracks.',
     audioQualityTitle: 'Audio Quality',
     audioQualityDescription: 'Choose the quality of audio streaming.',
     accentColorTitle: 'Accent Color',

@@ -25,6 +25,7 @@ describe('TrackDownloadService', () => {
     likesCount: 0,
     liked: true,
     own: false,
+    downloadable: true,
     likedAt: null,
     createdAt: '2025-04-28T14:32:00Z',
   };
